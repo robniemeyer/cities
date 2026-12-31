@@ -4,66 +4,60 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>Cidades Amenas e Úmidas na América do Sul (&gt;200 mil)</title>
-  <meta name="description" content="Referência auditada em cinco países da América do Sul (AR, BR, CL, PY, UY) de cidades acima de 200 mil habitantes com clima ameno ou frio, baixa variação térmica, baixa altitude e umidade entre 60% e 90%." />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3/css/blades.min.css" />
+  <title>Cities · América do Sul (&gt;200 mil)</title>
+  <meta name="description" content="Referência auditada em cinco países da América do Sul de cidades acima de 200 mil habitantes com clima ameno ou frio e baixa a moderada variação térmica, exibindo altitude, umidade ambiente e caráter árido/neblina como dados informativos." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3/css/blades.layered.min.css" />
+  <link rel="stylesheet" href="./style.css" />
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <header class="container">
-    <nav>
-      <ul>
-        <li><strong>América do Sul · &gt;200 mil</strong></li>
-      </ul>
-      <ul>
-        <li>
-          <button id="theme-toggle" class="outline secondary" type="button" aria-pressed="false">Tema</button>
-        </li>
-      </ul>
-    </nav>
-    <hgroup>
-      <h1>Cidades Amenas e Úmidas (&gt;200 mil)</h1>
-      <p>Auditoria em 5 países da América do Sul · AR · BR · CL · PY · UY</p>
-    </hgroup>
+  <header class="container pb-0">
+    <div class="d-flex jc-between items-start gap-2">
+      <hgroup class="mb-2 min-w-0">
+        <h1 class="mb-1">Cities</h1>
+        <p class="m-0 fs-sm muted">Cidades amenas ou frias (&gt;200 mil) · AR · BR · CL · PY · UY · 227 jurisdições auditadas</p>
+      </hgroup>
+      <button id="theme-toggle" class="outline secondary w-auto m-0 shrink-0 nowrap fs-sm" type="button" aria-pressed="false">Tema</button>
+    </div>
   </header>
 
   <main class="container">
-    <section class="grid" aria-label="Resumo do universo auditado">
-      <article>
-        <strong>227</strong><br />
-        <small>Jurisdições auditadas</small>
-      </article>
-      <article>
-        <strong id="kpi-tier1">—</strong><br />
-        <small>Tier 1 (Estrito)</small>
-      </article>
-      <article>
-        <strong id="kpi-nonarid">—</strong><br />
-        <small>Tier 1 sem aridez</small>
-      </article>
-      <article>
-        <strong id="kpi-total">—</strong><br />
-        <small>Registros em cities.csv</small>
-      </article>
+    <section class="d-grid cols-kpi gap-2 mb-4" aria-label="Resumo do universo auditado">
+      <div class="p-2 b-1 r-2 bg-subtle">
+        <strong id="kpi-universe" class="d-block fs-xl lh-tight tabular">227</strong>
+        <span class="fs-xs muted">Auditadas (&gt;200 mil)</span>
+      </div>
+      <div class="p-2 b-1 r-2 bg-subtle">
+        <strong id="kpi-tier1" class="d-block fs-xl lh-tight tabular">—</strong>
+        <span class="fs-xs muted">Tier 1 (Estrito)</span>
+      </div>
+      <div class="p-2 b-1 r-2 bg-subtle">
+        <strong id="kpi-tier2" class="d-block fs-xl lh-tight tabular">—</strong>
+        <span class="fs-xs muted">Tier 2 (2A + 2B)</span>
+      </div>
+      <div class="p-2 b-1 r-2 bg-subtle">
+        <strong id="kpi-loaded" class="d-block fs-xl lh-tight tabular">—</strong>
+        <span class="fs-xs muted">Registros no JSON</span>
+      </div>
     </section>
 
-    <article>
-      <div class="grid">
-        <label>
+    <article class="mb-3">
+      <div class="d-grid cols-filters gap-2">
+        <label class="mb-1">
           Classificação
-          <select id="tier">
+          <select id="tier" class="mb-0">
             <option value="Tier 1" selected>Tier 1 (Estrito)</option>
-            <option value="ALL">Todas (96 registros)</option>
+            <option value="ALL">Todas (100 registros)</option>
             <option value="Tier 2A">Tier 2A (Alta amplitude diária)</option>
             <option value="Tier 2B">Tier 2B (Verão quente)</option>
             <option value="Watchlist">Radar (Watchlist)</option>
-            <option value="Unverified">Não verificadas (Fail-Closed)</option>
+            <option value="Unverified">Não verificadas</option>
             <option value="Excluded">Excluídas</option>
           </select>
         </label>
-        <label>
+        <label class="mb-1">
           País
-          <select id="country">
+          <select id="country" class="mb-0">
             <option value="ALL" selected>Todos os 5 países</option>
             <option value="Argentina">Argentina</option>
             <option value="Brazil">Brasil</option>
@@ -72,65 +66,42 @@
             <option value="Uruguay">Uruguai</option>
           </select>
         </label>
-        <label>
+        <label class="mb-1">
           Buscar
-          <input id="q" type="search" placeholder="Cidade, Köppen ou nota" autocomplete="off" />
+          <input id="q" class="mb-0" type="search" placeholder="Cidade, província, Köppen ou árido" autocomplete="off" />
         </label>
       </div>
-      <fieldset class="grid">
-        <label>
-          <input id="no-fog" type="checkbox" role="switch" />
-          Excluir desertos <code>[Árido-Neblina]</code>
-        </label>
-        <label>
+      <div class="mt-2">
+        <label class="mb-0 fs-sm">
           <input id="est-2026" type="checkbox" role="switch" />
           Usar estimativas oficiais 2026
         </label>
-      </fieldset>
+      </div>
     </article>
 
-    <article id="load-error" hidden></article>
-
-    <p>
-      <small id="count" aria-live="polite">Carregando…</small> ·
-      <small>Ordenação: <code>country ASC, census_pop DESC, city ASC</code></small>
-    </p>
-
-    <div class="overflow-auto">
-      <table class="striped">
-        <thead>
-          <tr>
-            <th scope="col">País</th>
-            <th scope="col">Cidade</th>
-            <th scope="col">Pop. (Censo)</th>
-            <th scope="col">Alt. (m)</th>
-            <th scope="col">Clima (Q / F / Anual °C)</th>
-            <th scope="col">ΔT / DTR</th>
-            <th scope="col">UR %</th>
-            <th scope="col">PIB / Capita</th>
-            <th scope="col">IDH (Escala)</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
+    <div class="d-flex flex-wrap jc-between items-baseline gap-1 mb-3 fs-sm muted">
+      <span id="count" aria-live="polite">Carregando…</span>
+      <span>Ordenação: <code>census_pop DESC, city ASC</code></span>
     </div>
 
+    <section id="cards" class="d-grid cols-cards gap-3 mb-4" aria-label="Lista de cidades"></section>
+
     <details>
-      <summary>Critérios, Legenda e Avisos de Escala</summary>
+      <summary>Critérios, Ordenação e Legenda</summary>
       <ul>
-        <li><strong>Tier 1 (Estrito):</strong> Censo &gt; 200.000, sede &lt; 1.000 m, mês mais quente &le; 22,0 °C, mais frio &lt; 18,0 °C, média anual &le; 19,5 °C, ΔT e DTR &le; 14,0 °C, UR anual 60%–90% e evidência &ne; <code>C</code>.</li>
-        <li><strong>Evidência climática:</strong> <kbd>A</kbd> normal primária 1991–2020 · <kbd>A*</kbd> 1991–2020 parcial · <kbd>A/B</kbd> T/P 1991–2020 + UR 1961–1990 · <kbd>B</kbd> primária anterior · <kbd>C</kbd> modelado (bloqueado do Tier 1).</li>
-        <li><strong>Granularidade:</strong> <code>M</code> Municipal/Comunal · <code>R</code> Regional · <code>P</code> Provincial · <code>N</code> Nacional · <code>*</code> viés por mineração, porto ou hub corporativo.</li>
-        <li><strong>Isolamento de escalas de IDH:</strong> Nunca compare escalas globais (<code>HDR-25</code>, <code>GDL-23</code>, <code>GDL-22</code>) diretamente com escalas domésticas (<code>IDHM-10</code>, <code>IDH-CL24</code>, <code>IDHP-24</code>, <code>IDHDep-22</code>, <code>IDERE-22</code>).</li>
-        <li><strong>Estimativas 2026:</strong> Nova Friburgo (203.460) e Jaraguá do Sul (203.204) cruzam 200 mil em 2026 e migram de <em>Radar</em> para <em>Não verificadas</em> até a confirmação das normais mensais completas.</li>
+        <li><strong>Ordenação persistente:</strong> <code>ORDER BY census_pop DESC, ascii_fold(city) ASC</code>.</li>
+        <li><strong>Tier 1 (Estrito):</strong> Censo &gt; 200 mil, mês mais frio &lt; 18,0 °C, mês mais quente &le; 22,0 °C, média anual &le; 19,5 °C, amplitude sazonal &le; 14,0 °C, amplitude diária de verão (DTR) &le; 14,0 °C e evidência climática &ne; <code>C</code>.</li>
+        <li><strong>Altitude, Umidade e Árido / Neblina:</strong> Sem filtro, vantagem ou desvantagem — qualquer valor é permitido e exibido apenas como informação ambiental (<code>Árido / Neblina</code> para desertos costeiros de neblina de Humboldt; <code>Árido</code> para desertos frios sem neblina costeira).</li>
+        <li><strong>Escalas de IDH:</strong> Não compare escalas globais (<code>HDR-25</code>, <code>GDL-23</code>, <code>GDL-22</code>) diretamente com domésticas (<code>IDHM-10</code>, <code>IDH-CL24</code>, <code>IDHP-24</code>, <code>IDHDep-22</code>, <code>IDERE-22</code>).</li>
+        <li><strong>Granularidade:</strong> <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial · <code>[N]</code> Nacional · <code>*</code> viés por mineração/porto/polo industrial.</li>
       </ul>
     </details>
   </main>
 
   <footer class="container">
-    <small>
-      Repositório: <a href="https://github.com/robniemeyer/cidades/" target="_blank" rel="noopener">github.com/robniemeyer/cidades</a> ·
-      Estilizado com <a href="https://blades.dev/" target="_blank" rel="noopener">Blades CSS</a>
+    <small class="muted">
+      Repositório: <a href="https://github.com/robniemeyer/cities/" target="_blank" rel="noopener">github.com/robniemeyer/cities</a> ·
+      Estilizado com <a href="https://blades.dev/" target="_blank" rel="noopener">Blades CSS</a> + <code>style.css</code> (Atomic CSS)
     </small>
   </footer>
 </body>
