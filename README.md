@@ -25,10 +25,10 @@ cities/
 ├── AGENTS.md      # Normative contract, hard gates, 23-key schema, verification commands
 ├── README.md      # Audited universe, Tier 1 overview, Data Dictionary, license
 ├── SOURCES.md     # Primary agencies, authority grades, verification dates, and URLs
-├── app.js         # Fetch API loader, DOM-safe card renderer, multi-term search, Intl pt-BR, URL sync
+├── app.js         # Fetch API loader, lazy <template> card cache, multi-term search, Intl pt-BR, URL sync
 ├── cities.json    # Single canonical dataset (45 qualifying typed JSON objects)
-├── index.html     # Pure semantic pt-BR card UI (zero tables, zero inline CSS/JS)
-└── style.css      # Unlayered Atomic CSS architecture over @layer blades (WCAG 2.2 AA)
+├── index.html     # Pure semantic pt-BR card UI, meta CSP L3, JSON preload (zero tables, zero inline CSS/JS)
+└── style.css      # Unlayered Atomic CSS architecture over @layer blades (WCAG 2.2 AA, forced-colors, print)
 ```
 
 ## Active Inclusion Gates & Sort Order

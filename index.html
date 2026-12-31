@@ -3,12 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://cdn.jsdelivr.net; style-src-attr 'none'; img-src 'self' data:; font-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light dark" />
   <title>Cities · América do Sul (&gt;250 mil)</title>
-  <meta name="description" content="Referência auditada de cidades ao sul do Trópico de Capricórnio na América do Sul com mais de 250 mil habitantes (corte da OCDE), PIB per capita a partir de US$ 10.000 e média anual entre 13,5 °C e 19,5 °C." />
+  <meta
+    name="description"
+    content="Referência auditada de 45 jurisdições sul-americanas acima de 250 mil habitantes (corte da OCDE) com PIB/capita a partir de US$ 10 mil, média anual entre 13,5 °C e 19,5 °C e localização ao sul do Trópico de Capricórnio."
+  />
   <link rel="canonical" href="https://robniemeyer.github.io/cities/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <!-- Optional SRI: curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <link
+    rel="preload"
+    href="./cities.json"
+    as="fetch"
+    crossorigin="anonymous"
+    fetchpriority="high"
+  />
+  <!--
+    Para ativar SRI no CDN, calcule o hash SHA-384 localmente e adicione integrity="sha384-..." abaixo:
+    curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css | openssl dgst -sha384 -binary | openssl base64 -A
+    Para uso 100% offline, baixe para ./blades.layered.min.css e aponte href="./blades.layered.min.css".
+  -->
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css"
@@ -16,100 +35,107 @@
     referrerpolicy="no-referrer"
   />
   <link rel="stylesheet" href="./style.css" />
-  <script src="./app.js" defer></script>
+  <script src="./app.js" defer fetchpriority="high"></script>
 </head>
 <body>
-  <a class="skip-link" href="#results">Pular para os resultados</a>
+  <a class="skip-link no-print" href="#results">Pular para os resultados</a>
 
-  <header class="container pb-0">
-    <div class="d-flex jc-between items-start gap-2">
-      <hgroup class="mb-2 min-w-0">
-        <h1 class="mb-1">Cities</h1>
-        <p class="m-0 fs-sm muted">América do Sul · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C · Sul de Capricórnio</p>
+  <header class="container">
+    <div class="d-flex jc-between ai-start fg-wrap gap-3">
+      <hgroup class="min-w-0">
+        <h1 class="m-0 lh-tight">Cities</h1>
+        <p class="m-0 fs-sm c-muted">
+          América do Sul · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C · Sul de Capricórnio
+        </p>
       </hgroup>
-      <button id="theme-toggle" class="outline secondary w-auto m-0 shrink-0 nowrap fs-sm" type="button" aria-pressed="false">Modo escuro</button>
+      <button
+        id="theme-toggle"
+        class="outline secondary w-auto m-0 shrink-0 no-print"
+        type="button"
+        aria-pressed="false"
+      >
+        Modo escuro
+      </button>
     </div>
   </header>
 
   <main class="container">
     <noscript>
-      <article role="alert" class="mb-3">
+      <article role="alert" class="mb-3 p-3">
         JavaScript é necessário para filtrar os cartões. Você pode consultar os dados diretamente em
         <a href="./cities.json">cities.json</a>.
       </article>
     </noscript>
 
     <section class="mb-3" aria-labelledby="intro-heading">
-      <article class="m-0">
-        <h2 id="intro-heading" class="fs-lg mb-2 lh-tight">Sobre o projeto e critérios</h2>
-        <p class="fs-sm lh-snug mb-2">
-          Referência auditada de <strong>45 jurisdições</strong> (de 227 avaliadas em AR, BR, CL, PY e UY) que cumprem cinco filtros
-          obrigatórios: <strong>população &gt; 250 mil</strong> nos censos oficiais (corte da OCDE; AR/BR/PY 2022, UY 2023, CL 2024),
-          <strong>PIB/capita &ge; US$ 10.000</strong> (câmbio oficial de 31/12/2026), <strong>média anual entre 13,5 °C e 19,5 °C</strong>
-          (<code>13,5 &lt; média &le; 19,5 °C</code> e mês mais frio <code>&lt; 18,0 °C</code>), localização <strong>ao sul do Trópico de
-          Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e enquadramento em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
+      <h2 id="intro-heading" class="sr-only">Sobre o projeto e critérios</h2>
+      <article class="m-0 p-3">
+        <p class="m-0 mb-1 fs-sm">
+          Referência auditada de <strong>45 jurisdições</strong> (de 227 avaliadas em AR, BR, CL, PY e UY) que cumprem cinco filtros obrigatórios:
+          <strong>população &gt; 250 mil</strong> nos censos oficiais (corte da OCDE; AR/BR/PY 2022, UY 2023, CL 2024),
+          <strong>PIB/capita &ge; US$ 10.000</strong> (câmbio oficial de 31/12/2026),
+          <strong>média anual entre 13,5 °C e 19,5 °C</strong> (<code>13,5 &lt; média &le; 19,5 °C</code> e mês mais frio <code>&lt; 18,0 °C</code>),
+          <strong>localização ao sul do Trópico de Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e enquadramento em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
+          Sem lista de radar nem excluídas. <strong>Altitude</strong>, <strong>umidade</strong> e <strong>Árido / Neblina</strong> são apenas metadados ambientais informativos (sem filtro nem penalidade).
         </p>
-        <p class="fs-xs lh-snug muted mb-3">
-          Sem lista de radar nem excluídas. <strong>Altitude</strong>, <strong>umidade</strong> e <strong>Árido / Neblina</strong>
-          são apenas metadados ambientais informativos (sem filtro nem penalidade).
-        </p>
-
-        <div class="d-grid cols-tiers gap-2">
-          <div class="p-2 b-1 r-2 bg-subtle min-w-0">
-            <strong class="d-block fs-sm mb-1">Tier 1 · Estrito</strong>
-            <p class="m-0 fs-xs muted lh-snug">
-              Clima ameno mais equilibrado: mês mais quente <code>&le; 22,0 °C</code>, amplitude sazonal <code>&le; 14,0 °C</code>,
-              amplitude diária de verão (DTR) <code>&le; 14,0 °C</code> e estação primária (evidência <code>&ne; C</code>).
+        <div class="d-grid cols-tiers gap-2 mt-2">
+          <div class="p-2 bg-subtle b-subtle br-sm">
+            <p class="m-0 mb-1 fs-sm fw-600">Tier 1 · Estrito</p>
+            <p class="m-0 fs-xs c-muted">
+              Clima ameno mais equilibrado: mês mais quente &le; 22,0 °C, amplitude sazonal &le; 14,0 °C, amplitude diária de verão (DTR) &le; 14,0 °C e estação primária (evidência &ne; C).
             </p>
           </div>
-          <div class="p-2 b-1 r-2 bg-subtle min-w-0">
-            <strong class="d-block fs-sm mb-1">Tier 2 · Estendido</strong>
-            <p class="m-0 fs-xs muted lh-snug">
-              Demais qualificadas dentro da faixa anual <code>13,5–19,5 °C</code> com mês mais quente <code>&lt; 25,0 °C</code>,
-              amplitude sazonal <code>&le; 15,0 °C</code> e <code>DTR &le; 18,0 °C</code> — abrange verões mais quentes, maior variação
-              diária (como o vale de Santiago) ou série modelada <code>C</code>.
+          <div class="p-2 bg-subtle b-subtle br-sm">
+            <p class="m-0 mb-1 fs-sm fw-600">Tier 2 · Estendido</p>
+            <p class="m-0 fs-xs c-muted">
+              Demais qualificadas dentro da faixa anual 13,5–19,5 °C com mês mais quente &lt; 25,0 °C, amplitude sazonal &le; 15,0 °C e DTR &le; 18,0 °C — abrange verões mais quentes, maior variação diária (como o vale de Santiago) ou série modelada C.
             </p>
           </div>
         </div>
+        <p class="m-0 mt-2 fs-xs c-muted no-print">
+          <a id="open-glossary" href="#metodologia">Ver glossário de siglas, câmbio, ordenação e escalas de IDH</a>
+        </p>
       </article>
     </section>
 
-    <section class="d-grid cols-kpi gap-2 mb-3" aria-labelledby="kpi-heading">
+    <section class="mb-3" aria-labelledby="kpi-heading">
       <h2 id="kpi-heading" class="sr-only">Resumo do universo auditado</h2>
-      <div class="p-2 b-1 r-2 bg-subtle">
-        <strong id="kpi-universe" class="d-block fs-xl lh-tight tabular">227</strong>
-        <span class="fs-xs muted">Auditadas (&gt;200 mil)</span>
-      </div>
-      <div class="p-2 b-1 r-2 bg-subtle">
-        <strong id="kpi-tier1" class="d-block fs-xl lh-tight tabular">—</strong>
-        <span class="fs-xs muted">Tier 1</span>
-      </div>
-      <div class="p-2 b-1 r-2 bg-subtle">
-        <strong id="kpi-tier2" class="d-block fs-xl lh-tight tabular">—</strong>
-        <span class="fs-xs muted">Tier 2</span>
-      </div>
-      <div class="p-2 b-1 r-2 bg-subtle">
-        <strong id="kpi-loaded" class="d-block fs-xl lh-tight tabular">—</strong>
-        <span class="fs-xs muted">Qualificadas (&gt;250 mil)</span>
+      <div class="d-grid cols-kpi gap-2">
+        <article class="m-0 p-2">
+          <strong id="kpi-universe" class="d-block fs-lg fw-600 lh-tight tabular">227</strong>
+          <small class="fs-xs c-muted">Auditadas (&gt;200 mil)</small>
+        </article>
+        <article class="m-0 p-2">
+          <strong id="kpi-tier1" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
+          <small class="fs-xs c-muted">Tier 1</small>
+        </article>
+        <article class="m-0 p-2">
+          <strong id="kpi-tier2" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
+          <small class="fs-xs c-muted">Tier 2</small>
+        </article>
+        <article class="m-0 p-2">
+          <strong id="kpi-qual" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
+          <small class="fs-xs c-muted">Qualificadas (&gt;250 mil)</small>
+        </article>
       </div>
     </section>
 
-    <section aria-labelledby="filters-heading">
-      <h2 id="filters-heading" class="sr-only">Filtros</h2>
-      <article class="mb-3">
-        <form id="filter-form" role="search" aria-label="Filtrar cidades" novalidate>
-          <div class="d-grid cols-filters gap-2">
-            <label class="m-0">
+    <search class="mb-3 no-print" aria-labelledby="filters-heading">
+      <h2 id="filters-heading" class="sr-only">Filtros e busca</h2>
+      <article class="m-0 p-3">
+        <form id="filter-form" novalidate>
+          <div class="d-grid cols-filters gap-3">
+            <label class="m-0" for="tier">
               Classificação
-              <select id="tier" name="tier" class="mb-0">
+              <select id="tier" name="tier" class="m-0">
                 <option value="Tier 1" selected>Tier 1</option>
                 <option value="Tier 2">Tier 2</option>
                 <option value="ALL">Todas</option>
               </select>
             </label>
-            <label class="m-0">
+            <label class="m-0" for="country">
               País
-              <select id="country" name="country" class="mb-0">
+              <select id="country" name="country" class="m-0">
                 <option value="ALL" selected>Todos os países</option>
                 <option value="Argentina">Argentina</option>
                 <option value="Brazil">Brasil</option>
@@ -117,47 +143,156 @@
                 <option value="Uruguay">Uruguai</option>
               </select>
             </label>
-            <label class="m-0">
+            <label class="m-0" for="q">
               Buscar
-              <input id="q" name="q" class="mb-0" type="search" enterkeyhint="search" placeholder="Cidade, província, Köppen ou árido" autocomplete="off" />
+              <input
+                id="q"
+                name="q"
+                type="search"
+                class="m-0"
+                placeholder="Cidade, província, Köppen ou nota"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
             </label>
           </div>
         </form>
       </article>
-    </section>
+    </search>
 
     <section id="results" tabindex="-1" aria-labelledby="results-heading">
       <h2 id="results-heading" class="sr-only">Lista de cidades</h2>
-      <div class="d-flex flex-wrap jc-between items-center gap-2 mb-3 fs-sm muted">
-        <p id="count" class="m-0" role="status" aria-live="polite" aria-atomic="true">Carregando…</p>
-        <div class="d-flex flex-wrap items-center gap-2">
-          <button id="reset-filters" class="outline secondary w-auto m-0 fs-xs" type="button" hidden>Limpar filtros</button>
-          <span>Ordenação: <code>census_pop DESC, city ASC</code></span>
+      <div class="d-flex jc-between ai-center fg-wrap gap-2 mb-2">
+        <p id="count" class="m-0 fs-sm c-muted tabular" role="status" aria-live="polite" aria-atomic="true">
+          Carregando…
+        </p>
+        <div class="d-flex ai-center fg-wrap gap-2">
+          <button
+            id="reset-filters"
+            class="outline secondary w-auto m-0 fs-sm no-print"
+            type="button"
+            hidden
+          >
+            Limpar filtros
+          </button>
+          <span class="fs-xs c-muted">Ordenação: <code>census_pop DESC, city ASC, country ASC</code></span>
         </div>
       </div>
 
-      <ul id="cards" role="list" class="list-none p-0 m-0 d-grid cols-cards gap-3 mb-4" aria-busy="true"></ul>
+      <ul
+        id="cards"
+        class="list-none p-0 m-0 d-grid cols-cards gap-3 min-h-65"
+        role="list"
+        aria-busy="true"
+      ></ul>
     </section>
 
-    <details>
+    <details id="metodologia" class="mt-3">
       <summary>Metodologia, Ordenação e Legenda</summary>
-      <ul>
-        <li><strong>Ordenação persistente:</strong> <code>ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC</code>.</li>
-        <li><strong>Coordenadas (WGS 84):</strong> Sede municipal / centro urbano em graus S/O (passe o cursor para graus decimais assinados). Todas as cidades estão ao sul do Trópico de Capricórnio (<code>23°26′08,8″ S</code> = <code>-23,4358°</code> em 2026).</li>
-        <li><strong>Temperaturas no cartão:</strong> <code>Média Anual</code> é a média de janeiro a dezembro (faixa obrigatória <code>13,5 &lt; média &le; 19,5 °C</code>); <code>Máx. Verão</code> é a média das máximas diárias de janeiro, fevereiro e março (JFM); <code>Mín. Inverno</code> é a média das mínimas diárias de junho, julho e agosto (JJA); <code>Ampl. / DTR</code> reúne amplitude sazonal (mês mais quente menos mais frio) e amplitude térmica diária no mês mais quente. <code>ND</code> indica dado não definido na estação primária.</li>
-        <li><strong>Evidência climática:</strong> <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados/secundários (não podem receber Tier 1).</li>
-        <li><strong>Árido / Neblina:</strong> Tag meramente informativa — <code>Árido / Neblina</code> para desertos costeiros de neblina (corrente de Humboldt); <code>Árido</code> reservado para desertos frios não costeiros.</li>
-        <li><strong>Escalas de IDH:</strong> Não compare escalas globais (<code>GDL-23</code>, <code>GDL-22</code>) diretamente com domésticas (<code>IDHM-10</code>, <code>IDH-CL24</code>, <code>IDHP-24</code>, <code>IDHDep-22</code>, <code>IDERE-22</code>).</li>
-        <li><strong>Câmbio (PIB / Capita):</strong> Valores em moeda local (<code>BRL</code>, <code>ARS</code>) convertidos para dólar americano na interface com <span id="fx-note">taxas oficiais vigentes em 31/12/2026 (1 US$ = R$ 5,6768 BCB PTAX · 1 US$ = ARS 1.628,80 BCRA Com. A 3500)</span>. Apenas jurisdições com PIB per capita <code>&ge; US$ 10.000</code> são mantidas.</li>
-        <li><strong>Granularidade:</strong> <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial · <code>[N]</code> Nacional · <code>*</code> viés por mineração, porto ou polo industrial.</li>
+      <ul class="fs-sm">
+        <li>
+          <strong>Ordenação persistente:</strong>
+          <code>ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC</code>.
+        </li>
+        <li>
+          <strong>Temperaturas no cartão:</strong>
+          <code>Média anual</code> é a média de janeiro a dezembro (faixa obrigatória <code>13,5 &lt; média &le; 19,5 °C</code>);
+          <code>Máx. verão · JFM</code> é a média das máximas diárias de janeiro, fevereiro e março;
+          <code>Mín. inverno · JJA</code> é a média das mínimas diárias de junho, julho e agosto;
+          <code>Ampl. / DTR</code> reúne a amplitude sazonal (mês mais quente menos mês mais frio) e a amplitude térmica diária (Diurnal Temperature Range) no mês mais quente.
+          <code>ND</code> indica dado não definido na estação primária.
+        </li>
+        <li>
+          <strong>Evidência climática (Ev.):</strong>
+          <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados ou secundários (não podem receber Tier 1).
+        </li>
+        <li>
+          <strong>Altitude, umidade e Árido / Neblina:</strong>
+          Metadados estritamente informativos (sem filtro, bônus ou penalidade). <code>Árido / Neblina</code> sinaliza desertos costeiros de neblina sob a corrente de Humboldt; <code>Árido</code> reserva-se a desertos frios não costeiros.
+        </li>
+        <li>
+          <strong>Escalas de Índice de Desenvolvimento Humano (IDH):</strong>
+          Não compare escalas globais (<code>GDL-23</code>, <code>GDL-22</code> — Global Data Lab) diretamente com escalas domésticas (<code>IDHM-10</code> Brasil, <code>IDH-CL24</code> Chile, <code>IDHP-24</code> e <code>IDHDep-22</code> Argentina, <code>IDERE-22</code> Uruguai).
+        </li>
+        <li id="fx-note">
+          <strong>Câmbio (PIB / Capita):</strong>
+          Valores em moeda local (<code>BRL</code>, <code>ARS</code>) convertidos para dólar americano na interface com taxas oficiais vigentes em 31/12/2026 (1 US$ = R$ 5,6768 BCB PTAX · 1 US$ = ARS 1.628,80 BCRA Com. A 3500). Apenas jurisdições com PIB per capita &ge; US$ 10.000 são mantidas.
+        </li>
+        <li>
+          <strong>Granularidade:</strong>
+          <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial · <code>[N]</code> Nacional · <code>*</code> viés por mineração, porto ou polo industrial.
+        </li>
       </ul>
     </details>
   </main>
 
-  <footer class="container">
-    <small class="muted">
-      Repositório: <a href="https://github.com/robniemeyer/cities/" target="_blank" rel="noopener noreferrer">github.com/robniemeyer/cities</a>
-    </small>
+  <footer class="container mt-3">
+    <p class="m-0 fs-xs c-muted">
+      Repositório:
+      <a href="https://github.com/robniemeyer/cities/" target="_blank" rel="noopener noreferrer">github.com/robniemeyer/cities</a>
+    </p>
   </footer>
+
+  <template id="card-tpl">
+    <li class="list-none m-0 p-0 card-perf">
+      <article class="d-flex flex-col h-full m-0 p-3">
+        <header class="d-flex jc-between ai-start gap-2 pb-2 bb-divider">
+          <div class="min-w-0">
+            <h3 class="m-0 fs-md fw-600 lh-tight wrap-any" data-field="city"></h3>
+            <p class="m-0 fs-sm c-muted wrap-any" data-field="location"></p>
+          </div>
+          <div class="d-flex fg-wrap gap-1 shrink-0" data-field="badges">
+            <span class="chip fw-600" data-field="tier-chip"></span>
+            <span class="chip" data-field="desert-chip"></span>
+          </div>
+        </header>
+
+        <dl class="m-0 mt-2 mb-2 d-grid cols-2 gap-2" data-field="metrics">
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">População</dt>
+            <dd class="m-0 fs-sm fw-600 tabular" data-field="pop"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Altitude</dt>
+            <dd class="m-0 fs-sm tabular" data-field="alt"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0 span-full">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Clima · Média anual</dt>
+            <dd class="m-0 d-flex ai-center fg-wrap gap-1">
+              <code class="font-mono fs-sm" data-field="koppen"></code>
+              <strong class="fs-md fw-600 tabular" data-field="t-ann"></strong>
+              <span class="chip font-mono" data-field="ev"></span>
+            </dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Máx. verão · JFM</dt>
+            <dd class="m-0 fs-sm fw-600 tabular" data-field="t-sum"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Mín. inverno · JJA</dt>
+            <dd class="m-0 fs-sm fw-600 tabular" data-field="t-win"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Ampl. / DTR</dt>
+            <dd class="m-0 fs-sm tabular" data-field="spread"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Umidade</dt>
+            <dd class="m-0 fs-sm tabular" data-field="rh"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0 span-full">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">PIB / capita (US$)</dt>
+            <dd class="m-0 fs-sm tabular wrap-any" data-field="gdp"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0 span-full">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">IDH (escala)</dt>
+            <dd class="m-0 fs-sm tabular wrap-any" data-field="hdi"></dd>
+          </div>
+        </dl>
+
+        <p class="m-0 mt-auto pt-2 bt-divider fs-xs c-muted wrap-any" data-field="notes"></p>
+      </article>
+    </li>
+  </template>
 </body>
 </html>
