@@ -47,7 +47,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 79.4,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "SMN 87585 OCBA; RH 64.6-78.7%; 2025 PBG share (~20% nat.) ~US$ 33,443"
   },
   {
@@ -97,7 +102,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -148,7 +158,7 @@
       "yr": 2024,
       "src": "IBGE"
     },
-    "notes": "INMET 83842; RH 77.1-83.2%"
+    "notes": "INMET 83842; RH 77.1-83.2%; SESP-PR hom. doloso 9.0"
   },
   {
     "country": "Argentina",
@@ -197,9 +207,14 @@
       "g": "M",
       "val": 2.9,
       "yr": 2025,
-      "src": "SNIC"
+      "src": "COPEC/SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.6,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "SMN 87345 Obs.; RH 55.7-73.6%; mun.-adj. PBG ~US$ 10,004 (0.87x prov.)"
   },
   {
@@ -250,8 +265,13 @@
       "yr": 2025,
       "src": "AECA"
     },
-    "life_exp": null,
-    "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%"
+    "life_exp": {
+      "g": "P",
+      "val": 76.2,
+      "yr": "2021-23",
+      "src": "INE"
+    },
+    "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%; AECA 211 hom.; e0 2021-23 avg"
   },
   {
     "country": "Argentina",
@@ -296,12 +316,17 @@
     ],
     "hom_rate": {
       "g": "M",
-      "val": 7.5,
+      "val": 8.1,
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
-    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,725)"
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
+    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,725; hom. Depto)"
   },
   {
     "country": "Argentina",
@@ -350,7 +375,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "SMN 87593 Aero; RH 70.8-85.1%"
   },
   {
@@ -400,7 +430,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -446,11 +481,16 @@
     ],
     "hom_rate": {
       "g": "M",
-      "val": 5.3,
+      "val": 5.6,
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "SMN 87692 Aero; RH 72.7-82.0%"
   },
   {
@@ -500,7 +540,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -550,7 +595,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -600,7 +650,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -650,7 +705,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -695,8 +755,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Chile",
@@ -715,7 +780,7 @@
     "t_sum_max": 29.3,
     "t_win_min": 3.2,
     "delta_t": 13.2,
-    "dtr": 16.7,
+    "dtr": 17.3,
     "rh_pct": 64.0,
     "ev": "A",
     "tier": "Tier 2",
@@ -740,8 +805,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330021 proxy; RH 50.0-79.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330021 proxy; RH 50.0-79.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Argentina",
@@ -790,7 +860,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -841,7 +916,7 @@
       "yr": 2024,
       "src": "IBGE"
     },
-    "notes": "INMET 83942 (11-mo 91-20 + 81-10 fill); RH 74.4-81.6%"
+    "notes": "INMET 83942 (11-mo 91-20 ~17.1 °C vs 16.8 °C 81-10 fill); RH 74.4-81.6%; SSP-RS hom. doloso 6.3"
   },
   {
     "country": "Argentina",
@@ -890,7 +965,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -940,7 +1020,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -990,7 +1075,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1035,8 +1125,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Chile",
@@ -1136,7 +1231,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1181,8 +1281,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Argentina",
@@ -1231,7 +1336,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1281,7 +1391,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1331,7 +1446,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1382,7 +1502,7 @@
       "yr": 2024,
       "src": "IBGE"
     },
-    "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%"
+    "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%; SESP-PR hom. doloso 9.2"
   },
   {
     "country": "Argentina",
@@ -1431,7 +1551,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1481,7 +1606,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1526,7 +1656,12 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "R",
+      "val": 81.8,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "DMC 330002 Punta Ángeles proxy; RH 70.0-80.0%"
   },
   {
@@ -1576,7 +1711,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1628,7 +1768,7 @@
       "yr": 2024,
       "src": "IBGE"
     },
-    "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%"
+    "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%; SESP-PR hom. doloso 11.5"
   },
   {
     "country": "Argentina",
@@ -1677,7 +1817,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1732,7 +1877,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1782,8 +1932,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Argentina",
@@ -1832,7 +1987,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1877,8 +2037,13 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
+    "life_exp": {
+      "g": "R",
+      "val": 82.0,
+      "yr": 2024,
+      "src": "INE"
+    },
+    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
   },
   {
     "country": "Chile",
@@ -1922,7 +2087,12 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "R",
+      "val": 81.8,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "DMC 330002 Faro Punta Ángeles; RH 70.0-80.0%"
   },
   {
@@ -1972,7 +2142,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -2067,7 +2242,12 @@
       "yr": 2025,
       "src": "SPD"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "R",
+      "val": 81.1,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "Climate-Data.org modeled (un-spliced; DMC 340045 since 2016); RH 53.0-67.0%"
   },
   {
@@ -2117,7 +2297,12 @@
       "yr": 2025,
       "src": "SNIC"
     },
-    "life_exp": null,
+    "life_exp": {
+      "g": "P",
+      "val": 76.0,
+      "yr": 2022,
+      "src": "INDEC"
+    },
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -2168,7 +2353,7 @@
       "yr": 2024,
       "src": "IBGE"
     },
-    "notes": "INMET 83883; RH 68.2-78.8%"
+    "notes": "INMET 83883; RH 68.2-78.8%; PCSC hom. doloso 7.5"
   },
   {
     "country": "Chile",
