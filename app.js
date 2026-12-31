@@ -42,11 +42,6 @@
     ARS: "ARS"
   };
 
-  const REL_PT = {
-    above_nat: "acima da média nac.",
-    below_nat: "abaixo da média nac."
-  };
-
   const VALID_TIERS = new Set(["Tier 1", "Tier 2A", "Tier 2B", "ALL"]);
   const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Uruguay"]);
 
@@ -64,8 +59,9 @@
 
   const cmpAscii = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-  const fmtInt = (n) => (n == null ? "—" : NF_INT.format(Number(n)));
-  const fmtDec1 = (v) => (v == null ? "—" : NF_DEC1.format(Number(v)));
+  const fmtInt = (n) => (n == null ? "ND" : NF_INT.format(Number(n)));
+  const fmtDec1 = (v) => (v == null ? "ND" : NF_DEC1.format(Number(v)));
+  const fmtTemp = (v) => (v == null ? "ND" : `${fmtDec1(v)} °C`);
   const fmtCoord = (v, posDir, negDir) =>
     v == null ? "ND" : `${NF_FX4.format(Math.abs(Number(v)))}° ${Number(v) < 0 ? negDir : posDir}`;
 
@@ -75,8 +71,10 @@
   }
 
   let data = [];
+  let isLoaded = false;
   let searchTimer = null;
   let activeController = null;
+  let dom = null;
 
   function el(tag, className, ...children) {
     const node = document.createElement(tag);
@@ -84,6 +82,14 @@
     for (const child of children) {
       if (child == null || child === false) continue;
       node.append(typeof child === "string" ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function coordNode(val, posDir, negDir) {
+    const node = el("strong", "fw-600", fmtCoord(val, posDir, negDir));
+    if (val != null && Number.isFinite(Number(val))) {
+      node.title = `${Number(val).toFixed(4)}° (WGS 84)`;
     }
     return node;
   }
@@ -112,16 +118,10 @@
     const prefix = `[${item.g}] ${item.approx ? "~" : ""}US$ `;
     let text = `${prefix}${NF_INT.format(usdVal)}`;
 
-    if (item.ppp != null) {
-      text += ` [PPC ${NF_INT.format(item.ppp)}] (${item.yr})`;
-    } else {
-      const meta = [];
-      if (item.src) meta.push(item.src);
-      if (item.yr != null) meta.push(String(item.yr));
-      if (item.rel && REL_PT[item.rel]) meta.push(REL_PT[item.rel]);
-      if (meta.length) text += ` (${meta.join("; ")})`;
-    }
-
+    const meta = [];
+    if (item.src) meta.push(item.src);
+    if (item.yr != null) meta.push(String(item.yr));
+    if (meta.length) text += ` (${meta.join("; ")})`;
     if (item.skew) text += "*";
 
     let title = "";
@@ -138,9 +138,8 @@
   }
 
   function syncFxNote() {
-    const noteEl = document.getElementById("fx-note");
-    if (!noteEl) return;
-    noteEl.textContent =
+    if (!dom.fxNote) return;
+    dom.fxNote.textContent =
       `taxas oficiais vigentes em ${fmtDatePt(FX_AS_OF)} ` +
       `(1 US$ = R$ ${NF_FX4.format(FX_PER_USD.BRL)} BCB PTAX · ` +
       `1 US$ = ARS ${NF_DEC2.format(FX_PER_USD.ARS)} BCRA Com. A 3500)`;
@@ -183,14 +182,10 @@
       badges.length ? el("div", "d-flex flex-wrap gap-1 shrink-0", ...badges) : null
     );
 
-    const fmtTemp = (v) => (v == null ? "ND" : `${fmtDec1(v)} °C`);
-    const sumMaxLine = fmtTemp(r.t_sum_max);
-    const annLine = fmtTemp(r.t_ann);
-    const winMinLine = fmtTemp(r.t_win_min);
     const varLine =
       r.delta_t == null && r.dtr == null
         ? "ND"
-        : `${r.delta_t == null ? "ND" : fmtDec1(r.delta_t)} / ${r.dtr == null ? "ND" : fmtDec1(r.dtr)} °C`;
+        : `${fmtDec1(r.delta_t)} / ${fmtDec1(r.dtr)} °C`;
     const rhLine = r.rh_pct != null ? `${fmtDec1(r.rh_pct)}%` : "ND";
 
     const gdpNodes = [];
@@ -205,14 +200,14 @@
         gdpNodes.push(document.createTextNode(text));
       }
     });
-    if (!gdpNodes.length) gdpNodes.push(document.createTextNode("N/D"));
+    if (!gdpNodes.length) gdpNodes.push(document.createTextNode("ND"));
 
     const hdiNodes = [];
     (r.hdi || []).forEach((item, idx) => {
       if (idx > 0) hdiNodes.push(document.createElement("br"));
       hdiNodes.push(document.createTextNode(formatHdiItem(item)));
     });
-    if (!hdiNodes.length) hdiNodes.push(document.createTextNode("N/D"));
+    if (!hdiNodes.length) hdiNodes.push(document.createTextNode("ND"));
 
     const dl = el(
       "dl",
@@ -223,20 +218,8 @@
         el("span", "fs-xs fw-500 muted", `(${r.census_year})`)
       ]),
       metricBox("Altitude (info)", [el("strong", "fw-600", `${fmtInt(r.alt_m)} m`)]),
-      metricBox("Latitude", [
-        (() => {
-          const s = el("strong", "fw-600", fmtCoord(r.lat, "N", "S"));
-          if (r.lat != null) s.title = `${r.lat.toFixed(4)}° (WGS 84)`;
-          return s;
-        })()
-      ]),
-      metricBox("Longitude", [
-        (() => {
-          const s = el("strong", "fw-600", fmtCoord(r.lon, "L", "O"));
-          if (r.lon != null) s.title = `${r.lon.toFixed(4)}° (WGS 84)`;
-          return s;
-        })()
-      ]),
+      metricBox("Latitude", [coordNode(r.lat, "N", "S")]),
+      metricBox("Longitude", [coordNode(r.lon, "L", "O")]),
       metricBox(
         "Clima · Média Anual",
         [
@@ -244,14 +227,14 @@
             "span",
             "d-flex flex-wrap items-center gap-1",
             el("code", "", r.koppen),
-            el("strong", "fw-600", annLine),
+            el("strong", "fw-600", fmtTemp(r.t_ann)),
             el("kbd", "fs-xs", r.ev)
           )
         ],
         "span-full"
       ),
-      metricBox("Máx. Verão (JFM)", [el("strong", "fw-600", sumMaxLine)]),
-      metricBox("Mín. Inverno (JJA)", [el("strong", "fw-600", winMinLine)]),
+      metricBox("Máx. Verão (JFM)", [el("strong", "fw-600", fmtTemp(r.t_sum_max))]),
+      metricBox("Mín. Inverno (JJA)", [el("strong", "fw-600", fmtTemp(r.t_win_min))]),
       metricBox("Ampl. / DTR", [el("strong", "fw-600", varLine)]),
       metricBox("Umidade (info)", [el("strong", "fw-600", rhLine)]),
       metricBox("PIB / Capita (US$)", gdpNodes, "span-full"),
@@ -276,7 +259,7 @@
   // #theme-toggle acts as an explicit in-session override without reload flash.
   function initThemeToggle() {
     const root = document.documentElement;
-    const btn = document.getElementById("theme-toggle");
+    const btn = dom.themeToggle;
     if (!btn) return;
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -307,9 +290,9 @@
     const tier = p.get("tier");
     const country = p.get("country");
     const q = p.get("q");
-    if (tier && VALID_TIERS.has(tier)) document.getElementById("tier").value = tier;
-    if (country && VALID_COUNTRIES.has(country)) document.getElementById("country").value = country;
-    if (q) document.getElementById("q").value = q;
+    if (tier && VALID_TIERS.has(tier)) dom.tier.value = tier;
+    if (country && VALID_COUNTRIES.has(country)) dom.country.value = country;
+    if (q) dom.q.value = q;
   }
 
   function writeUrlState(tier, country, q) {
@@ -318,24 +301,26 @@
     if (country !== "ALL") p.set("country", country);
     if (q) p.set("q", q);
     const qs = p.toString();
+    const hash = window.location.hash || "";
     try {
-      window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+      window.history.replaceState(null, "", qs ? `?${qs}${hash}` : `${window.location.pathname}${hash}`);
     } catch (_) {}
   }
 
   function prepareRecords(rawList) {
     return rawList
-      .filter((r) => r && typeof r === "object" && typeof r.city === "string" && Number.isFinite(Number(r.census_pop)))
+      .filter((r) => r && typeof r === "object" && typeof r.city === "string" && typeof r.census_pop === "number" && Number.isFinite(r.census_pop))
       .map((r) => {
         const desertLabel = r.desert_tag ? DESERT_PT[r.desert_tag] || "" : "";
         const tierLabel = TIER_PT[r.tier] || r.tier || "";
+        const gdpSrc = Array.isArray(r.gdp_pc) ? r.gdp_pc.map((g) => g.src || "").join(" ") : "";
         return {
           ...r,
-          _pop: Number(r.census_pop),
+          _pop: r.census_pop,
           _cityFold: fold(r.city),
           _countryFold: fold(r.country),
           _hay: fold(
-            `${r.city} ${CITY_PT[r.city] || ""} ${r.province} ${PROVINCE_PT[r.province] || ""} ${r.country} ${COUNTRY_PT[r.country] || ""} ${r.koppen} ${desertLabel} ${r.tier} ${tierLabel} ${r.notes || ""}`
+            `${r.city} ${CITY_PT[r.city] || ""} ${r.province} ${PROVINCE_PT[r.province] || ""} ${r.country} ${COUNTRY_PT[r.country] || ""} ${r.koppen} ${desertLabel} ${r.tier} ${tierLabel} ${r.ev || ""} ${gdpSrc} ${r.notes || ""}`
           )
         };
       })
@@ -345,32 +330,34 @@
   function updateKPIs() {
     const tier1 = data.filter((r) => r.tier === "Tier 1").length;
     const tier2 = data.filter((r) => r.tier === "Tier 2A" || r.tier === "Tier 2B").length;
-    document.getElementById("kpi-tier1").textContent = fmtInt(tier1);
-    document.getElementById("kpi-tier2").textContent = fmtInt(tier2);
-    document.getElementById("kpi-loaded").textContent = fmtInt(data.length);
+    dom.kpiTier1.textContent = fmtInt(tier1);
+    dom.kpiTier2.textContent = fmtInt(tier2);
+    dom.kpiLoaded.textContent = fmtInt(data.length);
   }
 
   function resetFilters(restoreFocus = false) {
     window.clearTimeout(searchTimer);
-    document.getElementById("tier").value = "Tier 1";
-    document.getElementById("country").value = "ALL";
-    document.getElementById("q").value = "";
+    dom.tier.value = "Tier 1";
+    dom.country.value = "ALL";
+    dom.q.value = "";
     render();
     if (restoreFocus) {
-      document.getElementById("q").focus();
+      dom.q.focus();
     }
   }
 
   function render() {
-    const tier = document.getElementById("tier").value;
-    const country = document.getElementById("country").value;
-    const rawQ = document.getElementById("q").value.trim();
+    if (!isLoaded) return;
+
+    const tier = dom.tier.value;
+    const country = dom.country.value;
+    const rawQ = dom.q.value.trim();
     const terms = fold(rawQ).split(/\s+/).filter(Boolean);
 
     writeUrlState(tier, country, rawQ);
 
     const isFiltered = tier !== "Tier 1" || country !== "ALL" || rawQ !== "";
-    document.getElementById("reset-filters").hidden = !isFiltered;
+    dom.resetFilters.hidden = !isFiltered;
 
     const list = data.filter((r) => {
       if (country !== "ALL" && r.country !== country) return false;
@@ -379,10 +366,9 @@
       return true;
     });
 
-    document.getElementById("count").textContent =
+    dom.count.textContent =
       `Exibindo ${fmtInt(list.length)} ${list.length === 1 ? "jurisdição" : "jurisdições"}`;
 
-    const container = document.getElementById("cards");
     const frag = document.createDocumentFragment();
 
     if (!list.length) {
@@ -401,14 +387,14 @@
           )
         )
       );
-      container.replaceChildren(frag);
+      dom.cards.replaceChildren(frag);
       return;
     }
 
     for (const r of list) {
       frag.append(buildCard(r, tier));
     }
-    container.replaceChildren(frag);
+    dom.cards.replaceChildren(frag);
   }
 
   async function loadCities() {
@@ -416,10 +402,9 @@
     const controller = new AbortController();
     activeController = controller;
 
-    const cardsEl = document.getElementById("cards");
-    const countEl = document.getElementById("count");
-    cardsEl.setAttribute("aria-busy", "true");
-    countEl.textContent = "Carregando…";
+    isLoaded = false;
+    dom.cards.setAttribute("aria-busy", "true");
+    dom.count.textContent = "Carregando…";
 
     try {
       const response = await fetch("./cities.json", { signal: controller.signal });
@@ -427,12 +412,13 @@
       const payload = await response.json();
       if (!Array.isArray(payload)) throw new Error("Formato JSON inválido");
       data = prepareRecords(payload);
+      isLoaded = true;
       updateKPIs();
       render();
     } catch (err) {
       if (err && err.name === "AbortError") return;
       const isFileProto = window.location.protocol === "file:";
-      countEl.textContent = `Erro ao carregar ./cities.json (${err.message})`;
+      dom.count.textContent = `Erro ao carregar ./cities.json (${err.message})`;
 
       const retryBtn = el("button", "outline secondary w-auto mt-2 mb-0 fs-sm", "Tentar novamente");
       retryBtn.type = "button";
@@ -463,34 +449,49 @@
           retryBtn
         )
       );
-      cardsEl.replaceChildren(alertCard);
+      dom.cards.replaceChildren(alertCard);
     } finally {
       if (activeController === controller) {
-        cardsEl.setAttribute("aria-busy", "false");
+        dom.cards.setAttribute("aria-busy", "false");
         activeController = null;
       }
     }
   }
 
   function init() {
+    dom = {
+      cards: document.getElementById("cards"),
+      count: document.getElementById("count"),
+      country: document.getElementById("country"),
+      filterForm: document.getElementById("filter-form"),
+      fxNote: document.getElementById("fx-note"),
+      kpiLoaded: document.getElementById("kpi-loaded"),
+      kpiTier1: document.getElementById("kpi-tier1"),
+      kpiTier2: document.getElementById("kpi-tier2"),
+      q: document.getElementById("q"),
+      resetFilters: document.getElementById("reset-filters"),
+      themeToggle: document.getElementById("theme-toggle"),
+      tier: document.getElementById("tier")
+    };
+
     initThemeToggle();
     syncFxNote();
     readUrlState();
 
-    document.getElementById("filter-form").addEventListener("submit", (e) => {
+    dom.filterForm.addEventListener("submit", (e) => {
       e.preventDefault();
       window.clearTimeout(searchTimer);
       render();
-      if (document.activeElement === document.getElementById("q")) {
-        document.getElementById("q").blur();
+      if (document.activeElement === dom.q) {
+        dom.q.blur();
       }
     });
 
-    document.getElementById("tier").addEventListener("change", render);
-    document.getElementById("country").addEventListener("change", render);
-    document.getElementById("reset-filters").addEventListener("click", () => resetFilters(false));
+    dom.tier.addEventListener("change", render);
+    dom.country.addEventListener("change", render);
+    dom.resetFilters.addEventListener("click", () => resetFilters(false));
 
-    document.getElementById("q").addEventListener("input", () => {
+    dom.q.addEventListener("input", () => {
       window.clearTimeout(searchTimer);
       searchTimer = window.setTimeout(render, 120);
     });

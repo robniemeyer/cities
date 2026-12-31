@@ -102,7 +102,7 @@
 .h-full { height: 100%; }
 .min-w-0 { min-width: 0; }
 .wrap-any { overflow-wrap: anywhere; }
-.card-perf { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+.card-perf { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 
 /* Typography */
 .fs-xs { font-size: 0.78rem; }
@@ -140,6 +140,7 @@
 /* Ergonomic Touch Targets & Reduced Motion */
 @media (pointer: coarse) {
   button, select, input[type="search"] { min-height: 2.75rem; }
+  details > summary { padding-block: 0.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

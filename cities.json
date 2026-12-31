@@ -25,7 +25,8 @@
         "g": "P",
         "cur": "ARS",
         "val": 30906459,
-        "yr": 2024
+        "yr": 2024,
+        "src": "AGCBA"
       }
     ],
     "hdi": [
@@ -40,7 +41,7 @@
         "val": 0.86
       }
     ],
-    "notes": "SMN 87585 OCBA; RH 64.6-78.7%"
+    "notes": "SMN 87585 OCBA; RH 64.6-78.7%; 2025 PBG share (~20% nat.) ~US$ 33,443"
   },
   {
     "country": "Argentina",
@@ -124,6 +125,51 @@
     "notes": "INMET 83842; RH 77.1-83.2%"
   },
   {
+    "country": "Argentina",
+    "province": "Córdoba",
+    "city": "Córdoba",
+    "census_pop": 1505250,
+    "census_year": 2022,
+    "alt_m": 440,
+    "lat": -31.4167,
+    "lon": -64.1833,
+    "koppen": "Cwa",
+    "desert_tag": null,
+    "t_warm": 24.7,
+    "t_cold": 10.8,
+    "t_ann": 18.4,
+    "t_sum_max": 29.6,
+    "t_win_min": 6.4,
+    "delta_t": 13.9,
+    "dtr": 12.3,
+    "rh_pct": 65.1,
+    "ev": "A",
+    "tier": "Tier 2B",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 18730985,
+        "yr": 2025,
+        "approx": true,
+        "src": "CEPAL/INDEC"
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.764
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.858
+      }
+    ],
+    "notes": "SMN 87345 Obs.; RH 55.7-73.6%; mun.-adj. PBG ~US$ 10,004 (0.87x prov.)"
+  },
+  {
     "country": "Uruguay",
     "province": "Montevideo",
     "city": "Montevideo",
@@ -140,7 +186,7 @@
     "t_sum_max": 26.7,
     "t_win_min": 8.0,
     "delta_t": 12.3,
-    "dtr": 9.4,
+    "dtr": 9.0,
     "rh_pct": 75.0,
     "ev": "A",
     "tier": "Tier 2B",
@@ -148,8 +194,9 @@
       {
         "g": "N",
         "cur": "USD",
-        "val": 24765,
-        "yr": 2025
+        "val": 25216,
+        "yr": 2025,
+        "src": "World Bank"
       }
     ],
     "hdi": [
@@ -207,7 +254,7 @@
         "val": 0.858
       }
     ],
-    "notes": "SMN 87480 Aero; RH 65.5-81.0%"
+    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,698)"
   },
   {
     "country": "Argentina",
@@ -519,15 +566,15 @@
     "alt_m": 698,
     "lat": -33.6117,
     "lon": -70.5758,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
+    "t_warm": 22.0,
+    "t_cold": 9.8,
+    "t_ann": 16.0,
     "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
+    "t_win_min": 4.5,
+    "delta_t": 12.2,
+    "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
     "tier": "Tier 2A",
@@ -535,9 +582,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -558,7 +604,7 @@
     "alt_m": 488,
     "lat": -33.5106,
     "lon": -70.7573,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
     "t_warm": 21.4,
     "t_cold": 8.2,
@@ -574,9 +620,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -646,7 +691,7 @@
     "t_cold": 12.3,
     "t_ann": 16.8,
     "t_sum_max": 26.1,
-    "t_win_min": 9.3,
+    "t_win_min": 9.5,
     "delta_t": 9.2,
     "dtr": 9.3,
     "rh_pct": 78.1,
@@ -807,15 +852,15 @@
     "alt_m": 543,
     "lat": -33.4489,
     "lon": -70.6693,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
+    "t_warm": 22.0,
+    "t_cold": 9.8,
+    "t_ann": 16.0,
     "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
+    "t_win_min": 4.5,
+    "delta_t": 12.2,
+    "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
     "tier": "Tier 2A",
@@ -823,9 +868,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -862,9 +906,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 57951,
-        "ppp": 103137,
-        "yr": 2023,
+        "val": 49062,
+        "yr": 2024,
         "skew": true
       }
     ],
@@ -929,15 +972,15 @@
     "alt_m": 600,
     "lat": -33.5227,
     "lon": -70.5982,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
+    "t_warm": 22.0,
+    "t_cold": 9.8,
+    "t_ann": 16.0,
     "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
+    "t_win_min": 4.5,
+    "delta_t": 12.2,
+    "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
     "tier": "Tier 2A",
@@ -945,9 +988,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1237,9 +1279,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 13336,
-        "ppp": 23734,
-        "yr": 2023
+        "val": 11792,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1249,7 +1290,7 @@
         "val": 0.894
       }
     ],
-    "notes": "DMC 330007 Punta Ángeles proxy; RH 70.0-80.0%"
+    "notes": "DMC 330002 Punta Ángeles proxy; RH 70.0-80.0%"
   },
   {
     "country": "Argentina",
@@ -1433,15 +1474,15 @@
     "alt_m": 570,
     "lat": -33.5922,
     "lon": -70.6996,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
+    "t_warm": 22.0,
+    "t_cold": 9.8,
+    "t_ann": 16.0,
     "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
+    "t_win_min": 4.5,
+    "delta_t": 12.2,
+    "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
     "tier": "Tier 2A",
@@ -1449,9 +1490,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1520,15 +1560,15 @@
     "alt_m": 709,
     "lat": -33.4117,
     "lon": -70.5673,
-    "koppen": "Csb",
+    "koppen": "BSk",
     "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
+    "t_warm": 22.0,
+    "t_cold": 9.8,
+    "t_ann": 16.0,
     "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
+    "t_win_min": 4.5,
+    "delta_t": 12.2,
+    "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
     "tier": "Tier 2A",
@@ -1536,9 +1576,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
+        "val": 14931,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1575,9 +1614,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 13336,
-        "ppp": 23734,
-        "yr": 2023
+        "val": 11792,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1587,7 +1625,7 @@
         "val": 0.894
       }
     ],
-    "notes": "DMC 330007 Faro Punta Ángeles; RH 70.0-80.0%"
+    "notes": "DMC 330002 Faro Punta Ángeles; RH 70.0-80.0%"
   },
   {
     "country": "Argentina",
@@ -1657,9 +1695,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 13961,
-        "ppp": 24847,
-        "yr": 2023
+        "val": 12468,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1685,20 +1722,19 @@
     "t_warm": 22.1,
     "t_cold": 7.2,
     "t_ann": 14.7,
-    "t_sum_max": null,
-    "t_win_min": null,
+    "t_sum_max": 26.8,
+    "t_win_min": 2.2,
     "delta_t": 14.9,
-    "dtr": 18.0,
+    "dtr": 11.1,
     "rh_pct": 60.8,
     "ev": "C",
-    "tier": "Tier 2A",
+    "tier": "Tier 2B",
     "gdp_pc": [
       {
         "g": "R",
         "cur": "USD",
-        "val": 15478,
-        "ppp": 27547,
-        "yr": 2023
+        "val": 14678,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1708,7 +1744,7 @@
         "val": 0.846
       }
     ],
-    "notes": "Climate-Data.org modeled (DMC 340045 since 2016); RH 53.0-67.0%"
+    "notes": "Climate-Data.org modeled (un-spliced; DMC 340045 since 2016); RH 53.0-67.0%"
   },
   {
     "country": "Argentina",
@@ -1816,9 +1852,8 @@
       {
         "g": "R",
         "cur": "USD",
-        "val": 13961,
-        "ppp": 24847,
-        "yr": 2023
+        "val": 12468,
+        "yr": 2024
       }
     ],
     "hdi": [
@@ -1829,320 +1864,5 @@
       }
     ],
     "notes": "DMC 290004 (142 m); RH 79.0-83.0%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Ñuñoa",
-    "census_pop": 241467,
-    "census_year": 2024,
-    "alt_m": 600,
-    "lat": -33.4569,
-    "lon": -70.5977,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
-    "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Peñalolén",
-    "census_pop": 236478,
-    "census_year": 2024,
-    "alt_m": 665,
-    "lat": -33.4864,
-    "lon": -70.5335,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
-    "t_sum_max": 29.3,
-    "t_win_min": null,
-    "delta_t": 13.2,
-    "dtr": 17.3,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%"
-  },
-  {
-    "country": "Chile",
-    "province": "Maule",
-    "city": "Talca",
-    "census_pop": 232131,
-    "census_year": 2024,
-    "alt_m": 102,
-    "lat": -35.4264,
-    "lon": -71.6554,
-    "koppen": "Csb/Csa",
-    "desert_tag": null,
-    "t_warm": 21.5,
-    "t_cold": 8.4,
-    "t_ann": 14.8,
-    "t_sum_max": null,
-    "t_win_min": null,
-    "delta_t": 13.1,
-    "dtr": 18.8,
-    "rh_pct": 74.4,
-    "ev": "A*",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 11772,
-        "ppp": 20951,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.817
-      }
-    ],
-    "notes": "UTalca Agro 1991-2020; RH 58.2-89.5%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Pudahuel",
-    "census_pop": 227820,
-    "census_year": 2024,
-    "alt_m": 474,
-    "lat": -33.4414,
-    "lon": -70.7492,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
-    "t_sum_max": 29.3,
-    "t_win_min": 3.2,
-    "delta_t": 13.2,
-    "dtr": 16.7,
-    "rh_pct": 64.0,
-    "ev": "A",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "notes": "DMC 330021 Airport; RH 50.0-79.0%"
-  },
-  {
-    "country": "Chile",
-    "province": "Biobío",
-    "city": "Los Ángeles",
-    "census_pop": 219441,
-    "census_year": 2024,
-    "alt_m": 139,
-    "lat": -37.4689,
-    "lon": -72.3527,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 20.6,
-    "t_cold": 7.8,
-    "t_ann": 13.7,
-    "t_sum_max": 27.2,
-    "t_win_min": 5.0,
-    "delta_t": 12.8,
-    "dtr": 17.1,
-    "rh_pct": 73.0,
-    "ev": "C",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 13161,
-        "ppp": 23423,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.852
-      }
-    ],
-    "notes": "Weatherbase proxy (DMC 370033 queued); RH 59.0-86.0%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Rio Grande do Sul",
-    "city": "Passo Fundo",
-    "census_pop": 206215,
-    "census_year": 2022,
-    "alt_m": 687,
-    "lat": -28.2628,
-    "lon": -52.4067,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 22.3,
-    "t_cold": 12.5,
-    "t_ann": 17.8,
-    "t_sum_max": 27.8,
-    "t_win_min": 9.3,
-    "delta_t": 9.8,
-    "dtr": 10.7,
-    "rh_pct": 72.9,
-    "ev": "A",
-    "tier": "Tier 2B",
-    "gdp_pc": [
-      {
-        "g": "M",
-        "cur": "BRL",
-        "val": 68228,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.776
-      }
-    ],
-    "notes": "INMET 83914 EMBRAPA Trigo; RH 65.1-78.9%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Quilicura",
-    "census_pop": 205624,
-    "census_year": 2024,
-    "alt_m": 485,
-    "lat": -33.3646,
-    "lon": -70.7289,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
-    "t_sum_max": 29.3,
-    "t_win_min": 3.2,
-    "delta_t": 13.2,
-    "dtr": 16.7,
-    "rh_pct": 64.0,
-    "ev": "A",
-    "tier": "Tier 2A",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 17251,
-        "ppp": 30702,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "notes": "DMC 330021 proxy; RH 50.0-79.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Ezeiza",
-    "census_pop": 201511,
-    "census_year": 2022,
-    "alt_m": 20,
-    "lat": -34.8544,
-    "lon": -58.5236,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2B",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
-      }
-    ],
-    "notes": "SMN 87576 Aero; priv. dw. 198,620; RH 64.1-79.7%"
   }
 ]

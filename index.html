@@ -4,8 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>Cities · América do Sul (&gt;200 mil)</title>
-  <meta name="description" content="Referência auditada de cidades ao sul do Trópico de Capricórnio na América do Sul com mais de 200 mil habitantes, PIB per capita a partir de US$ 10.000 e média anual entre 13,5 °C e 19,5 °C." />
+  <title>Cities · América do Sul (&gt;250 mil)</title>
+  <meta name="description" content="Referência auditada de cidades ao sul do Trópico de Capricórnio na América do Sul com mais de 250 mil habitantes (corte da OCDE), PIB per capita a partir de US$ 10.000 e média anual entre 13,5 °C e 19,5 °C." />
+  <link rel="canonical" href="https://robniemeyer.github.io/cities/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Optional SRI: curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css | openssl dgst -sha384 -binary | openssl base64 -A -->
   <link
@@ -24,9 +25,9 @@
     <div class="d-flex jc-between items-start gap-2">
       <hgroup class="mb-2 min-w-0">
         <h1 class="mb-1">Cities</h1>
-        <p class="m-0 fs-sm muted">América do Sul · &gt;200 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C · Sul de Capricórnio</p>
+        <p class="m-0 fs-sm muted">América do Sul · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C · Sul de Capricórnio</p>
       </hgroup>
-      <button id="theme-toggle" class="outline secondary w-auto m-0 shrink-0 nowrap fs-sm" type="button" aria-pressed="false">Tema</button>
+      <button id="theme-toggle" class="outline secondary w-auto m-0 shrink-0 nowrap fs-sm" type="button" aria-label="Modo escuro" aria-pressed="false">Tema</button>
     </div>
   </header>
 
@@ -43,12 +44,12 @@
         <h2 id="intro-heading" class="fs-lg mb-2 lh-tight">Sobre o projeto e critérios</h2>
         <p class="fs-sm lh-snug mb-2">
           O <strong>Cities</strong> é uma referência auditada de jurisdições urbanas da América do Sul que atendem simultaneamente a
-          cinco critérios objetivos: <strong>mais de 200 mil habitantes</strong> nos censos nacionais oficiais mais recentes
-          (AR/BR/PY 2022, UY 2023 e CL 2024), <strong>PIB per capita &ge; US$ 10.000</strong> (câmbio oficial vigente em 31/12/2026),
+          cinco critérios objetivos: <strong>mais de 250 mil habitantes</strong> (corte populacional metropolitano da OCDE, aplicado aos censos nacionais oficiais
+          mais recentes: AR/BR/PY 2022, UY 2023 e CL 2024), <strong>PIB per capita &ge; US$ 10.000</strong> (câmbio oficial vigente em 31/12/2026),
           <strong>temperatura média anual entre 13,5 °C e 19,5 °C</strong> (<code>13,5 &lt; média &le; 19,5 °C</code>, com mês mais frio
           <code>&lt; 18,0 °C</code>), localização <strong>ao sul do Trópico de Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e
-          enquadramento em <strong>Tier 1, Tier 2A ou Tier 2B</strong>. De <strong>227 jurisdições auditadas</strong> em cinco países,
-          <strong>52 qualificadas</strong> permanecem nesta base.
+          enquadramento em <strong>Tier 1, Tier 2A ou Tier 2B</strong>. Do universo inicial de <strong>227 jurisdições auditadas (&gt;200 mil hab.)</strong> em cinco países,
+          <strong>45 qualificadas (&gt;250 mil hab.)</strong> permanecem nesta base.
         </p>
         <p class="fs-sm lh-snug muted mb-3">
           Não mantemos lista de radar nem registros excluídos — novas cidades poderão ser incorporadas em revisões futuras caso passem
@@ -76,9 +77,9 @@
           <div class="p-2 b-1 r-2 bg-subtle min-w-0">
             <strong class="d-block fs-sm mb-1">Tier 2B · Verão quente ou modelado</strong>
             <p class="m-0 fs-xs muted lh-snug">
-              Clima subtropical ameno com média anual <code>13,5–19,5 °C</code> e verão mais quente (<code>22,1–24,9 °C</code>,
-              amplitude sazonal <code>&le; 15,0 °C</code> e <code>DTR &le; 14,0 °C</code>), ou médias compatíveis com Tier 1 apoiadas
-              apenas em dados modelados (evidência <code>C</code>).
+              Clima subtropical ameno com média anual <code>13,5–19,5 °C</code>, verão até <code>24,9 °C</code>, amplitude sazonal
+              <code>&le; 15,0 °C</code> e <code>DTR &le; 14,0 °C</code> — incluindo verão acima de <code>22,0 °C</code>, amplitude sazonal
+              entre <code>14,1</code> e <code>15,0 °C</code> ou evidência modelada <code>C</code> retida por segurança.
             </p>
           </div>
         </div>
@@ -101,7 +102,7 @@
       </div>
       <div class="p-2 b-1 r-2 bg-subtle">
         <strong id="kpi-loaded" class="d-block fs-xl lh-tight tabular">—</strong>
-        <span class="fs-xs muted">Qualificadas</span>
+        <span class="fs-xs muted">Qualificadas (&gt;250 mil)</span>
       </div>
     </section>
 
@@ -138,7 +139,7 @@
       </article>
     </section>
 
-    <section id="results" aria-labelledby="results-heading">
+    <section id="results" tabindex="-1" aria-labelledby="results-heading">
       <h2 id="results-heading" class="sr-only">Lista de cidades</h2>
       <div class="d-flex flex-wrap jc-between items-center gap-2 mb-3 fs-sm muted">
         <p id="count" class="m-0" role="status" aria-live="polite" aria-atomic="true">Carregando…</p>
@@ -158,7 +159,7 @@
         <li><strong>Coordenadas (WGS 84):</strong> Sede municipal / centro urbano em graus decimais (exibidas em graus S/O no cartão). Todas as cidades estão ao sul do Trópico de Capricórnio (<code>23°26′08,8″ S</code> = <code>-23,4358°</code> em 2026).</li>
         <li><strong>Temperaturas no cartão:</strong> <code>Máx. Verão (JFM)</code> é a média das máximas diárias de janeiro, fevereiro e março; <code>Média Anual</code> é a média de janeiro a dezembro (faixa obrigatória <code>13,5 &lt; média &le; 19,5 °C</code>); <code>Mín. Inverno (JJA)</code> é a média das mínimas diárias de junho, julho e agosto; <code>ND</code> indica dado não definido na estação primária. A classificação de tiers permanece ancorada às médias mensais (<code>t_warm</code>, <code>t_cold</code>, <code>t_ann</code>, <code>delta_t</code>, <code>dtr</code>).</li>
         <li><strong>Evidência climática:</strong> <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados/secundários (não podem receber Tier 1).</li>
-        <li><strong>Árido / Neblina:</strong> Tag meramente informativa — <code>Árido / Neblina</code> para desertos costeiros de neblina (corrente de Humboldt).</li>
+        <li><strong>Árido / Neblina:</strong> Tag meramente informativa — <code>Árido / Neblina</code> para desertos costeiros de neblina (corrente de Humboldt); <code>Árido</code> reservado para desertos frios não costeiros.</li>
         <li><strong>Escalas de IDH:</strong> Não compare escalas globais (<code>GDL-23</code>, <code>GDL-22</code>) diretamente com domésticas (<code>IDHM-10</code>, <code>IDH-CL24</code>, <code>IDHP-24</code>, <code>IDHDep-22</code>, <code>IDERE-22</code>).</li>
         <li><strong>Câmbio (PIB / Capita):</strong> Valores em moeda local (<code>BRL</code>, <code>ARS</code>) convertidos para dólar americano na interface com <span id="fx-note">taxas oficiais vigentes em 31/12/2026 (1 US$ = R$ 5,6768 BCB PTAX · 1 US$ = ARS 1.628,80 BCRA Com. A 3500)</span>. Apenas jurisdições com PIB per capita <code>&ge; US$ 10.000</code> são mantidas.</li>
         <li><strong>Granularidade:</strong> <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial · <code>[N]</code> Nacional · <code>*</code> viés por mineração, porto ou polo industrial.</li>
@@ -168,7 +169,7 @@
 
   <footer class="container">
     <small class="muted">
-      Repositório: <a href="https://github.com/robniemeyer/cities/" target="_blank" rel="noopener">github.com/robniemeyer/cities</a>
+      Repositório: <a href="https://github.com/robniemeyer/cities/" target="_blank" rel="noopener noreferrer">github.com/robniemeyer/cities</a>
     </small>
   </footer>
 </body>
