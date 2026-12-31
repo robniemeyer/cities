@@ -186,9 +186,15 @@
       badges.length ? el("div", "d-flex flex-wrap gap-1 shrink-0", ...badges) : null
     );
 
-    const tempLine = `${fmtDec1(r.t_warm)} / ${fmtDec1(r.t_cold)} / ${fmtDec1(r.t_ann)} °C`;
-    const varLine = `${fmtDec1(r.delta_t)} / ${fmtDec1(r.dtr)} °C`;
-    const rhLine = r.rh_pct != null ? `${fmtDec1(r.rh_pct)}%` : "—";
+    const fmtTemp = (v) => (v == null ? "ND" : `${fmtDec1(v)} °C`);
+    const sumMaxLine = fmtTemp(r.t_sum_max);
+    const annLine = fmtTemp(r.t_ann);
+    const winMinLine = fmtTemp(r.t_win_min);
+    const varLine =
+      r.delta_t == null && r.dtr == null
+        ? "ND"
+        : `${r.delta_t == null ? "ND" : fmtDec1(r.delta_t)} / ${r.dtr == null ? "ND" : fmtDec1(r.dtr)} °C`;
+    const rhLine = r.rh_pct != null ? `${fmtDec1(r.rh_pct)}%` : "ND";
 
     const gdpNodes = [];
     (r.gdp_pc || []).forEach((item, idx) => {
@@ -221,18 +227,20 @@
       ]),
       metricBox("Altitude (info)", [el("strong", "fw-600", `${fmtInt(r.alt_m)} m`)]),
       metricBox(
-        "Clima · Q / F / Anual",
+        "Clima · Média Anual",
         [
           el(
             "span",
             "d-flex flex-wrap items-center gap-1",
             el("code", "", r.koppen),
-            el("strong", "fw-600", tempLine),
+            el("strong", "fw-600", annLine),
             el("kbd", "fs-xs", r.ev)
           )
         ],
         "span-full"
       ),
+      metricBox("Máx. Verão (JFM)", [el("strong", "fw-600", sumMaxLine)]),
+      metricBox("Mín. Inverno (JJA)", [el("strong", "fw-600", winMinLine)]),
       metricBox("Ampl. / DTR", [el("strong", "fw-600", varLine)]),
       metricBox("Umidade (info)", [el("strong", "fw-600", rhLine)]),
       metricBox("PIB / Capita (US$)", gdpNodes, "span-full"),

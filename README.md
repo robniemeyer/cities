@@ -22,7 +22,7 @@ curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.l
 
 ```text
 cities/
-├── AGENTS.md      # Maintenance contract, 20-key typed JSON schema, invariants, ORDER BY
+├── AGENTS.md      # Maintenance contract, 22-key typed JSON schema, invariants, ORDER BY
 ├── README.md      # Audited universe, Tier 1 overview, Data Dictionary, license
 ├── SOURCES.md     # Primary agencies, authority grades, verification dates, and URLs
 ├── app.js         # Fetch API loader, DOM-safe card renderer, multi-term search, Intl pt-BR, URL sync
@@ -54,26 +54,26 @@ cities/
 
 ## Tier 1: All 16 Qualifying Cities (`ORDER BY census_pop DESC, city ASC`)
 
-| City | Province / Region | Country | Census Pop. | Alt. (m, info) | Köppen | Desert (info) | Warm / Cold / Ann. (°C) | Range / DTR (°C) | RH (%, info) | Ev. | GDP per Capita (USD, FX 2026-12-31) | HDI (Scale-Tagged) |
+| City | Province / Region | Country | Census Pop. | Alt. (m, info) | Köppen | Desert (info) | Max Summer JFM / Ann. / Min Winter JJA (°C) | Range / DTR (°C) | RH (%, info) | Ev. | GDP per Capita (USD, FX 2026-12-31) | HDI (Scale-Tagged) |
 | :--- | :--- | :--- | ---: | ---: | :--- | :--- | :--- | :--- | ---: | :---: | :--- | :--- |
-| **Curitiba** | Paraná | Brazil | 1,773,718 (2022) | 931 | `Cfb` | — | 21.4 / 13.8 / 17.8 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 11,924 (2023) | [M] IDHM-10 0.823 |
-| **Mar del Plata** | Buenos Aires | Argentina | 667,082 (2022) | 15 | `Cfb` | — | 20.3 / 7.5 / 14.0 | 12.8 / 11.9 | 78.3 | `A` | [M] ~USD 2,394 (2023) · [P] USD 10,118 (2025) | [P] IDHP-24 0.741 · [R] GDL-22 0.858 |
-| **Salta** | Salta | Argentina | 591,113 (2022) | 1,152 | `Cwa` | — | 21.7 / 10.1 / 16.9 | 11.6 / 12.4 | 71.9 | `A` | [N] USD 9,271 (2025; below nat. avg) | [P] IDHP-24 0.719 · [R] GDL-22 0.860 |
-| **Caxias do Sul** | Rio Grande do Sul | Brazil | 463,501 (2022) | 817 | `Cfb` | — | 21.5 / 12.3 / 16.8 | 9.2 / 9.3 | 78.1 | `A*` | [M] USD 14,389 (2023) | [M] IDHM-10 0.782 |
-| **Antofagasta** | Antofagasta | Chile | 401,096 (2024) | 40 | `BWk/BWn` | Arid / Fog | 20.2 / 13.8 / 16.7 | 6.4 / 6.2 | 75.0 | `A` | [R] USD 57,951 [PPP 103,137] (2023)* | [R] GDL-23 0.900 |
-| **Ponta Grossa** | Paraná | Brazil | 358,371 (2022) | 975 | `Cfb` | — | 21.4 / 13.8 / 17.8 | 7.6 / 10.4 | 77.2 | `B` | [M] USD 12,575 (2023) | [M] IDHM-10 0.763 |
-| **Viña del Mar** | Valparaíso | Chile | 334,871 (2024) | 15 | `Csb` | — | 17.9 / 12.1 / 14.9 | 5.8 / 8.3 | 76.0 | `A` | [R] USD 13,336 [PPP 23,734] (2023) | [R] GDL-23 0.894 |
-| **São José dos Pinhais** | Paraná | Brazil | 329,628 (2022) | 908 | `Cfb` | — | 21.4 / 13.8 / 17.8 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 18,147 (2023)* | [M] IDHM-10 0.758 |
-| **San Salvador de Jujuy** | Jujuy | Argentina | 310,943 (2022) | 1,259 | `Cwb/Cwa` | — | 21.3 / 10.2 / 16.7 | 11.1 / 11.5 | 76.1 | `A` | [P] USD 9,350 (DIPEC; 2025) · [N] USD 9,271 (2025) | [P] IDHP-24 0.761 · [R] GDL-22 0.860 |
-| **Valparaíso** | Valparaíso | Chile | 284,938 (2024) | 21 | `Csb` | — | 17.9 / 12.1 / 14.9 | 5.8 / 8.3 | 76.0 | `A` | [R] USD 13,336 [PPP 23,734] (2023) | [R] GDL-23 0.894 |
-| **Puerto Montt** | Los Lagos | Chile | 277,040 (2024) | 14 | `Cfb` | — | 14.3 / 6.4 / 10.3 | 7.9 / 10.8 | 85.0 | `A` | [R] USD 13,748 [PPP 24,467] (2023) | [R] GDL-23 0.821 |
-| **Coquimbo** | Coquimbo | Chile | 263,719 (2024) | 15 | `BWk/BWn` | Arid / Fog | 17.9 / 11.4 / 14.5 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 13,961 [PPP 24,847] (2023) | [R] GDL-23 0.856 |
-| **La Serena** | Coquimbo | Chile | 250,141 (2024) | 28 | `BWk/BWn` | Arid / Fog | 17.9 / 11.4 / 14.5 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 13,961 [PPP 24,847] (2023) | [R] GDL-23 0.856 |
-| **Colombo** | Paraná | Brazil | 232,212 (2022) | 1,016 | `Cfb` | — | 21.4 / 13.8 / 17.8 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 5,787 (2023) | [M] IDHM-10 0.733 |
-| **Concepción** | Biobío | Chile | 230,375 (2024) | 12 | `Csb` | — | 17.1 / 9.5 / 13.1 | 7.6 / 11.8 | 81.0 | `A` | [R] USD 13,161 [PPP 23,423] (2023) | [R] GDL-23 0.852 |
-| **Comodoro Rivadavia** | Chubut | Argentina | 201,228 (2022) | 61 | `BSk/BWk` | Arid | 19.8 / 6.7 / 13.2 | 13.1 / 12.8 | 49.3 | `A` | [N] USD 9,271 (2025; above nat. avg) | [P] IDHP-24 0.763 · [R] GDL-22 0.857 |
+| **Curitiba** | Paraná | Brazil | 1,773,718 (2022) | 931 | `Cfb` | — | 26.3 / 17.8 / 9.9 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 11,924 (2023) | [M] IDHM-10 0.823 |
+| **Mar del Plata** | Buenos Aires | Argentina | 667,082 (2022) | 15 | `Cfb` | — | 25.2 / 14.0 / 3.8 | 12.8 / 11.9 | 78.3 | `A` | [M] ~USD 2,394 (2023) · [P] USD 10,118 (2025) | [P] IDHP-24 0.741 · [R] GDL-22 0.858 |
+| **Salta** | Salta | Argentina | 591,113 (2022) | 1,152 | `Cwa` | — | 26.4 / 16.9 / 4.1 | 11.6 / 12.4 | 71.9 | `A` | [N] USD 9,271 (2025; below nat. avg) | [P] IDHP-24 0.719 · [R] GDL-22 0.860 |
+| **Caxias do Sul** | Rio Grande do Sul | Brazil | 463,501 (2022) | 817 | `Cfb` | — | 26.1 / 16.8 / 9.3 | 9.2 / 9.3 | 78.1 | `A*` | [M] USD 14,389 (2023) | [M] IDHM-10 0.782 |
+| **Antofagasta** | Antofagasta | Chile | 401,096 (2024) | 40 | `BWk/BWn` | Arid / Fog | 23.3 / 16.7 / 12.1 | 6.4 / 6.2 | 75.0 | `A` | [R] USD 57,951 [PPP 103,137] (2023)* | [R] GDL-23 0.900 |
+| **Ponta Grossa** | Paraná | Brazil | 358,371 (2022) | 975 | `Cfb` | — | 27.1 / 17.8 / 9.5 | 7.6 / 10.4 | 77.2 | `B` | [M] USD 12,575 (2023) | [M] IDHM-10 0.763 |
+| **Viña del Mar** | Valparaíso | Chile | 334,871 (2024) | 15 | `Csb` | — | 22.0 / 14.9 / 8.4 | 5.8 / 8.3 | 76.0 | `A` | [R] USD 13,336 [PPP 23,734] (2023) | [R] GDL-23 0.894 |
+| **São José dos Pinhais** | Paraná | Brazil | 329,628 (2022) | 908 | `Cfb` | — | 26.3 / 17.8 / 9.9 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 18,147 (2023)* | [M] IDHM-10 0.758 |
+| **San Salvador de Jujuy** | Jujuy | Argentina | 310,943 (2022) | 1,259 | `Cwb/Cwa` | — | ND / 16.7 / ND | 11.1 / 11.5 | 76.1 | `A` | [P] USD 9,350 (DIPEC; 2025) · [N] USD 9,271 (2025) | [P] IDHP-24 0.761 · [R] GDL-22 0.860 |
+| **Valparaíso** | Valparaíso | Chile | 284,938 (2024) | 21 | `Csb` | — | 22.0 / 14.9 / 8.4 | 5.8 / 8.3 | 76.0 | `A` | [R] USD 13,336 [PPP 23,734] (2023) | [R] GDL-23 0.894 |
+| **Puerto Montt** | Los Lagos | Chile | 277,040 (2024) | 14 | `Cfb` | — | 19.3 / 10.3 / 3.9 | 7.9 / 10.8 | 85.0 | `A` | [R] USD 13,748 [PPP 24,467] (2023) | [R] GDL-23 0.821 |
+| **Coquimbo** | Coquimbo | Chile | 263,719 (2024) | 15 | `BWk/BWn` | Arid / Fog | 21.1 / 14.5 / 7.9 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 13,961 [PPP 24,847] (2023) | [R] GDL-23 0.856 |
+| **La Serena** | Coquimbo | Chile | 250,141 (2024) | 28 | `BWk/BWn` | Arid / Fog | 21.1 / 14.5 / 7.9 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 13,961 [PPP 24,847] (2023) | [R] GDL-23 0.856 |
+| **Colombo** | Paraná | Brazil | 232,212 (2022) | 1,016 | `Cfb` | — | 26.3 / 17.8 / 9.9 | 7.6 / 9.6 | 80.5 | `A` | [M] USD 5,787 (2023) | [M] IDHM-10 0.733 |
+| **Concepción** | Biobío | Chile | 230,375 (2024) | 12 | `Csb` | — | 22.3 / 13.1 / 6.1 | 7.6 / 11.8 | 81.0 | `A` | [R] USD 13,161 [PPP 23,423] (2023) | [R] GDL-23 0.852 |
+| **Comodoro Rivadavia** | Chubut | Argentina | 201,228 (2022) | 61 | `BSk/BWk` | Arid | 24.7 / 13.2 / ND | 13.1 / 12.8 | 49.3 | `A` | [N] USD 9,271 (2025; above nat. avg) | [P] IDHP-24 0.763 · [R] GDL-22 0.857 |
 
-## Data Dictionary (`cities.json` — 20 Keys)
+## Data Dictionary (`cities.json` — 22 Keys)
 
 | Key | Type | Meaning & Units |
 | :--- | :--- | :--- |
@@ -87,7 +87,9 @@ cities/
 | `desert_tag` | `string \| null` | Neutral moisture/desert metadata (`"arid_fog"`, `"arid"`, or `null`) |
 | `t_warm` | `number \| null` | Warmest-month mean temperature (°C) |
 | `t_cold` | `number \| null` | Coldest-month mean temperature (°C) |
-| `t_ann` | `number \| null` | Annual mean temperature (°C) |
+| `t_ann` | `number \| null` | Annual mean temperature, Jan–Dec (°C) |
+| `t_sum_max` | `number \| null` | Average maximum summer temperature, Jan–Mar (°C; `null` = `ND`) |
+| `t_win_min` | `number \| null` | Average minimum winter temperature, Jun–Aug (°C; `null` = `ND`) |
 | `delta_t` | `number \| null` | Seasonal temperature range `t_warm - t_cold` (°C) |
 | `dtr` | `number \| null` | Warmest-month mean diurnal temperature range `Tmax - Tmin` (°C) |
 | `rh_pct` | `number \| null` | Annual mean ambient relative humidity in `%` (informational) |

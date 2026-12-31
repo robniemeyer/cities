@@ -28,7 +28,7 @@ Evaluate thermal eligibility (`climate_tier`) independently from population (`ti
 
 ### Physics Invariants (Must Hold Before Classification)
 - `alt_m >= 0` (informational; any non-negative elevation allowed)
-- `t_cold <= t_ann <= t_warm`
+- `t_cold <= t_ann <= t_warm` (and `t_win_min <= t_ann <= t_sum_max` whenever present)
 - `abs((t_warm - t_cold) - delta_t) <= 0.15`
 - `0.0 < dtr <= 26.0`
 - `0.0 <= rh_pct <= 100.0` (when present; informational only)
@@ -49,13 +49,13 @@ Evaluate thermal eligibility (`climate_tier`) independently from population (`ti
 - Selected near-threshold census candidates (`180000 <= census_pop <= 200000`, non-exhaustive) -> `Watchlist`
 - Otherwise -> `Excluded`
 
-## 4. `cities.json` Schema (JSON Array, 20 Typed Keys per Object)
+## 4. `cities.json` Schema (JSON Array, 22 Typed Keys per Object)
 
-Keys: `country`, `province`, `city`, `census_pop`, `census_year`, `alt_m`, `koppen`, `desert_tag`, `t_warm`, `t_cold`, `t_ann`, `delta_t`, `dtr`, `rh_pct`, `ev`, `climate_tier`, `tier`, `gdp_pc`, `hdi`, `notes`.
+Keys: `country`, `province`, `city`, `census_pop`, `census_year`, `alt_m`, `koppen`, `desert_tag`, `t_warm`, `t_cold`, `t_ann`, `t_sum_max`, `t_win_min`, `delta_t`, `dtr`, `rh_pct`, `ev`, `climate_tier`, `tier`, `gdp_pc`, `hdi`, `notes`.
 
 - `province`: Official first-level administrative unit (Province in AR, State in BR, Region in CL, Department in PY/UY). Displayed with `city` and `country` in every card header.
 - `desert_tag`: Neutral informational tag — `"arid_fog"` (rendered as `Árido / Neblina` for coastal fog deserts), `"arid"` (rendered as `Árido` for Patagonian arid/semi-arid steppe-desert), or `null`. Never wire to a filter switch.
-- Store numeric fields (`census_pop`, `census_year`, `alt_m`, `t_warm`, `t_cold`, `t_ann`, `delta_t`, `dtr`, `rh_pct`) as native JSON numbers or `null` (never strings).
+- Store numeric fields (`census_pop`, `census_year`, `alt_m`, `t_warm`, `t_cold`, `t_ann`, `t_sum_max`, `t_win_min`, `delta_t`, `dtr`, `rh_pct`) as native JSON numbers or `null` (never strings; `null` renders as `ND` in the UI). Never invent `t_sum_max` (Jan–Mar mean daily max) or `t_win_min` (Jun–Aug mean daily min) if monthly normals are unavailable.
 - `gdp_pc`: Non-empty array of typed objects `{ g, cur, val, yr, [ppp], [approx], [skew], [rel], [src] }`, where `val` stores the canonical source agency value in exact native currency units (`BRL`, `ARS`, or `USD`) and `rel` is `"above_nat"` or `"below_nat"`. Standardized USD display in the web UI is computed centrally from `FX_AS_OF` and `FX_PER_USD` at the top of `app.js` (update those constants periodically instead of duplicating converted USD inside `cities.json`).
 - `hdi`: Non-empty array of typed objects `{ g, scale, val }` (e.g., `{ "g": "M", "scale": "IDHM-10", "val": 0.823 }`). Localization to `pt-BR` runs purely via `Intl.NumberFormat("pt-BR")` in `app.js` with zero regexes.
 - **Evidence Grades (`ev`):** `A` (primary 1991–2020 WMO normal), `A*` (1991–2020 with documented partial fill), `A/B` (1991–2020 T/P + 1961–1990 RH), `B` (primary 1954–2010), `C` (modeled/secondary; cannot hold `Tier 1`).
@@ -64,7 +64,7 @@ Keys: `country`, `province`, `city`, `census_pop`, `census_year`, `alt_m`, `kopp
 
 ## 5. Pre-Commit Checklist
 
-- [ ] `cities.json` is valid UTF-8 JSON (100 objects × 20 typed keys, typed `gdp_pc`/`hdi` arrays), populated `province`, and strict `ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC`.
+- [ ] `cities.json` is valid UTF-8 JSON (100 objects × 22 typed keys, typed `gdp_pc`/`hdi` arrays), populated `province`, and strict `ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC`.
 - [ ] Universe sum reconciles (`Tier 1: 16 + Tier 2A: 14 + Tier 2B: 61 + Excluded: 136 = 227`).
 - [ ] Zero altitude, humidity, desert, or 2026-estimate controls; `alt_m`, `rh_pct`, and `desert_tag` preserved neutrally.
 - [ ] `index.html` links pinned `blades@3.1.6/css/layered/blades.layered.min.css`, contains zero `<table>` tags, zero inline CSS/JS, and passes WCAG 2.2 AA contrast and landmark checks.
