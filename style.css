@@ -96,7 +96,7 @@
 .min-h-65 { min-block-size: 65dvh; }
 .card-perf {
   content-visibility: auto;
-  contain-intrinsic-size: auto 360px;
+  contain-intrinsic-size: auto 420px;
 }
 
 /* Typography */

@@ -105,6 +105,8 @@
     const desertLabel = r.desert_tag ? DESERT_PT[r.desert_tag] || "" : "";
     const gdpSrc = r.gdp_pc.map((g) => g.src || "").join(" ");
     const hdiScales = r.hdi.map((h) => h.scale || "").join(" ");
+    const homSrc = r.hom_rate && r.hom_rate.src ? r.hom_rate.src : "";
+    const lifeSrc = r.life_exp && r.life_exp.src ? r.life_exp.src : "";
     return asciiFold(
       [
         r.city,
@@ -119,6 +121,8 @@
         desertLabel,
         gdpSrc,
         hdiScales,
+        homSrc,
+        lifeSrc,
         r.notes || ""
       ].join(" ")
     );
@@ -200,6 +204,36 @@
     dd.replaceChildren(frag);
   }
 
+  function populateHomRate(dd, item) {
+    if (!item || typeof item.val !== "number" || !Number.isFinite(item.val)) {
+      dd.textContent = "ND";
+      return;
+    }
+    const yrText = item.yr ? ` (${item.yr})` : "";
+    const nodes = [
+      el("span", "d-block fw-600", `[${item.g}] ${FMT_DEC1.format(item.val)}${yrText}`)
+    ];
+    if (item.src) {
+      nodes.push(el("small", "d-block fs-xs c-muted", item.src));
+    }
+    dd.replaceChildren(...nodes);
+  }
+
+  function populateLifeExp(dd, item) {
+    if (!item || typeof item.val !== "number" || !Number.isFinite(item.val)) {
+      dd.textContent = "ND";
+      return;
+    }
+    const yrText = item.yr ? ` (${item.yr})` : "";
+    const nodes = [
+      el("span", "d-block fw-600", `[${item.g}] ${FMT_DEC1.format(item.val)}\u00a0anos${yrText}`)
+    ];
+    if (item.src) {
+      nodes.push(el("small", "d-block fs-xs c-muted", item.src));
+    }
+    dd.replaceChildren(...nodes);
+  }
+
   function syncCardBadges(r, showTierChip) {
     r._tierChip.hidden = !showTierChip;
     r._tierChip.setAttribute("aria-hidden", String(!showTierChip));
@@ -254,6 +288,8 @@
 
     populateGdp(q("gdp"), r.gdp_pc);
     populateHdi(q("hdi"), r.hdi);
+    populateHomRate(q("hom"), r.hom_rate);
+    populateLifeExp(q("life"), r.life_exp);
 
     const notesEl = q("notes");
     if (r.notes) {

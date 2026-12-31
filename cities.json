@@ -37,10 +37,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "P",
+      "val": 2.5,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "SMN 87585 OCBA; RH 64.6-78.7%; 2025 PBG share (~20% nat.) ~US$ 33,443"
   },
   {
@@ -80,10 +87,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 8.1,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -122,6 +136,18 @@
         "val": 0.823
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 16.5,
+      "yr": 2025,
+      "src": "FBSP MVI"
+    },
+    "life_exp": {
+      "g": "P",
+      "val": 76.8,
+      "yr": 2024,
+      "src": "IBGE"
+    },
     "notes": "INMET 83842; RH 77.1-83.2%"
   },
   {
@@ -163,10 +189,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.858
+        "scale": "GDL-23",
+        "val": 0.865
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 2.9,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "SMN 87345 Obs.; RH 55.7-73.6%; mun.-adj. PBG ~US$ 10,004 (0.87x prov.)"
   },
   {
@@ -187,7 +220,7 @@
     "t_win_min": 8.0,
     "delta_t": 12.3,
     "dtr": 9.0,
-    "rh_pct": 75.0,
+    "rh_pct": 76.0,
     "ev": "A",
     "tier": "Tier 2",
     "gdp_pc": [
@@ -211,6 +244,13 @@
         "val": 0.74
       }
     ],
+    "hom_rate": {
+      "g": "P",
+      "val": 16.0,
+      "yr": 2025,
+      "src": "AECA"
+    },
+    "life_exp": null,
     "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%"
   },
   {
@@ -250,11 +290,18 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.858
+        "scale": "GDL-23",
+        "val": 0.865
       }
     ],
-    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,698)"
+    "hom_rate": {
+      "g": "M",
+      "val": 7.5,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
+    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,725)"
   },
   {
     "country": "Argentina",
@@ -293,10 +340,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.858
+        "scale": "GDL-23",
+        "val": 0.865
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 2.0,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "SMN 87593 Aero; RH 70.8-85.1%"
   },
   {
@@ -336,10 +390,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 7.4,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -379,10 +440,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.858
+        "scale": "GDL-23",
+        "val": 0.865
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 5.3,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "SMN 87692 Aero; RH 72.7-82.0%"
   },
   {
@@ -422,10 +490,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 5.7,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -465,10 +540,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -508,10 +590,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 5.7,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -551,10 +640,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 8.4,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -593,6 +689,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -631,6 +734,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330021 proxy; RH 50.0-79.0%"
   },
   {
@@ -670,10 +780,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 5.3,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -712,6 +829,18 @@
         "val": 0.782
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 8.8,
+      "yr": 2025,
+      "src": "FBSP MVI"
+    },
+    "life_exp": {
+      "g": "P",
+      "val": 77.2,
+      "yr": 2024,
+      "src": "IBGE"
+    },
     "notes": "INMET 83942 (11-mo 91-20 + 81-10 fill); RH 74.4-81.6%"
   },
   {
@@ -751,10 +880,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 3.3,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -794,10 +930,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 8.8,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -837,10 +980,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 2.2,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -879,6 +1029,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%"
   },
   {
@@ -915,9 +1072,21 @@
       {
         "g": "R",
         "scale": "GDL-23",
-        "val": 0.9
+        "val": 0.898
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 5.4,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": {
+      "g": "R",
+      "val": 79.2,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "DMC 230001 (112 m); RH 73.0-77.0%"
   },
   {
@@ -957,10 +1126,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 3.0,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -999,6 +1175,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1038,10 +1221,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 4.7,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1081,10 +1271,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 4.7,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1124,10 +1321,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 2.0,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1166,6 +1370,18 @@
         "val": 0.763
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 13.8,
+      "yr": 2025,
+      "src": "FBSP MVI"
+    },
+    "life_exp": {
+      "g": "P",
+      "val": 76.8,
+      "yr": 2024,
+      "src": "IBGE"
+    },
     "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%"
   },
   {
@@ -1205,10 +1421,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 3.2,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1248,10 +1471,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 4.5,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1290,6 +1520,13 @@
         "val": 0.894
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 5.4,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330002 Punta Ángeles proxy; RH 70.0-80.0%"
   },
   {
@@ -1329,10 +1566,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 4.9,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1372,6 +1616,18 @@
         "val": 0.758
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 19.1,
+      "yr": 2025,
+      "src": "FBSP MVI"
+    },
+    "life_exp": {
+      "g": "P",
+      "val": 76.8,
+      "yr": 2024,
+      "src": "IBGE"
+    },
     "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%"
   },
   {
@@ -1411,10 +1667,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 1.2,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1459,10 +1722,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 8.3,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1506,6 +1776,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1545,10 +1822,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 2.7,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1587,6 +1871,13 @@
         "val": 0.908
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 6.2,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1625,6 +1916,13 @@
         "val": 0.894
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 5.4,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "DMC 330002 Faro Punta Ángeles; RH 70.0-80.0%"
   },
   {
@@ -1664,10 +1962,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 1.1,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1703,9 +2008,21 @@
       {
         "g": "R",
         "scale": "GDL-23",
-        "val": 0.856
+        "val": 0.857
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 3.8,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": {
+      "g": "R",
+      "val": 82.1,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "DMC 290004 La Serena proxy; RH 79.0-83.0%"
   },
   {
@@ -1741,9 +2058,16 @@
       {
         "g": "R",
         "scale": "GDL-23",
-        "val": 0.846
+        "val": 0.847
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 4.1,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": null,
     "notes": "Climate-Data.org modeled (un-spliced; DMC 340045 since 2016); RH 53.0-67.0%"
   },
   {
@@ -1783,10 +2107,17 @@
       },
       {
         "g": "R",
-        "scale": "GDL-22",
-        "val": 0.86
+        "scale": "GDL-23",
+        "val": 0.866
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 3.5,
+      "yr": 2025,
+      "src": "SNIC"
+    },
+    "life_exp": null,
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1825,6 +2156,18 @@
         "val": 0.79
       }
     ],
+    "hom_rate": {
+      "g": "M",
+      "val": 7.8,
+      "yr": 2025,
+      "src": "FBSP MVI"
+    },
+    "life_exp": {
+      "g": "P",
+      "val": 78.3,
+      "yr": 2024,
+      "src": "IBGE"
+    },
     "notes": "INMET 83883; RH 68.2-78.8%"
   },
   {
@@ -1860,9 +2203,21 @@
       {
         "g": "R",
         "scale": "GDL-23",
-        "val": 0.856
+        "val": 0.857
       }
     ],
+    "hom_rate": {
+      "g": "R",
+      "val": 3.8,
+      "yr": 2025,
+      "src": "SPD"
+    },
+    "life_exp": {
+      "g": "R",
+      "val": 82.1,
+      "yr": 2024,
+      "src": "INE"
+    },
     "notes": "DMC 290004 (142 m); RH 79.0-83.0%"
   }
 ]

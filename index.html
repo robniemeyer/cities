@@ -212,7 +212,15 @@
         </li>
         <li>
           <strong>Escalas de Índice de Desenvolvimento Humano (IDH):</strong>
-          Não compare escalas globais (<code>GDL-23</code>, <code>GDL-22</code> — Global Data Lab) diretamente com escalas domésticas (<code>IDHM-10</code> Brasil, <code>IDH-CL24</code> Chile, <code>IDHP-24</code> e <code>IDHDep-22</code> Argentina, <code>IDERE-22</code> Uruguai).
+          Não compare escalas globais (<code>GDL-23</code> — Global Data Lab SHDI v10.2) diretamente com escalas domésticas (<code>IDHM-10</code> Brasil, <code>IDH-CL24</code> Chile, <code>IDHP-24</code> e <code>IDHDep-22</code> Argentina, <code>IDERE-22</code> Uruguai).
+        </li>
+        <li>
+          <strong>Homicídios intencionais / 100 mil hab. (Hom.):</strong>
+          Taxa anual de homicídios dolosos consumados por 100 mil habitantes (2025): <code>SNIC</code> na Argentina (homicídios dolosos), <code>FBSP MVI</code> no Brasil (Mortes Violentas Intencionais — inclui latrocínio, lesão seguida de morte e letalidade policial), <code>SPD</code> no Chile (taxa regional) e <code>AECA</code> no Uruguai (departamental). Metadado informativo (sem filtro).
+        </li>
+        <li>
+          <strong>Expectativa de vida ao nascer:</strong>
+          Anos de vida esperados ao nascer (ambos os sexos) segundo tabelas oficiais subnacionais (<code>IBGE</code> Revisão 2024 por UF no Brasil; <code>INE</code> Censo 2024 regional no Chile quando publicada diretamente). Exibe <code>ND</code> sempre que não há estimativa subnacional combinada diretamente verificável — nunca inventamos dados.
         </li>
         <li id="fx-note">
           <strong>Câmbio (PIB / Capita):</strong>
@@ -287,6 +295,14 @@
           <div class="p-2 bg-subtle b-subtle br-sm min-w-0 span-full">
             <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">IDH (escala)</dt>
             <dd class="m-0 fs-sm tabular wrap-any" data-field="hdi"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Homicídios / 100 mil</dt>
+            <dd class="m-0 fs-sm tabular wrap-any" data-field="hom"></dd>
+          </div>
+          <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Expectativa de vida</dt>
+            <dd class="m-0 fs-sm tabular wrap-any" data-field="life"></dd>
           </div>
         </dl>
 
