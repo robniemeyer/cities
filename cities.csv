@@ -1,0 +1,97 @@
+country,city,census_pop,census_year,est_2026_pop,alt_m,koppen,arid_fog,t_warm,t_cold,t_ann,delta_t,dtr,rh_pct,ev,climate_tier,tier,gdp_pc,hdi,notes
+Argentina,Buenos Aires (CABA),3121707,2022,,25,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 10.90M (2023),[P] IDHP-24 0.877 · [R] GDL-22 0.860,OCBA 1991-2020; RH 64.6-78.7%
+Argentina,La Matanza,1841247,2022,,28,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Córdoba,1505250,2022,,390,Cwa,false,24.7,10.8,18.0,13.9,12.3,65.1,A,Tier 2B,Tier 2B,[N] ARS 15.10M (2025p),[P] IDHP-24 0.764 · [R] GDL-22 0.858,SMN 87344
+Argentina,Rosario,1030069,2022,,31,Cfa,false,24.8,10.1,17.8,14.7,12.2,73.0,A,Tier 2B,Tier 2B,[P] ARS 19.87M (2025p),[P] IDHP-24 0.751 · [R] GDL-22 0.858,SMN 87480; Santa Fe PBG +31.6% vs nat.
+Argentina,La Plata,768470,2022,,26,Cfa,false,23.1,9.2,16.2,13.9,11.5,78.9,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.858,SMN 87593 (1991-2020); RH 70.8-85.1%
+Argentina,Lomas de Zamora,690323,2022,,20,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Mar del Plata,667082,2022,,15,Cfb,false,20.3,7.5,14.0,12.8,11.9,78.3,A,Tier 1,Tier 1,[M] ~ARS 3.90M (2023) · [P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.858,General Pueyrredón; SMN 87692; RH 72.7-82.0%
+Argentina,Quilmes,633391,2022,,17,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Almirante Brown,584827,2022,,25,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Merlo,582486,2022,,16,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Moreno,576632,2022,,14,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Florencio Varela,496433,2022,,25,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Lanús,461267,2022,,9,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,General San Martín,450575,2022,,24,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Tigre,446949,2022,,2,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Pilar,394754,2022,,24,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,AMBA outer ring (Ezeiza Aero proxy)
+Argentina,Avellaneda,367554,2022,,2,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Tres de Febrero,364176,2022,,25,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Berazategui,358712,2022,,22,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Malvinas Argentinas,350674,2022,,28,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Esteban Echeverría,338480,2022,,18,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,Morón,331183,2022,,26,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,San Miguel,328835,2022,,28,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA outer ring (Ezeiza Aero proxy)
+Argentina,José C. Paz,326992,2022,,28,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[M] IDHDep-22 0.707 · [P] IDHP-24 0.741 · [R] GDL-22 0.860,RMBA IDHDep-22 low anchor (0.707)
+Argentina,San Isidro,297282,2022,,15,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Vicente López,282281,2022,,10,Cfa,false,24.9,11.0,18.1,13.9,9.9,72.0,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,GBA inner ring (OCBA proxy)
+Argentina,Escobar,256268,2022,,12,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,AMBA outer ring (Ezeiza Aero proxy)
+Argentina,Ezeiza,201511,2022,,20,Cfa,false,24.1,9.8,17.0,14.3,12.4,72.7,A,Tier 2B,Tier 2B,[P] ARS 16.48M (2025p),[P] IDHP-24 0.741 · [R] GDL-22 0.860,INDEC Censo 2022 definitive (>200k)
+Brazil,São Paulo,11451999,2022,,772,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 93,156 (~USD 18,669 · 2023)",[M] IDHM-10 0.805,INMET 83781 (Mirante de Santana)
+Brazil,Curitiba,1773718,2022,,931,Cfb,false,21.4,13.8,17.8,7.6,9.6,80.5,A,Tier 1,Tier 1,"[M] BRL 67,691 (~USD 13,565 · 2023)",[M] IDHM-10 0.823,INMET 83842; RH 77.1-83.2%; RM IDHM-24 0.856
+Brazil,Guarulhos,1291771,2022,,759,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 75,522 (~USD 15,135 · 2023)",[M] IDHM-10 0.763,RMSP (INMET 83781 proxy)
+Brazil,São Bernardo do Campo,810729,2022,,762,Cfa/Cfb,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 88,767 (~USD 17,789 · 2023)",[M] IDHM-10 0.805,RMSP (INMET 83781 proxy)
+Brazil,Santo André,748919,2022,,760,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 49,313 (~USD 9,882 · 2023)",[M] IDHM-10 0.815,RMSP (INMET 83781 proxy)
+Brazil,Osasco,728615,2022,,792,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 163,878 (~USD 32,841 · 2023)*",[M] IDHM-10 0.776,RMSP; corporate-hub GDP skew
+Brazil,Sorocaba,723682,2022,,601,Cfa/Cwa,false,23.9,17.0,20.8,6.9,10.3,74.0,B,Tier 2B,Tier 2B,"[M] BRL 81,274 (~USD 16,287 · 2023)",[M] IDHM-10 0.798,INMET 83851 (1981-2010)
+Brazil,São José dos Campos,697054,2022,,600,Cfa/Cwa,false,23.2,16.7,20.3,6.5,8.5,76.9,C,Tier 2B,Tier 2B,"[M] BRL 88,077 (~USD 17,651 · 2023)",[M] IDHM-10 0.807,Modeled; verify DECEA-ICEA SBSJ
+Brazil,Juiz de Fora,540756,2022,,678,Cwa,false,22.1,16.7,19.4,5.4,9.8,79.7,A,Tier 2B,Tier 2B,"[M] BRL 43,035 (~USD 8,624 · 2023)",[M] IDHM-10 0.778,INMET 83692 (940 m); Feb 22.1 C (+0.1 C over Tier 1)
+Brazil,Caxias do Sul,463501,2022,,817,Cfb,false,21.5,12.3,16.8,9.2,9.3,78.1,A*,Tier 1,Tier 1,"[M] BRL 81,684 (~USD 16,370 · 2023)",[M] IDHM-10 0.782,INMET 83942 (91-20 omits Feb; 81-10 fill); RH 74.4-81.6%
+Brazil,Mogi das Cruzes,451505,2022,,742,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 57,746 (~USD 11,572 · 2023)",[M] IDHM-10 0.783,RMSP (INMET 83781 proxy)
+Brazil,Jundiaí,443221,2022,,762,Cwa/Cfa,false,21.4,14.9,18.5,6.5,10.0,74.0,C,Tier 2B,Tier 2B,"[M] BRL 147,598 (~USD 29,579 · 2023)",[M] IDHM-10 0.822,Fail-closed [C]: IAC/DAE Jan max 29.8 C conflicts w/ model
+Brazil,Mauá,418261,2022,,818,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 59,773 (~USD 11,979 · 2023)",[M] IDHM-10 0.766,RMSP (INMET 83781 proxy)
+Brazil,Diadema,393237,2022,,780,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 53,985 (~USD 10,819 · 2023)",[M] IDHM-10 0.757,RMSP (INMET 83781 proxy)
+Brazil,Carapicuíba,386984,2022,,764,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 21,801 (~USD 4,369 · 2023)",[M] IDHM-10 0.749,RMSP (INMET 83781 proxy)
+Brazil,Vitória da Conquista,370879,2022,,923,Cwa/Aw,false,22.4,17.5,20.5,4.9,10.7,79.3,B,Tier 2B,Tier 2B,"[M] BRL 34,153 (~USD 6,844 · 2023)",[M] IDHM-10 0.678,INMET 83344 (1981-2010)
+Brazil,Itaquaquecetuba,369275,2022,,790,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 32,440 (~USD 6,501 · 2023)",[M] IDHM-10 0.714,RMSP (INMET 83781 proxy)
+Brazil,Blumenau,361261,2022,,21,Cfa,false,24.5,15.5,20.1,9.0,11.7,84.0,B,Tier 2B,Tier 2B,"[M] BRL 68,848 (~USD 13,797 · 2023)",[M] IDHM-10 0.806,INMET 83897 (1981-2010)
+Brazil,Ponta Grossa,358371,2022,,975,Cfb,false,21.4,13.8,17.8,7.6,10.4,77.2,B,Tier 1,Tier 1,"[M] BRL 71,388 (~USD 14,306 · 2023)",[M] IDHM-10 0.763,IAPAR Vila Velha 880 m (1954-2001); RH 73-80%
+Brazil,Cascavel,348051,2022,,781,Cfa,false,23.3,15.4,20.0,7.9,9.5,75.8,C,Tier 2B,Tier 2B,"[M] BRL 55,176 (~USD 11,057 · 2023)",[M] IDHM-10 0.782,Modeled; verify IDR-Paraná/SIMEPAR
+Brazil,São José dos Pinhais,329628,2022,,908,Cfb,false,21.4,13.8,17.8,7.6,9.6,80.5,A,Tier 1,Tier 1,"[M] BRL 103,019 (~USD 20,645 · 2023)*",[M] IDHM-10 0.758,RMC (INMET 83842); industrial GDP skew
+Brazil,Pelotas,325685,2022,,7,Cfa,false,23.5,12.3,18.2,11.2,9.1,82.1,A,Tier 2B,Tier 2B,"[M] BRL 38,322 (~USD 7,680 · 2023)",[M] IDHM-10 0.739,INMET 83985 (1991-2020)
+Brazil,Barueri,316473,2022,,719,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 226,391 (~USD 45,369 · 2023)*",[M] IDHM-10 0.786,RMSP; corporate-hub GDP skew
+Brazil,Taubaté,310739,2022,,580,Cwa,false,23.9,16.4,20.6,7.5,13.4,77.3,B,Tier 2B,Tier 2B,"[M] BRL 72,755 (~USD 14,580 · 2023)",[M] IDHM-10 0.800,INMET 83784 (1981-2010)
+Brazil,Suzano,307429,2022,,749,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 60,563 (~USD 12,137 · 2023)",[M] IDHM-10 0.765,RMSP (INMET 83781 proxy)
+Brazil,Petrópolis,278881,2022,,838,Cfa/Cwa,false,22.7,16.5,19.7,6.2,10.4,78.9,C,Tier 2B,Tier 2B,"[M] BRL 71,383 (~USD 14,305 · 2023)",[M] IDHM-10 0.745,No INMET 91-20 normal; Granja Jurity 980 m / modeled
+Brazil,Cotia,274413,2022,,853,Cfa/Cfb,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 69,460 (~USD 13,920 · 2023)",[M] IDHM-10 0.780,RMSP (INMET 83781 proxy)
+Brazil,Taboão da Serra,273542,2022,,747,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 44,177 (~USD 8,853 · 2023)",[M] IDHM-10 0.769,RMSP (INMET 83781 proxy)
+Brazil,Itajaí,264054,2022,,2,Cfa,false,24.9,16.5,20.9,8.4,4.5,81.8,C,Tier 2B,Tier 2B,"[M] BRL 182,523 (~USD 36,578 · 2023)*",[M] IDHM-10 0.795,Port-hub GDP skew; modeled climate
+Brazil,São Carlos,254857,2022,,856,Cwa,false,23.1,17.2,20.5,5.9,9.9,73.1,A,Tier 2B,Tier 2B,"[M] BRL 72,146 (~USD 14,458 · 2023)",[M] IDHM-10 0.805,INMET 83726 (1991-2020)
+Brazil,Chapecó,254785,2022,,674,Cfa,false,23.6,14.4,19.3,9.2,10.3,73.4,A,Tier 2B,Tier 2B,"[M] BRL 69,154 (~USD 13,858 · 2023)",[M] IDHM-10 0.790,INMET 83883 (1991-2020)
+Brazil,Embu das Artes,250691,2022,,775,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 68,972 (~USD 13,822 · 2023)",[M] IDHM-10 0.735,RMSP (INMET 83781 proxy)
+Brazil,Jacareí,240275,2022,,567,Cfa/Cwa,false,23.2,16.7,20.3,6.5,8.5,76.9,C,Tier 2B,Tier 2B,"[M] BRL 81,960 (~USD 16,425 · 2023)",[M] IDHM-10 0.777,Vale do Paraíba (SJC modeled proxy)
+Brazil,Itapevi,232297,2022,,741,Cfa,false,23.5,17.2,20.4,6.3,9.4,73.6,A,Tier 2B,Tier 2B,"[M] BRL 67,220 (~USD 13,471 · 2023)",[M] IDHM-10 0.735,RMSP (INMET 83781 proxy)
+Brazil,Colombo,232212,2022,,1016,Cfb,false,21.4,13.8,17.8,7.6,9.6,80.5,A,Excluded,Excluded,"[M] BRL 32,853 (~USD 6,584 · 2023)",[M] IDHM-10 0.733,"Excluded: IBGE/IPARDES seat 1,016 m >= 1,000 m (mean 954-972 m)"
+Brazil,Criciúma,214493,2022,,47,Cfa,false,24.1,14.8,19.7,9.3,10.5,83.7,B,Tier 2B,Tier 2B,"[M] BRL 57,529 (~USD 11,529 · 2023)",[M] IDHM-10 0.788,INMET 83928 (1981-2010)
+Brazil,Passo Fundo,206215,2022,,687,Cfa,false,22.3,12.5,17.8,9.8,10.7,72.9,A,Tier 2B,Tier 2B,"[M] BRL 68,228 (~USD 13,673 · 2023)",[M] IDHM-10 0.776,INMET 83914 (1991-2020)
+Brazil,Nova Friburgo,189939,2022,203460,846,Cfb/Cwb,false,,,18.1,,,80.4,B,Unverified,Watchlist,"[M] BRL 38,789 (~USD 7,773 · 2023)",[M] IDHM-10 0.745,Crosses 200k in 2026; INMET 83745 closed 2003 (pending monthly Tmean)
+Brazil,Jaraguá do Sul,182660,2022,203204,30,Cfa,false,24.0,15.8,,8.2,,83.3,C,Unverified,Watchlist,"[M] BRL 84,908 (~USD 17,016 · 2023)",[M] IDHM-10 0.803,Crosses 200k in 2026; Tier 2B climate candidate (pending annual/DTR)
+Chile,Puente Alto,568086,2024,,698,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330020); RH 57-84%
+Chile,Maipú,503635,2024,,488,Csb,false,21.4,8.2,14.9,13.2,16.7,64.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330021); RH 50-79%
+Chile,Santiago,438856,2024,,543,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,DMC 330020 (Quinta Normal); RH 57-84%
+Chile,Antofagasta,401096,2024,,40,BWk/BWn,true,20.2,13.8,16.7,6.4,6.2,75.0,A,Tier 1,Tier 1,"[R] USD 57,951 [PPP 103,137] (2023)*",[R] GDL-23 0.900,Mining GDP skew; DMC 230001 (112 m); RH 73-77%
+Chile,La Florida,374836,2024,,600,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330020); RH 57-84%
+Chile,Viña del Mar,334871,2024,,15,Csb,false,17.9,12.1,14.9,5.8,8.3,76.0,A,Tier 1,Tier 1,"[R] USD 13,336 [PPP 23,734] (2023)",[R] GDL-23 0.894,Gran Valparaíso (DMC 330007); RH 70-80%
+Chile,San Bernardo,306371,2024,,570,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[M] IDH-CL24 0.616 · [R] GDL-23 0.908,Gran Santiago; verified PNUD 2026 communal HDI
+Chile,Las Condes,296134,2024,,709,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330020); RH 57-84%
+Chile,Temuco,292518,2024,,114,Cfb,false,17.3,7.8,12.3,9.5,16.5,80.0,A,Tier 2A,Tier 2A,"[R] USD 9,960 [PPP 17,727] (2023)",[R] GDL-23 0.813,DMC 380013; RH 80% WMO (69% es.wiki); DTR 16.5 C
+Chile,Valparaíso,284938,2024,,21,Csb,false,17.9,12.1,14.9,5.8,8.3,76.0,A,Tier 1,Tier 1,"[R] USD 13,336 [PPP 23,734] (2023)",[R] GDL-23 0.894,DMC 330007 (Faro Punta Ángeles); RH 70-80%
+Chile,Puerto Montt,277040,2024,,14,Cfb,false,14.3,6.4,10.3,7.9,10.8,85.0,A,Tier 1,Tier 1,"[R] USD 13,748 [PPP 24,467] (2023)",[R] GDL-23 0.821,DMC 410005 (85 m); RH 79-91% (May-Jun 91%)
+Chile,Coquimbo,263719,2024,,15,BSk/BWn,true,17.9,11.4,14.5,6.5,7.2,81.0,A,Tier 1,Tier 1,"[R] USD 13,961 [PPP 24,847] (2023)",[R] GDL-23 0.856,DMC 290004 (La Florida); RH 79-83%
+Chile,Rancagua,257744,2024,,572,Csb/Csa,false,22.1,7.2,14.7,14.9,18.0,60.8,C,Tier 2A,Tier 2A,"[R] USD 15,478 [PPP 27,547] (2023)",[R] GDL-23 0.846,DMC 340045 starts 2016 (no 30-yr normal); RH 60.8%
+Chile,La Serena,250141,2024,,28,BSk/BWn,true,17.9,11.4,14.5,6.5,7.2,81.0,A,Tier 1,Tier 1,"[R] USD 13,961 [PPP 24,847] (2023)",[R] GDL-23 0.856,DMC 290004 (La Florida); RH 79-83%
+Chile,Arica,241653,2024,,2,BWhn,true,22.8,16.1,19.2,6.7,6.0,69.0,A,Tier 2B,Tier 2B,"[R] USD 11,042 [PPP 19,651] (2023)",[R] GDL-23 0.904,DMC 180005; Feb 22.8 C (+0.8 C over Tier 1)
+Chile,Ñuñoa,241467,2024,,600,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330020); RH 57-84%
+Chile,Peñalolén,236478,2024,,665,Csb,false,21.4,8.2,14.9,13.2,17.3,71.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330020); RH 57-84%
+Chile,Talca,232131,2024,,102,Csb/Csa,false,21.5,8.4,14.8,13.1,18.8,74.4,A*,Tier 2A,Tier 2A,"[R] USD 11,772 [PPP 20,951] (2023)",[R] GDL-23 0.817,UTalca Agro 1991-2020 key mos.; RH 58.2-89.5%
+Chile,Concepción,230375,2024,,12,Csb,false,17.1,9.5,13.1,7.6,11.8,81.0,A,Tier 1,Tier 1,"[R] USD 13,161 [PPP 23,423] (2023)",[R] GDL-23 0.852,DMC 360019 (Carriel Sur); RH 74-87%
+Chile,Pudahuel,227820,2024,,474,Csb,false,21.4,8.2,14.9,13.2,16.7,64.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330021); RH 50-79%
+Chile,Los Ángeles,219441,2024,,139,Csb,false,20.6,7.8,13.7,12.8,17.1,73.0,C,Tier 2A,Tier 2A,"[R] USD 13,161 [PPP 23,423] (2023)",[R] GDL-23 0.852,Weatherbase; verify DMC 370033 / clima-api
+Chile,Quilicura,205624,2024,,485,Csb,false,21.4,8.2,14.9,13.2,16.7,64.0,A,Tier 2A,Tier 2A,"[R] USD 17,251 [PPP 30,702] (2023)",[R] GDL-23 0.908,Gran Santiago (DMC 330021); RH 50-79%
+Chile,Iquique,199587,2024,,15,BWn,true,22.2,15.6,,6.6,,69.0,A,Unverified,Watchlist,"[R] USD 25,993 [PPP 46,260] (2023)",[R] GDL-23 0.904,"413 shy in Censo 2024 (FONASA 206,358); Tier 2B climate"
+Paraguay,Asunción,462241,2022,461227,90,Cfa,false,28.0,17.1,23.0,10.9,10.9,70.0,A/B,Excluded,Excluded,"[M] USD 17,493 (2025)",[R] GDL-22 0.785 · [N] HDR-25 0.767,Excluded: hot summer (28.0 C) & warm annual (23.0 C)
+Paraguay,Ciudad del Este,325819,2022,,185,Cfa,false,26.3,16.6,22.0,9.7,11.1,77.0,A/B,Excluded,Excluded,"[R] ~USD 10,061 (2025)",[R] GDL-22 0.763 · [N] HDR-25 0.767,Excluded: hot summer (26.3 C) & warm annual (22.0 C)
+Paraguay,Luque,259705,2022,,120,Cfa,false,28.0,17.1,23.0,10.9,10.9,70.0,A/B,Excluded,Excluded,"[R] ~USD 7,053 (2025)",[R] GDL-22 0.785 · [N] HDR-25 0.767,Excluded: hot summer (Gran Asunción)
+Paraguay,Capiatá,236999,2022,,124,Cfa,false,28.0,17.1,23.0,10.9,10.9,70.0,A/B,Excluded,Excluded,"[R] ~USD 7,053 (2025)",[R] GDL-22 0.785 · [N] HDR-25 0.767,Excluded: hot summer (Gran Asunción)
+Paraguay,San Lorenzo,225395,2022,,126,Cfa,false,28.0,17.1,23.0,10.9,10.9,70.0,A/B,Excluded,Excluded,"[R] ~USD 7,053 (2025)",[R] GDL-22 0.785 · [N] HDR-25 0.767,Excluded: hot summer (Gran Asunción)
+Uruguay,Montevideo,1287452,2023,1271513,43,Cfa,false,23.3,11.0,16.8,12.3,9.4,75.0,A,Tier 2B,Tier 2B,"[N] USD 24,765 (2025) · [M] ~USD 30,000 est.",[R] GDL-23 0.878 · [M] IDERE-22 0.740,Prado urban (Jan 23.3 C); Carrasco coastal Jan 22.6 C
