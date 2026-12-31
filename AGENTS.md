@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Minimal, zero-build, agent-agnostic maintenance specification for this 5-file repository (`AGENTS.md`, `README.md`, `SOURCES.md`, `cities.csv`, `index.html`).
+Minimal, zero-build, agent-agnostic maintenance specification for this 6-file repository (`AGENTS.md`, `README.md`, `SOURCES.md`, `cities.csv`, `index.html`, `app.js`).
 
 ---
 
@@ -9,7 +9,8 @@ Minimal, zero-build, agent-agnostic maintenance specification for this 5-file re
 Keep the repository flat at the project root with **zero build steps, zero test suites, and zero subdirectories** unless explicitly changed by the author:
 
 - `cities.csv` is the single canonical dataset (RFC 4180 UTF-8 CSV).
-- `index.html` is a zero-build `pt-BR` viewer styled with Blades CSS that parses `./cities.csv` directly in the browser.
+- `index.html` is pure semantic HTML styled solely with the complete Blades CSS (`blades.min.css`, zero internal `<style>` or inline `<script>`).
+- `app.js` holds all client-side logic (theme toggle, CSV parsing, filtering, sorting, and `pt-BR` formatting).
 - `README.md` summarizes the 227-jurisdiction audited universe, Tier 1 table, sensitivity matrix, and methodology.
 - `SOURCES.md` logs every authoritative agency, vintage, and direct URL.
 

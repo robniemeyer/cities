@@ -16,13 +16,13 @@ Open `http://localhost:8000`, or deploy the project root directly on Cloudflare 
 
 ### Optional Offline Blades CSS
 
-`index.html` loads Blades CSS v3 (`blades.layered.min.css`) from jsDelivr CDN. To make the project 100% offline-capable:
+`index.html` loads the complete Blades CSS v3 (`blades.min.css`) from jsDelivr CDN with zero custom CSS. To make the project 100% offline-capable:
 
 ```bash
-curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3/css/blades.layered.min.css -o blades.layered.min.css
+curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3/css/blades.min.css -o blades.min.css
 ```
 
-Then replace the CDN `<link>` in `index.html` with `<link rel="stylesheet" href="./blades.layered.min.css" />`.
+Then replace the CDN `<link>` in `index.html` with `<link rel="stylesheet" href="./blades.min.css" />`.
 
 ---
 
@@ -33,8 +33,9 @@ Then replace the CDN `<link>` in `index.html` with `<link rel="stylesheet" href=
 ├── AGENTS.md      # Rules, schema, physics invariants, persistent ORDER BY, anti-contamination
 ├── README.md      # Audited universe, Tier 1 table, sensitivity matrix, methodology
 ├── SOURCES.md     # Primary agencies, vintages, direct URLs, and 2027 watchlist
+├── app.js         # Client-side logic (theme, CSV parser, filters, pt-BR formatting)
 ├── cities.csv     # Single canonical dataset (96 rows, RFC 4180 CSV, English/ISO notation)
-└── index.html     # Zero-build mobile-friendly pt-BR viewer (Blades CSS v3 compact)
+└── index.html     # Pure semantic pt-BR HTML (complete Blades CSS v3, zero inline CSS/JS)
 ```
 
 ---
