@@ -5,7 +5,6 @@
     "city": "São Paulo",
     "census_pop": 11451999,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 772,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -18,8 +17,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 93,156 (~USD 18,669 · 2023)",
-    "hdi": "[M] IDHM-10 0.805",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 93156,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.805
+      }
+    ],
     "notes": "INMET 83781; RH 68.2-76.9%"
   },
   {
@@ -28,7 +40,6 @@
     "city": "Buenos Aires (CABA)",
     "census_pop": 3121707,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 25,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -41,8 +52,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 10.90M (2023)",
-    "hdi": "[P] IDHP-24 0.877 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 10900000,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.877
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "SMN 87585 OCBA; RH 64.6-78.7%"
   },
   {
@@ -51,7 +80,6 @@
     "city": "La Matanza",
     "census_pop": 1841247,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 28,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -64,8 +92,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -74,7 +120,6 @@
     "city": "Curitiba",
     "census_pop": 1773718,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 931,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -87,8 +132,21 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] BRL 67,691 (~USD 13,565 · 2023)",
-    "hdi": "[M] IDHM-10 0.823",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 67691,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.823
+      }
+    ],
     "notes": "INMET 83842; RH 77.1-83.2%"
   },
   {
@@ -97,7 +155,6 @@
     "city": "Córdoba",
     "census_pop": 1505250,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 390,
     "koppen": "Cwa",
     "desert_tag": null,
@@ -110,9 +167,27 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[N] ARS 15.10M (2025)",
-    "hdi": "[P] IDHP-24 0.764 · [R] GDL-22 0.858",
-    "notes": "SMN 87344 Obs.; RH 55.7-73.6%"
+    "gdp_pc": [
+      {
+        "g": "N",
+        "cur": "ARS",
+        "val": 15100000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.764
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.858
+      }
+    ],
+    "notes": "SMN 87345 Obs.; RH 55.7-73.6%"
   },
   {
     "country": "Brazil",
@@ -120,7 +195,6 @@
     "city": "Guarulhos",
     "census_pop": 1291771,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 759,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -133,8 +207,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 75,522 (~USD 15,135 · 2023)",
-    "hdi": "[M] IDHM-10 0.763",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 75522,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.763
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -143,7 +230,6 @@
     "city": "Montevideo",
     "census_pop": 1287452,
     "census_year": 2023,
-    "est_2026_pop": 1271513,
     "alt_m": 43,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -156,9 +242,27 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[N] USD 24,765 (2025)",
-    "hdi": "[R] GDL-23 0.878 · [M] IDERE-22 0.740",
-    "notes": "INUMET Prado urban (Carrasco 22.6 C Jan); RH 70.0-81.0%"
+    "gdp_pc": [
+      {
+        "g": "N",
+        "cur": "USD",
+        "val": 24765,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.878
+      },
+      {
+        "g": "M",
+        "scale": "IDERE-22",
+        "val": 0.74
+      }
+    ],
+    "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%"
   },
   {
     "country": "Argentina",
@@ -166,7 +270,6 @@
     "city": "Rosario",
     "census_pop": 1030069,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 31,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -179,8 +282,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 19.87M (2025)",
-    "hdi": "[P] IDHP-24 0.751 · [R] GDL-22 0.858",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 19870000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.751
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.858
+      }
+    ],
     "notes": "SMN 87480 Aero; RH 65.5-81.0%"
   },
   {
@@ -189,7 +310,6 @@
     "city": "São Bernardo do Campo",
     "census_pop": 810729,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 762,
     "koppen": "Cfa/Cfb",
     "desert_tag": null,
@@ -202,8 +322,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 88,767 (~USD 17,789 · 2023)",
-    "hdi": "[M] IDHM-10 0.805",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 88767,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.805
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -212,7 +345,6 @@
     "city": "La Plata",
     "census_pop": 768470,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 26,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -225,8 +357,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.858",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.858
+      }
+    ],
     "notes": "SMN 87593 Aero; RH 70.8-85.1%"
   },
   {
@@ -235,7 +385,6 @@
     "city": "Santo André",
     "census_pop": 748919,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 760,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -248,8 +397,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 49,313 (~USD 9,882 · 2023)",
-    "hdi": "[M] IDHM-10 0.815",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 49313,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.815
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -258,7 +420,6 @@
     "city": "Osasco",
     "census_pop": 728615,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 792,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -271,8 +432,22 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 163,878 (~USD 32,841 · 2023)*",
-    "hdi": "[M] IDHM-10 0.776",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 163878,
+        "yr": 2023,
+        "skew": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.776
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -281,7 +456,6 @@
     "city": "Sorocaba",
     "census_pop": 723682,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 601,
     "koppen": "Cfa/Cwa",
     "desert_tag": null,
@@ -294,8 +468,21 @@
     "ev": "B",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 81,274 (~USD 16,287 · 2023)",
-    "hdi": "[M] IDHM-10 0.798",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 81274,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.798
+      }
+    ],
     "notes": "INMET 83851 (1981-2010); RH 68.4-77.7%"
   },
   {
@@ -304,7 +491,6 @@
     "city": "São José dos Campos",
     "census_pop": 697054,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 600,
     "koppen": "Cfa/Cwa",
     "desert_tag": null,
@@ -317,8 +503,21 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 88,077 (~USD 17,651 · 2023)",
-    "hdi": "[M] IDHM-10 0.807",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 88077,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.807
+      }
+    ],
     "notes": "Climate-Data.org modeled; RH 70.0-80.0%"
   },
   {
@@ -327,7 +526,6 @@
     "city": "Lomas de Zamora",
     "census_pop": 690323,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 20,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -340,8 +538,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -350,7 +566,6 @@
     "city": "Mar del Plata",
     "census_pop": 667082,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 15,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -363,8 +578,33 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] ~ARS 3.90M (2023) · [P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.858",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "ARS",
+        "val": 3900000,
+        "yr": 2023,
+        "approx": true
+      },
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.858
+      }
+    ],
     "notes": "SMN 87692 Aero; RH 72.7-82.0%"
   },
   {
@@ -373,7 +613,6 @@
     "city": "Quilmes",
     "census_pop": 633391,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 17,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -386,17 +625,34 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
     "country": "Argentina",
     "province": "Salta",
     "city": "Salta",
-    "census_pop": 627704,
+    "census_pop": 591113,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 1152,
     "koppen": "Cwa",
     "desert_tag": null,
@@ -409,9 +665,28 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[N] ARS 15.10M (2025; Salta below nat. avg)",
-    "hdi": "[P] IDHP-24 0.719 · [R] GDL-22 0.860",
-    "notes": "SMN 87047 (1,221 m); RH 55.8-82.9%; priv. dw. 591,113"
+    "gdp_pc": [
+      {
+        "g": "N",
+        "cur": "ARS",
+        "val": 15100000,
+        "yr": 2025,
+        "rel": "below_nat"
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.719
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
+    "notes": "SMN 87047 (1,221 m); Depto Capital 627,704; RH 55.8-82.9%"
   },
   {
     "country": "Argentina",
@@ -419,7 +694,6 @@
     "city": "Almirante Brown",
     "census_pop": 584827,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 25,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -432,8 +706,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -442,7 +734,6 @@
     "city": "Merlo",
     "census_pop": 582486,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 16,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -455,8 +746,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -465,7 +774,6 @@
     "city": "Moreno",
     "census_pop": 576632,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 14,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -478,8 +786,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -488,7 +814,6 @@
     "city": "Puente Alto",
     "census_pop": 568086,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 698,
     "koppen": "Csb",
     "desert_tag": null,
@@ -501,8 +826,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -511,7 +850,6 @@
     "city": "Juiz de Fora",
     "census_pop": 540756,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 678,
     "koppen": "Cwa",
     "desert_tag": null,
@@ -524,8 +862,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 43,035 (~USD 8,624 · 2023)",
-    "hdi": "[M] IDHM-10 0.778",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 43035,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.778
+      }
+    ],
     "notes": "INMET 83692 (940 m); RH 73.8-83.3%"
   },
   {
@@ -534,7 +885,6 @@
     "city": "Maipú",
     "census_pop": 503635,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 488,
     "koppen": "Csb",
     "desert_tag": null,
@@ -547,8 +897,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330021 proxy; RH 50.0-79.0%"
   },
   {
@@ -557,7 +921,6 @@
     "city": "Florencio Varela",
     "census_pop": 496433,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 25,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -570,8 +933,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -580,7 +961,6 @@
     "city": "Caxias do Sul",
     "census_pop": 463501,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 817,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -593,8 +973,21 @@
     "ev": "A*",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] BRL 81,684 (~USD 16,370 · 2023)",
-    "hdi": "[M] IDHM-10 0.782",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 81684,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.782
+      }
+    ],
     "notes": "INMET 83942 (11-mo 91-20 + 81-10 fill); RH 74.4-81.6%"
   },
   {
@@ -603,7 +996,6 @@
     "city": "Asunción",
     "census_pop": 462241,
     "census_year": 2022,
-    "est_2026_pop": 461227,
     "alt_m": 90,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -616,9 +1008,27 @@
     "ev": "A/B",
     "climate_tier": "Excluded",
     "tier": "Excluded",
-    "gdp_pc": "[M] USD 17,493 (2025)",
-    "hdi": "[R] GDL-22 0.785 · [N] HDR-25 0.767",
-    "notes": "Hot summer (28.0 C) & warm annual (23.0 C); RH 66.0-76.0%"
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "USD",
+        "val": 17493,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.785
+      },
+      {
+        "g": "N",
+        "scale": "HDR-25",
+        "val": 0.767
+      }
+    ],
+    "notes": "Hot summer (28.0 °C) & warm annual (23.0 °C); RH 66.0-76.0%"
   },
   {
     "country": "Argentina",
@@ -626,7 +1036,6 @@
     "city": "Lanús",
     "census_pop": 461267,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 9,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -639,8 +1048,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -649,7 +1076,6 @@
     "city": "Mogi das Cruzes",
     "census_pop": 451505,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 742,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -662,8 +1088,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 57,746 (~USD 11,572 · 2023)",
-    "hdi": "[M] IDHM-10 0.783",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 57746,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.783
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -672,7 +1111,6 @@
     "city": "General San Martín",
     "census_pop": 450575,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 24,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -685,8 +1123,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -695,7 +1151,6 @@
     "city": "Tigre",
     "census_pop": 446949,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 2,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -708,8 +1163,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -718,7 +1191,6 @@
     "city": "Jundiaí",
     "census_pop": 443221,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 762,
     "koppen": "Cwa/Cfa",
     "desert_tag": null,
@@ -731,9 +1203,22 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 147,598 (~USD 29,579 · 2023)",
-    "hdi": "[M] IDHM-10 0.822",
-    "notes": "Fail-closed [C] hold (IAC Jan max 29.8 C conflict); RH ~74%"
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 147598,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.822
+      }
+    ],
+    "notes": "Fail-closed [C] hold (IAC Jan max 29.8 °C conflict); RH ~74%"
   },
   {
     "country": "Chile",
@@ -741,7 +1226,6 @@
     "city": "Santiago",
     "census_pop": 438856,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 543,
     "koppen": "Csb",
     "desert_tag": null,
@@ -754,8 +1238,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%"
   },
   {
@@ -764,7 +1262,6 @@
     "city": "Mauá",
     "census_pop": 418261,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 818,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -777,8 +1274,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 59,773 (~USD 11,979 · 2023)",
-    "hdi": "[M] IDHM-10 0.766",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 59773,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.766
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -787,7 +1297,6 @@
     "city": "Antofagasta",
     "census_pop": 401096,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 40,
     "koppen": "BWk/BWn",
     "desert_tag": "arid_fog",
@@ -800,8 +1309,23 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 57,951 [PPP 103,137] (2023)*",
-    "hdi": "[R] GDL-23 0.900",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 57951,
+        "ppp": 103137,
+        "yr": 2023,
+        "skew": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.9
+      }
+    ],
     "notes": "DMC 230001 (112 m); RH 73.0-77.0%"
   },
   {
@@ -810,7 +1334,6 @@
     "city": "Pilar",
     "census_pop": 394754,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 24,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -823,8 +1346,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -833,7 +1374,6 @@
     "city": "Diadema",
     "census_pop": 393237,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 780,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -846,8 +1386,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 53,985 (~USD 10,819 · 2023)",
-    "hdi": "[M] IDHM-10 0.757",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 53985,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.757
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -856,7 +1409,6 @@
     "city": "Carapicuíba",
     "census_pop": 386984,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 764,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -869,8 +1421,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 21,801 (~USD 4,369 · 2023)",
-    "hdi": "[M] IDHM-10 0.749",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 21801,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.749
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -879,7 +1444,6 @@
     "city": "La Florida",
     "census_pop": 374836,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 600,
     "koppen": "Csb",
     "desert_tag": null,
@@ -892,8 +1456,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -902,7 +1480,6 @@
     "city": "Vitória da Conquista",
     "census_pop": 370879,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 923,
     "koppen": "Cwa/Aw",
     "desert_tag": null,
@@ -915,8 +1492,21 @@
     "ev": "B",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 34,153 (~USD 6,844 · 2023)",
-    "hdi": "[M] IDHM-10 0.678",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 34153,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.678
+      }
+    ],
     "notes": "INMET 83344 (1981-2010 T / 91-20 RH); RH 74.1-83.9%"
   },
   {
@@ -925,7 +1515,6 @@
     "city": "Itaquaquecetuba",
     "census_pop": 369275,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 790,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -938,8 +1527,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 32,440 (~USD 6,501 · 2023)",
-    "hdi": "[M] IDHM-10 0.714",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 32440,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.714
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -948,7 +1550,6 @@
     "city": "Avellaneda",
     "census_pop": 367554,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 2,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -961,8 +1562,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -971,7 +1590,6 @@
     "city": "Tres de Febrero",
     "census_pop": 364176,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 25,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -984,8 +1602,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -994,7 +1630,6 @@
     "city": "Blumenau",
     "census_pop": 361261,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 21,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1007,8 +1642,21 @@
     "ev": "B",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 68,848 (~USD 13,797 · 2023)",
-    "hdi": "[M] IDHM-10 0.806",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 68848,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.806
+      }
+    ],
     "notes": "EMBRAPA 1976-2005; RH 81.0-87.0%"
   },
   {
@@ -1017,7 +1665,6 @@
     "city": "Berazategui",
     "census_pop": 358712,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 22,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1030,8 +1677,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1040,7 +1705,6 @@
     "city": "Ponta Grossa",
     "census_pop": 358371,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 975,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -1053,8 +1717,21 @@
     "ev": "B",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] BRL 71,388 (~USD 14,306 · 2023)",
-    "hdi": "[M] IDHM-10 0.763",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 71388,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.763
+      }
+    ],
     "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%"
   },
   {
@@ -1063,7 +1740,6 @@
     "city": "Malvinas Argentinas",
     "census_pop": 350674,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 28,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1076,8 +1752,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1086,7 +1780,6 @@
     "city": "Cascavel",
     "census_pop": 348051,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 781,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1099,8 +1792,21 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 55,176 (~USD 11,057 · 2023)",
-    "hdi": "[M] IDHM-10 0.782",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 55176,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.782
+      }
+    ],
     "notes": "IAPAR + Climate-Data.org modeled; RH 68.0-81.0%"
   },
   {
@@ -1109,7 +1815,6 @@
     "city": "Esteban Echeverría",
     "census_pop": 338480,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 18,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1122,9 +1827,27 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
-    "notes": "SMN 87576 Ezeiza proxy; RH 64.1-79.7%"
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
+    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
     "country": "Chile",
@@ -1132,7 +1855,6 @@
     "city": "Viña del Mar",
     "census_pop": 334871,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 15,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1145,8 +1867,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,336 [PPP 23,734] (2023)",
-    "hdi": "[R] GDL-23 0.894",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13336,
+        "ppp": 23734,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.894
+      }
+    ],
     "notes": "DMC 330007 Punta Ángeles proxy; RH 70.0-80.0%"
   },
   {
@@ -1155,7 +1891,6 @@
     "city": "Morón",
     "census_pop": 331183,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 26,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1168,8 +1903,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1178,7 +1931,6 @@
     "city": "São José dos Pinhais",
     "census_pop": 329628,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 908,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -1191,8 +1943,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] BRL 103,019 (~USD 20,645 · 2023)*",
-    "hdi": "[M] IDHM-10 0.758",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 103019,
+        "yr": 2023,
+        "skew": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.758
+      }
+    ],
     "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%"
   },
   {
@@ -1201,7 +1967,6 @@
     "city": "San Miguel",
     "census_pop": 328835,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 28,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1214,8 +1979,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1224,7 +2007,6 @@
     "city": "José C. Paz",
     "census_pop": 326992,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 28,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1237,8 +2019,31 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[M] IDHDep-22 0.707 · [P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHDep-22",
+        "val": 0.707
+      },
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1247,7 +2052,6 @@
     "city": "Ciudad del Este",
     "census_pop": 325819,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 185,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1260,9 +2064,28 @@
     "ev": "A/B",
     "climate_tier": "Excluded",
     "tier": "Excluded",
-    "gdp_pc": "[R] ~USD 10,061 (2025)",
-    "hdi": "[R] GDL-22 0.763 · [N] HDR-25 0.767",
-    "notes": "Hot summer (26.3 C) & warm annual (22.0 C); RH 72.0-84.0%"
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 10061,
+        "yr": 2025,
+        "approx": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.763
+      },
+      {
+        "g": "N",
+        "scale": "HDR-25",
+        "val": 0.767
+      }
+    ],
+    "notes": "Hot summer (26.3 °C) & warm annual (22.0 °C); RH 72.0-84.0%"
   },
   {
     "country": "Brazil",
@@ -1270,7 +2093,6 @@
     "city": "Pelotas",
     "census_pop": 325685,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 7,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1283,8 +2105,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 38,322 (~USD 7,680 · 2023)",
-    "hdi": "[M] IDHM-10 0.739",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 38322,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.739
+      }
+    ],
     "notes": "INMET 83985; RH 77.2-86.2%"
   },
   {
@@ -1293,7 +2128,6 @@
     "city": "Barueri",
     "census_pop": 316473,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 719,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1306,8 +2140,22 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 226,391 (~USD 45,369 · 2023)*",
-    "hdi": "[M] IDHM-10 0.786",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 226391,
+        "yr": 2023,
+        "skew": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.786
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1316,7 +2164,6 @@
     "city": "San Salvador de Jujuy",
     "census_pop": 310943,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 1259,
     "koppen": "Cwb/Cwa",
     "desert_tag": null,
@@ -1329,9 +2176,34 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[P] USD 9,350 (DIPEC) · [N] ARS 15.10M (2025)",
-    "hdi": "[P] IDHP-24 0.761 · [R] GDL-22 0.860",
-    "notes": "SMN 87043 UNJu in-city (1,302 m; airport 905 m is 24.0 C / Tier 2B); Depto 320,990; RH 62.6-84.9%"
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "USD",
+        "val": 9350,
+        "yr": 2025,
+        "src": "DIPEC"
+      },
+      {
+        "g": "N",
+        "cur": "ARS",
+        "val": 15100000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.761
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
+    "notes": "SMN 87043 UNJu in-city (1,302 m; airport 905 m is 24.0 °C / Tier 2B); Depto 320,990; RH 62.6-84.9%"
   },
   {
     "country": "Brazil",
@@ -1339,7 +2211,6 @@
     "city": "Taubaté",
     "census_pop": 310739,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 580,
     "koppen": "Cwa",
     "desert_tag": null,
@@ -1352,8 +2223,21 @@
     "ev": "B",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 72,755 (~USD 14,580 · 2023)",
-    "hdi": "[M] IDHM-10 0.800",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 72755,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.8
+      }
+    ],
     "notes": "INMET 83784 (1981-2010); RH 72.8-80.0%"
   },
   {
@@ -1362,7 +2246,6 @@
     "city": "Suzano",
     "census_pop": 307429,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 749,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1375,8 +2258,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 60,563 (~USD 12,137 · 2023)",
-    "hdi": "[M] IDHM-10 0.765",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 60563,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.765
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1385,7 +2281,6 @@
     "city": "San Bernardo",
     "census_pop": 306371,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 570,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1398,8 +2293,27 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[M] IDH-CL24 0.616 · [R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDH-CL24",
+        "val": 0.616
+      },
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1408,7 +2322,6 @@
     "city": "San Isidro",
     "census_pop": 297282,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 15,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1421,8 +2334,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1431,7 +2362,6 @@
     "city": "Las Condes",
     "census_pop": 296134,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 709,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1444,8 +2374,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1454,7 +2398,6 @@
     "city": "Temuco",
     "census_pop": 292518,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 114,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -1467,9 +2410,23 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 9,960 [PPP 17,727] (2023)",
-    "hdi": "[R] GDL-23 0.813",
-    "notes": "DMC 380013; high summer DTR (16.5 C); RH 72.0-88.0%"
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 9960,
+        "ppp": 17727,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.813
+      }
+    ],
+    "notes": "DMC 380013; high summer DTR (16.5 °C); RH 72.0-88.0%"
   },
   {
     "country": "Chile",
@@ -1477,7 +2434,6 @@
     "city": "Valparaíso",
     "census_pop": 284938,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 21,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1490,8 +2446,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,336 [PPP 23,734] (2023)",
-    "hdi": "[R] GDL-23 0.894",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13336,
+        "ppp": 23734,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.894
+      }
+    ],
     "notes": "DMC 330007 Faro Punta Ángeles; RH 70.0-80.0%"
   },
   {
@@ -1500,7 +2470,6 @@
     "city": "Vicente López",
     "census_pop": 282281,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 10,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1513,8 +2482,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
   },
   {
@@ -1523,7 +2510,6 @@
     "city": "Petrópolis",
     "census_pop": 278881,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 838,
     "koppen": "Cfa/Cwa",
     "desert_tag": null,
@@ -1536,8 +2522,21 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 71,383 (~USD 14,305 · 2023)",
-    "hdi": "[M] IDHM-10 0.745",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 71383,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.745
+      }
+    ],
     "notes": "Climate-Data.org modeled + Granja Jurity DTR; RH 74.0-82.0%"
   },
   {
@@ -1546,7 +2545,6 @@
     "city": "Puerto Montt",
     "census_pop": 277040,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 14,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -1559,8 +2557,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,748 [PPP 24,467] (2023)",
-    "hdi": "[R] GDL-23 0.821",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13748,
+        "ppp": 24467,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.821
+      }
+    ],
     "notes": "DMC 410005 El Tepual (85 m); RH 79.0-91.0%"
   },
   {
@@ -1569,7 +2581,6 @@
     "city": "Cotia",
     "census_pop": 274413,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 853,
     "koppen": "Cfa/Cfb",
     "desert_tag": null,
@@ -1582,8 +2593,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 69,460 (~USD 13,920 · 2023)",
-    "hdi": "[M] IDHM-10 0.780",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 69460,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.78
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1592,7 +2616,6 @@
     "city": "Taboão da Serra",
     "census_pop": 273542,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 747,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1605,8 +2628,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 44,177 (~USD 8,853 · 2023)",
-    "hdi": "[M] IDHM-10 0.769",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 44177,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.769
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1615,7 +2651,6 @@
     "city": "Itajaí",
     "census_pop": 264054,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 2,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1628,8 +2663,22 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 182,523 (~USD 36,578 · 2023)*",
-    "hdi": "[M] IDHM-10 0.795",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 182523,
+        "yr": 2023,
+        "skew": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.795
+      }
+    ],
     "notes": "Climate-Data.org modeled; RH 79.0-84.0%"
   },
   {
@@ -1638,9 +2687,8 @@
     "city": "Coquimbo",
     "census_pop": 263719,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 15,
-    "koppen": "BSk/BWn",
+    "koppen": "BWk/BWn",
     "desert_tag": "arid_fog",
     "t_warm": 17.9,
     "t_cold": 11.4,
@@ -1651,8 +2699,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,961 [PPP 24,847] (2023)",
-    "hdi": "[R] GDL-23 0.856",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13961,
+        "ppp": 24847,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.856
+      }
+    ],
     "notes": "DMC 290004 La Serena proxy; RH 79.0-83.0%"
   },
   {
@@ -1661,7 +2723,6 @@
     "city": "Luque",
     "census_pop": 259705,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 120,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1674,9 +2735,28 @@
     "ev": "A/B",
     "climate_tier": "Excluded",
     "tier": "Excluded",
-    "gdp_pc": "[R] ~USD 7,053 (2025)",
-    "hdi": "[R] GDL-22 0.785 · [N] HDR-25 0.767",
-    "notes": "Hot summer (28.0 C) & warm annual (23.0 C); RH 66.0-76.0%"
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 7053,
+        "yr": 2025,
+        "approx": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.785
+      },
+      {
+        "g": "N",
+        "scale": "HDR-25",
+        "val": 0.767
+      }
+    ],
+    "notes": "Hot summer (28.0 °C) & warm annual (23.0 °C); RH 66.0-76.0%"
   },
   {
     "country": "Chile",
@@ -1684,7 +2764,6 @@
     "city": "Rancagua",
     "census_pop": 257744,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 572,
     "koppen": "Csb/Csa",
     "desert_tag": null,
@@ -1697,8 +2776,22 @@
     "ev": "C",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 15,478 [PPP 27,547] (2023)",
-    "hdi": "[R] GDL-23 0.846",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 15478,
+        "ppp": 27547,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.846
+      }
+    ],
     "notes": "Climate-Data.org modeled (DMC 340045 since 2016); RH 53.0-67.0%"
   },
   {
@@ -1707,7 +2800,6 @@
     "city": "Escobar",
     "census_pop": 256268,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 12,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1720,8 +2812,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
   },
   {
@@ -1730,7 +2840,6 @@
     "city": "São Carlos",
     "census_pop": 254857,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 856,
     "koppen": "Cwa",
     "desert_tag": null,
@@ -1743,8 +2852,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 72,146 (~USD 14,458 · 2023)",
-    "hdi": "[M] IDHM-10 0.805",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 72146,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.805
+      }
+    ],
     "notes": "INMET 83726; RH 62.3-80.2%"
   },
   {
@@ -1753,7 +2875,6 @@
     "city": "Chapecó",
     "census_pop": 254785,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 674,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1766,8 +2887,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 69,154 (~USD 13,858 · 2023)",
-    "hdi": "[M] IDHM-10 0.790",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 69154,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.79
+      }
+    ],
     "notes": "INMET 83883; RH 68.2-78.8%"
   },
   {
@@ -1776,7 +2910,6 @@
     "city": "Embu das Artes",
     "census_pop": 250691,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 775,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1789,8 +2922,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 68,972 (~USD 13,822 · 2023)",
-    "hdi": "[M] IDHM-10 0.735",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 68972,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.735
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1799,9 +2945,8 @@
     "city": "La Serena",
     "census_pop": 250141,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 28,
-    "koppen": "BSk/BWn",
+    "koppen": "BWk/BWn",
     "desert_tag": "arid_fog",
     "t_warm": 17.9,
     "t_cold": 11.4,
@@ -1812,8 +2957,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,961 [PPP 24,847] (2023)",
-    "hdi": "[R] GDL-23 0.856",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13961,
+        "ppp": 24847,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.856
+      }
+    ],
     "notes": "DMC 290004 (142 m); RH 79.0-83.0%"
   },
   {
@@ -1822,7 +2981,6 @@
     "city": "Arica",
     "census_pop": 241653,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 2,
     "koppen": "BWhn",
     "desert_tag": "arid_fog",
@@ -1835,8 +2993,22 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[R] USD 11,042 [PPP 19,651] (2023)",
-    "hdi": "[R] GDL-23 0.904",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 11042,
+        "ppp": 19651,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.904
+      }
+    ],
     "notes": "DMC 180005 Chacalluta; RH 66.0-73.0%"
   },
   {
@@ -1845,7 +3017,6 @@
     "city": "Ñuñoa",
     "census_pop": 241467,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 600,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1858,8 +3029,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1868,7 +3053,6 @@
     "city": "Jacareí",
     "census_pop": 240275,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 567,
     "koppen": "Cfa/Cwa",
     "desert_tag": null,
@@ -1881,8 +3065,21 @@
     "ev": "C",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 81,960 (~USD 16,425 · 2023)",
-    "hdi": "[M] IDHM-10 0.777",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 81960,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.777
+      }
+    ],
     "notes": "Vale do Paraíba SJC proxy; RH 70.0-80.0%"
   },
   {
@@ -1891,7 +3088,6 @@
     "city": "Capiatá",
     "census_pop": 236999,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 124,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1904,9 +3100,28 @@
     "ev": "A/B",
     "climate_tier": "Excluded",
     "tier": "Excluded",
-    "gdp_pc": "[R] ~USD 7,053 (2025)",
-    "hdi": "[R] GDL-22 0.785 · [N] HDR-25 0.767",
-    "notes": "Hot summer (28.0 C) & warm annual (23.0 C); RH 66.0-76.0%"
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 7053,
+        "yr": 2025,
+        "approx": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.785
+      },
+      {
+        "g": "N",
+        "scale": "HDR-25",
+        "val": 0.767
+      }
+    ],
+    "notes": "Hot summer (28.0 °C) & warm annual (23.0 °C); RH 66.0-76.0%"
   },
   {
     "country": "Chile",
@@ -1914,7 +3129,6 @@
     "city": "Peñalolén",
     "census_pop": 236478,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 665,
     "koppen": "Csb",
     "desert_tag": null,
@@ -1927,8 +3141,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330020 proxy; RH 57.0-84.0%"
   },
   {
@@ -1937,7 +3165,6 @@
     "city": "Itapevi",
     "census_pop": 232297,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 741,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -1950,8 +3177,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 67,220 (~USD 13,471 · 2023)",
-    "hdi": "[M] IDHM-10 0.735",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 67220,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.735
+      }
+    ],
     "notes": "RMSP INMET 83781 proxy; RH 68.2-76.9%"
   },
   {
@@ -1960,7 +3200,6 @@
     "city": "Colombo",
     "census_pop": 232212,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 1016,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -1973,8 +3212,21 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[M] BRL 32,853 (~USD 6,584 · 2023)",
-    "hdi": "[M] IDHM-10 0.733",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 32853,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.733
+      }
+    ],
     "notes": "Seat 1,016 m (IPARDES/IBGE); Curitiba INMET proxy; RH 77.1-83.2%"
   },
   {
@@ -1983,7 +3235,6 @@
     "city": "Talca",
     "census_pop": 232131,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 102,
     "koppen": "Csb/Csa",
     "desert_tag": null,
@@ -1996,8 +3247,22 @@
     "ev": "A*",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 11,772 [PPP 20,951] (2023)",
-    "hdi": "[R] GDL-23 0.817",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 11772,
+        "ppp": 20951,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.817
+      }
+    ],
     "notes": "UTalca Agro 1991-2020; RH 58.2-89.5%"
   },
   {
@@ -2006,7 +3271,6 @@
     "city": "Concepción",
     "census_pop": 230375,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 12,
     "koppen": "Csb",
     "desert_tag": null,
@@ -2019,8 +3283,22 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[R] USD 13,161 [PPP 23,423] (2023)",
-    "hdi": "[R] GDL-23 0.852",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13161,
+        "ppp": 23423,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.852
+      }
+    ],
     "notes": "DMC 360019 Carriel Sur; RH 74.0-87.0%"
   },
   {
@@ -2029,7 +3307,6 @@
     "city": "Pudahuel",
     "census_pop": 227820,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 474,
     "koppen": "Csb",
     "desert_tag": null,
@@ -2042,8 +3319,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330021 Airport; RH 50.0-79.0%"
   },
   {
@@ -2052,7 +3343,6 @@
     "city": "San Lorenzo",
     "census_pop": 225395,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 126,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -2065,9 +3355,28 @@
     "ev": "A/B",
     "climate_tier": "Excluded",
     "tier": "Excluded",
-    "gdp_pc": "[R] ~USD 7,053 (2025)",
-    "hdi": "[R] GDL-22 0.785 · [N] HDR-25 0.767",
-    "notes": "Hot summer (28.0 C) & warm annual (23.0 C); RH 66.0-76.0%"
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 7053,
+        "yr": 2025,
+        "approx": true
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.785
+      },
+      {
+        "g": "N",
+        "scale": "HDR-25",
+        "val": 0.767
+      }
+    ],
+    "notes": "Hot summer (28.0 °C) & warm annual (23.0 °C); RH 66.0-76.0%"
   },
   {
     "country": "Chile",
@@ -2075,7 +3384,6 @@
     "city": "Los Ángeles",
     "census_pop": 219441,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 139,
     "koppen": "Csb",
     "desert_tag": null,
@@ -2088,8 +3396,22 @@
     "ev": "C",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 13,161 [PPP 23,423] (2023)",
-    "hdi": "[R] GDL-23 0.852",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 13161,
+        "ppp": 23423,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.852
+      }
+    ],
     "notes": "Weatherbase proxy (DMC 370033 queued); RH 59.0-86.0%"
   },
   {
@@ -2098,7 +3420,6 @@
     "city": "Criciúma",
     "census_pop": 214493,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 47,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -2111,8 +3432,21 @@
     "ev": "B",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 57,529 (~USD 11,529 · 2023)",
-    "hdi": "[M] IDHM-10 0.788",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 57529,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.788
+      }
+    ],
     "notes": "Urussanga INMET 83928 (1981-2010); RH 80.3-87.6%"
   },
   {
@@ -2121,7 +3455,6 @@
     "city": "Passo Fundo",
     "census_pop": 206215,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 687,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -2134,8 +3467,21 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[M] BRL 68,228 (~USD 13,673 · 2023)",
-    "hdi": "[M] IDHM-10 0.776",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 68228,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.776
+      }
+    ],
     "notes": "INMET 83914 EMBRAPA Trigo; RH 65.1-78.9%"
   },
   {
@@ -2144,7 +3490,6 @@
     "city": "Quilicura",
     "census_pop": 205624,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 485,
     "koppen": "Csb",
     "desert_tag": null,
@@ -2157,8 +3502,22 @@
     "ev": "A",
     "climate_tier": "Tier 2A",
     "tier": "Tier 2A",
-    "gdp_pc": "[R] USD 17,251 [PPP 30,702] (2023)",
-    "hdi": "[R] GDL-23 0.908",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 17251,
+        "ppp": 30702,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.908
+      }
+    ],
     "notes": "DMC 330021 proxy; RH 50.0-79.0%"
   },
   {
@@ -2167,7 +3526,6 @@
     "city": "Ezeiza",
     "census_pop": 201511,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 20,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -2180,8 +3538,26 @@
     "ev": "A",
     "climate_tier": "Tier 2B",
     "tier": "Tier 2B",
-    "gdp_pc": "[P] ARS 16.48M (2025)",
-    "hdi": "[P] IDHP-24 0.741 · [R] GDL-22 0.860",
+    "gdp_pc": [
+      {
+        "g": "P",
+        "cur": "ARS",
+        "val": 16480000,
+        "yr": 2025
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.741
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.86
+      }
+    ],
     "notes": "SMN 87576 Aero; priv. dw. 198,620; RH 64.1-79.7%"
   },
   {
@@ -2190,9 +3566,8 @@
     "city": "Comodoro Rivadavia",
     "census_pop": 201228,
     "census_year": 2022,
-    "est_2026_pop": null,
     "alt_m": 61,
-    "koppen": "BWk",
+    "koppen": "BSk/BWk",
     "desert_tag": "arid",
     "t_warm": 19.8,
     "t_cold": 6.7,
@@ -2203,8 +3578,27 @@
     "ev": "A",
     "climate_tier": "Tier 1",
     "tier": "Tier 1",
-    "gdp_pc": "[N] ARS 15.10M (2025; Chubut above nat. avg)",
-    "hdi": "[P] IDHP-24 0.763 · [R] GDL-22 0.857",
+    "gdp_pc": [
+      {
+        "g": "N",
+        "cur": "ARS",
+        "val": 15100000,
+        "yr": 2025,
+        "rel": "above_nat"
+      }
+    ],
+    "hdi": [
+      {
+        "g": "P",
+        "scale": "IDHP-24",
+        "val": 0.763
+      },
+      {
+        "g": "R",
+        "scale": "GDL-22",
+        "val": 0.857
+      }
+    ],
     "notes": "SMN 87860 (46 m); RH 39.0-59.0%"
   },
   {
@@ -2213,7 +3607,6 @@
     "city": "Iquique",
     "census_pop": 199587,
     "census_year": 2024,
-    "est_2026_pop": null,
     "alt_m": 15,
     "koppen": "BWn",
     "desert_tag": "arid_fog",
@@ -2226,8 +3619,22 @@
     "ev": "A",
     "climate_tier": "Unverified",
     "tier": "Watchlist",
-    "gdp_pc": "[R] USD 25,993 [PPP 46,260] (2023)",
-    "hdi": "[R] GDL-23 0.904",
+    "gdp_pc": [
+      {
+        "g": "R",
+        "cur": "USD",
+        "val": 25993,
+        "ppp": 46260,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "R",
+        "scale": "GDL-23",
+        "val": 0.904
+      }
+    ],
     "notes": "413 shy of 200k; pending DMC ann/DTR; RH 66.0-72.0%"
   },
   {
@@ -2236,7 +3643,6 @@
     "city": "Nova Friburgo",
     "census_pop": 189939,
     "census_year": 2022,
-    "est_2026_pop": 203460,
     "alt_m": 846,
     "koppen": "Cfb/Cwb",
     "desert_tag": null,
@@ -2249,9 +3655,22 @@
     "ev": "B",
     "climate_tier": "Unverified",
     "tier": "Watchlist",
-    "gdp_pc": "[M] BRL 38,789 (~USD 7,773 · 2023)",
-    "hdi": "[M] IDHM-10 0.745",
-    "notes": "Crosses 200k in 2026 est.; pending raw INMET 83745 monthly; RH 77.0-83.0%"
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 38789,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.745
+      }
+    ],
+    "notes": "Near-200k census watchlist; pending raw INMET 83745 monthly; RH 77.0-83.0%"
   },
   {
     "country": "Brazil",
@@ -2259,7 +3678,6 @@
     "city": "Jaraguá do Sul",
     "census_pop": 182660,
     "census_year": 2022,
-    "est_2026_pop": 203204,
     "alt_m": 30,
     "koppen": "Cfa",
     "desert_tag": null,
@@ -2272,9 +3690,22 @@
     "ev": "C",
     "climate_tier": "Unverified",
     "tier": "Watchlist",
-    "gdp_pc": "[M] BRL 84,908 (~USD 17,016 · 2023)",
-    "hdi": "[M] IDHM-10 0.803",
-    "notes": "Crosses 200k in 2026 est.; Climate-Data.org modeled; RH 82.0-85.0%"
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 84908,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.803
+      }
+    ],
+    "notes": "Near-200k census watchlist; Climate-Data.org modeled; RH 82.0-85.0%"
   },
   {
     "country": "Brazil",
@@ -2282,7 +3713,6 @@
     "city": "Guarapuava",
     "census_pop": 182093,
     "census_year": 2022,
-    "est_2026_pop": 190542,
     "alt_m": 1120,
     "koppen": "Cfb",
     "desert_tag": null,
@@ -2295,8 +3725,21 @@
     "ev": "B",
     "climate_tier": "Tier 1",
     "tier": "Watchlist",
-    "gdp_pc": "[M] BRL 54,171 (~USD 10,856 · 2023)",
-    "hdi": "[M] IDHM-10 0.731",
+    "gdp_pc": [
+      {
+        "g": "M",
+        "cur": "BRL",
+        "val": 54171,
+        "yr": 2023
+      }
+    ],
+    "hdi": [
+      {
+        "g": "M",
+        "scale": "IDHM-10",
+        "val": 0.731
+      }
+    ],
     "notes": "Seat 1,120 m; EMBRAPA 1976-2005 (Tier 1 climate); RH 73.0-81.0%"
   }
 ]
