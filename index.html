@@ -12,9 +12,18 @@
   <title>Cities · América do Sul (&gt;250 mil)</title>
   <meta
     name="description"
-    content="Referência auditada de 45 jurisdições sul-americanas acima de 250 mil habitantes (corte da OCDE) com PIB/capita a partir de US$ 10 mil, média anual entre 13,5 °C e 19,5 °C e localização ao sul do Trópico de Capricórnio."
+    content="Referência auditada e neutra de 45 jurisdições sul-americanas (15 áreas metropolitanas) acima de 250 mil habitantes, PIB/capita a partir de US$ 10 mil, média anual entre 13,5 °C e 19,5 °C e localização ao sul do Trópico de Capricórnio."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Cities · América do Sul (&gt;250 mil)" />
+  <meta
+    property="og:description"
+    content="Base auditada de 45 jurisdições (15 áreas metropolitanas) ao sul do Trópico de Capricórnio com clima ameno, PIB/capita, IDH global GDL-23, homicídios e expectativa de vida — sem pontuações subjetivas."
+  />
+  <meta property="og:url" content="https://robniemeyer.github.io/cities/" />
   <link rel="canonical" href="https://robniemeyer.github.io/cities/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230172ad'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M6 19h20M16 6a14 14 0 0 1 0 20M16 6a14 14 0 0 0 0 20' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
     rel="preload"
@@ -23,6 +32,42 @@
     crossorigin="anonymous"
     fetchpriority="high"
   />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Cities — Audited Sub-Capricorn South American Jurisdictions (>250k)",
+    "description": "Audited, bias-neutral dataset of 45 South American urban jurisdictions (>250,000 census inhabitants, GDP per capita >= US$ 10,000 at 2026-12-31 FX, annual mean temperature 13.5–19.5 °C, south of the Tropic of Capricorn) across 15 metropolitan areas.",
+    "url": "https://robniemeyer.github.io/cities/",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Person",
+      "name": "Rob Niemeyer",
+      "url": "https://github.com/robniemeyer"
+    },
+    "spatialCoverage": "South America (south of the Tropic of Capricorn: Argentina, Brazil, Chile, Uruguay)",
+    "temporalCoverage": "1991/2026",
+    "variableMeasured": [
+      "Census Population",
+      "Metropolitan Area Context",
+      "Annual Mean Temperature (degC)",
+      "Summer Max JFM / Winter Min JJA (degC)",
+      "Seasonal Range & Diurnal Temperature Range (degC)",
+      "GDP per Capita (USD & PPP estimate)",
+      "Human Development Index (GDL-23 & Domestic Scales)",
+      "Intentional Homicides per 100,000 Inhabitants (2025)",
+      "Life Expectancy at Birth (Years)"
+    ],
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://robniemeyer.github.io/cities/cities.json"
+      }
+    ]
+  }
+  </script>
   <!--
     Para ativar SRI no CDN, calcule o hash SHA-384 localmente e adicione integrity="sha384-..." abaixo:
     curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css | openssl dgst -sha384 -binary | openssl base64 -A
@@ -45,7 +90,7 @@
       <hgroup class="min-w-0">
         <h1 class="m-0 lh-tight">Cities</h1>
         <p class="m-0 fs-sm c-muted">
-          América do Sul · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C · Sul de Capricórnio
+          Cone Sul sub-Capricórnio · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C
         </p>
       </hgroup>
       <button
@@ -62,7 +107,7 @@
   <main class="container">
     <noscript>
       <article role="alert" class="mb-3 p-3">
-        JavaScript é necessário para filtrar os cartões. Você pode consultar os dados diretamente em
+        JavaScript é necessário para filtrar, ordenar e comparar os cartões. Você pode consultar os dados diretamente em
         <a href="./cities.json">cities.json</a>.
       </article>
     </noscript>
@@ -71,29 +116,29 @@
       <h2 id="intro-heading" class="sr-only">Sobre o projeto e critérios</h2>
       <article class="m-0 p-3">
         <p class="m-0 mb-1 fs-sm">
-          Referência auditada de <strong>45 jurisdições</strong> (de 227 avaliadas em AR, BR, CL, PY e UY) que cumprem cinco filtros obrigatórios:
-          <strong>população &gt; 250 mil</strong> nos censos oficiais (corte da OCDE; AR/BR/PY 2022, UY 2023, CL 2024),
+          Referência auditada de <strong>45 jurisdições</strong> em <strong>15 áreas metropolitanas</strong> (de 227 avaliadas em AR, BR, CL, PY e UY) que cumprem cinco filtros objetivos:
+          <strong>população &gt; 250 mil</strong> nos censos oficiais (corte da OCDE aplicado a unidades administrativas locais; AR/BR/PY 2022, UY 2023, CL 2024),
           <strong>PIB/capita &ge; US$ 10.000</strong> (câmbio oficial de 31/12/2026),
           <strong>média anual entre 13,5 °C e 19,5 °C</strong> (<code>13,5 &lt; média &le; 19,5 °C</code> e mês mais frio <code>&lt; 18,0 °C</code>),
-          <strong>localização ao sul do Trópico de Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e enquadramento em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
-          Sem lista de radar nem excluídas. <strong>Altitude</strong>, <strong>umidade</strong> e <strong>Árido / Neblina</strong> são apenas metadados ambientais informativos (sem filtro nem penalidade).
+          <strong>localização ao sul do Trópico de Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e enquadramento climático em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
+          Não aplicamos pontuações compostas nem pesos subjetivos — ordene, agrupe por metrópole ou compare até quatro cidades pelos critérios de sua escolha.
         </p>
         <div class="d-grid cols-tiers gap-2 mt-2">
           <div class="p-2 bg-subtle b-subtle br-sm">
-            <p class="m-0 mb-1 fs-sm fw-600">Tier 1 · Estrito</p>
+            <p class="m-0 mb-1 fs-sm fw-600">Tier 1 · Faixa térmica estrita</p>
             <p class="m-0 fs-xs c-muted">
-              Clima ameno mais equilibrado: mês mais quente &le; 22,0 °C, amplitude sazonal &le; 14,0 °C, amplitude diária de verão (DTR) &le; 14,0 °C e estação primária (evidência &ne; C).
+              Recorte descritivo de menor amplitude térmica: mês mais quente &le; 22,0 °C, amplitude sazonal &le; 14,0 °C, amplitude diária de verão (DTR) &le; 14,0 °C e estação primária (evidência &ne; C).
             </p>
           </div>
           <div class="p-2 bg-subtle b-subtle br-sm">
-            <p class="m-0 mb-1 fs-sm fw-600">Tier 2 · Estendido</p>
+            <p class="m-0 mb-1 fs-sm fw-600">Tier 2 · Faixa térmica estendida</p>
             <p class="m-0 fs-xs c-muted">
-              Demais qualificadas dentro da faixa anual 13,5–19,5 °C com mês mais quente &lt; 25,0 °C, amplitude sazonal &le; 15,0 °C e DTR &le; 18,0 °C — abrange verões mais quentes, maior variação diária (como o vale de Santiago) ou série modelada C.
+              Demais qualificadas dentro de 13,5–19,5 °C com mês mais quente &lt; 25,0 °C, amplitude sazonal &le; 15,0 °C e DTR &le; 18,0 °C — abrange verões mais quentes, maior variação diária (vale de Santiago) ou série modelada C.
             </p>
           </div>
         </div>
         <p class="m-0 mt-2 fs-xs c-muted no-print">
-          <a id="open-glossary" href="#metodologia">Ver glossário de siglas, câmbio, ordenação e escalas de IDH</a>
+          <a id="open-glossary" href="#metodologia">Ver glossário de siglas, câmbio, paridade de poder de compra (PPC), vieses documentados e escalas de IDH</a>
         </p>
       </article>
     </section>
@@ -106,31 +151,31 @@
           <small class="fs-xs c-muted">Auditadas (&gt;200 mil)</small>
         </article>
         <article class="m-0 p-2">
-          <strong id="kpi-tier1" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
-          <small class="fs-xs c-muted">Tier 1</small>
+          <strong id="kpi-tier1" class="d-block fs-lg fw-600 lh-tight tabular">10</strong>
+          <small class="fs-xs c-muted">Tier 1 (faixa estrita)</small>
         </article>
         <article class="m-0 p-2">
-          <strong id="kpi-tier2" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
-          <small class="fs-xs c-muted">Tier 2</small>
+          <strong id="kpi-tier2" class="d-block fs-lg fw-600 lh-tight tabular">35</strong>
+          <small class="fs-xs c-muted">Tier 2 (faixa estendida)</small>
         </article>
         <article class="m-0 p-2">
-          <strong id="kpi-qual" class="d-block fs-lg fw-600 lh-tight tabular">—</strong>
-          <small class="fs-xs c-muted">Qualificadas (&gt;250 mil)</small>
+          <strong id="kpi-qual" class="d-block fs-lg fw-600 lh-tight tabular">45</strong>
+          <small class="fs-xs c-muted">Qualificadas (15 metrópoles)</small>
         </article>
       </div>
     </section>
 
     <search class="mb-3 no-print" aria-labelledby="filters-heading">
-      <h2 id="filters-heading" class="sr-only">Filtros e busca</h2>
+      <h2 id="filters-heading" class="sr-only">Filtros, ordenação e exportação</h2>
       <article class="m-0 p-3">
         <form id="filter-form" novalidate>
           <div class="d-grid cols-filters gap-3">
             <label class="m-0" for="tier">
-              Classificação
+              Faixa térmica
               <select id="tier" name="tier" class="m-0">
-                <option value="Tier 1" selected>Tier 1</option>
-                <option value="Tier 2">Tier 2</option>
-                <option value="ALL">Todas</option>
+                <option value="ALL" selected>Todas (Tier 1 + Tier 2)</option>
+                <option value="Tier 1">Tier 1 · Estrito</option>
+                <option value="Tier 2">Tier 2 · Estendido</option>
               </select>
             </label>
             <label class="m-0" for="country">
@@ -143,6 +188,22 @@
                 <option value="Uruguay">Uruguai</option>
               </select>
             </label>
+            <label class="m-0" for="sort">
+              Ordenar por
+              <select id="sort" name="sort" class="m-0">
+                <option value="pop_desc" selected>População (padrão canônico)</option>
+                <option value="t_ann_asc">Média anual (menor &rarr; maior)</option>
+                <option value="t_ann_desc">Média anual (maior &rarr; menor)</option>
+                <option value="t_sum_asc">Máx. verão JFM (mais ameno)</option>
+                <option value="t_win_desc">Mín. inverno JJA (menos frio)</option>
+                <option value="delta_t_asc">Amplitude sazonal (menor &rarr; maior)</option>
+                <option value="gdp_desc">PIB / capita nominal (US$)</option>
+                <option value="gdp_ppp_desc">PIB / capita est. PPC (US$)</option>
+                <option value="hom_asc">Homicídios / 100 mil (menor &rarr; maior)</option>
+                <option value="life_desc">Expectativa de vida (maior &rarr; menor)</option>
+                <option value="gdl_desc">IDH global GDL-23 (maior &rarr; menor)</option>
+              </select>
+            </label>
             <label class="m-0" for="q">
               Buscar
               <input
@@ -150,15 +211,42 @@
                 name="q"
                 type="search"
                 class="m-0"
-                placeholder="Cidade, província, Köppen ou nota"
+                placeholder="Cidade, metrópole, Köppen ou fonte"
                 autocomplete="off"
                 enterkeyhint="search"
               />
             </label>
           </div>
+
+          <div class="d-flex jc-between ai-center fg-wrap gap-2 mt-3 pt-2 bt-divider">
+            <label class="d-flex ai-center gap-1 m-0 fs-sm" for="metro-dedup">
+              <input id="metro-dedup" name="metro" type="checkbox" class="m-0" />
+              <span>1 representante por área metropolitana (15 regiões)</span>
+            </label>
+            <div class="d-flex ai-center fg-wrap gap-2">
+              <button id="export-csv" class="outline secondary w-auto m-0 fs-xs btn-sm" type="button">
+                Exportar CSV
+              </button>
+              <button id="export-json" class="outline secondary w-auto m-0 fs-xs btn-sm" type="button">
+                Exportar JSON
+              </button>
+            </div>
+          </div>
         </form>
       </article>
     </search>
+
+    <section id="compare-section" class="mb-3" aria-labelledby="compare-heading" hidden>
+      <article class="m-0 p-3">
+        <div class="d-flex jc-between ai-center fg-wrap gap-2 pb-2 bb-divider">
+          <h2 id="compare-heading" class="m-0 fs-md fw-600">Comparação lado a lado (até 4 cidades)</h2>
+          <button id="clear-compare" class="outline secondary w-auto m-0 fs-xs btn-sm no-print" type="button">
+            Limpar comparação
+          </button>
+        </div>
+        <div id="compare-grid" class="d-grid cols-compare gap-2 mt-2"></div>
+      </article>
+    </section>
 
     <section id="results" tabindex="-1" aria-labelledby="results-heading">
       <h2 id="results-heading" class="sr-only">Lista de cidades</h2>
@@ -169,15 +257,17 @@
         <div class="d-flex ai-center fg-wrap gap-2">
           <button
             id="reset-filters"
-            class="outline secondary w-auto m-0 fs-sm no-print"
+            class="outline secondary w-auto m-0 fs-xs btn-sm no-print"
             type="button"
             hidden
           >
             Limpar filtros
           </button>
-          <span class="fs-xs c-muted">Ordenação: <code>census_pop DESC, city ASC, country ASC</code></span>
+          <span id="sort-caption" class="fs-xs c-muted">Desempate: <code>census_pop DESC, city ASC, country ASC</code></span>
         </div>
       </div>
+
+      <p id="sort-notice" class="m-0 mb-2 p-2 bg-subtle b-subtle br-sm fs-xs c-muted" role="note" hidden></p>
 
       <ul
         id="cards"
@@ -188,47 +278,50 @@
     </section>
 
     <details id="metodologia" class="mt-3">
-      <summary>Metodologia, Ordenação e Legenda</summary>
+      <summary>Metodologia, Limitações, Ordenação e Legenda</summary>
       <ul class="fs-sm">
         <li>
-          <strong>Ordenação persistente:</strong>
-          <code>ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC</code>.
+          <strong>Ordenação canônica e neutra:</strong>
+          O arquivo <code>cities.json</code> permanece ordenado por <code>ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC</code>. A interface permite reordenar livremente por temperatura, PIB nominal ou PPC, homicídios, expectativa de vida ou IDH global <code>GDL-23</code>, mantendo o desempate canônico.
+        </li>
+        <li>
+          <strong>Unidades administrativas vs. áreas metropolitanas (MAUP):</strong>
+          O corte populacional da OCDE (&gt;250 mil) é aplicado às unidades administrativas oficiais (<em>partidos</em>, <em>comunas</em>, <em>municípios</em>, <em>localidades censales</em>). Isso gera 23 linhas na Grande Buenos Aires (51,1%) e 6 em Santiago (13,3%), que compartilham estações meteorológicas e proxies econômicos. Ative <em>"1 representante por área metropolitana"</em> para comparar as 15 regiões urbanas sem duplicação. O Censo 2024 do Chile possui subenumeração estimada de ~7,2%, enquanto o Censo 2023 do Uruguai incorpora fator de omissão (+10,3%).
         </li>
         <li>
           <strong>Temperaturas no cartão:</strong>
           <code>Média anual</code> é a média de janeiro a dezembro (faixa obrigatória <code>13,5 &lt; média &le; 19,5 °C</code>);
-          <code>Máx. verão · JFM</code> é a média das máximas diárias de janeiro, fevereiro e março;
-          <code>Mín. inverno · JJA</code> é a média das mínimas diárias de junho, julho e agosto;
-          <code>Ampl. / DTR</code> reúne a amplitude sazonal (mês mais quente menos mês mais frio) e a amplitude térmica diária (Diurnal Temperature Range) no mês mais quente.
-          <code>ND</code> indica dado não definido na estação primária.
+          <code>Máx. verão · JFM</code> é a média das máximas diárias de janeiro a março;
+          <code>Mín. inverno · JJA</code> é a média das mínimas diárias de junho a agosto;
+          <code>Ampl. / DTR</code> reúne amplitude sazonal e amplitude térmica diária (Diurnal Temperature Range) no mês mais quente.
         </li>
         <li>
           <strong>Evidência climática (Ev.):</strong>
-          <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados ou secundários (não podem receber Tier 1).
+          <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados/secundários (não podem receber Tier 1).
         </li>
         <li>
           <strong>Altitude, umidade e Árido / Neblina:</strong>
-          Metadados estritamente informativos (sem filtro, bônus ou penalidade). <code>Árido / Neblina</code> sinaliza desertos costeiros de neblina sob a corrente de Humboldt; <code>Árido</code> reserva-se a desertos frios não costeiros.
+          Metadados estritamente informativos (sem filtro, bônus ou penalidade). <code>Árido / Neblina</code> sinaliza desertos costeiros de neblina sob a corrente de Humboldt.
         </li>
         <li>
           <strong>Escalas de Índice de Desenvolvimento Humano (IDH):</strong>
-          Não compare escalas globais (<code>GDL-23</code> — Global Data Lab SHDI v10.2) diretamente com escalas domésticas (<code>IDHM-10</code> Brasil, <code>IDH-CL24</code> Chile, <code>IDHP-24</code> e <code>IDHDep-22</code> Argentina, <code>IDERE-22</code> Uruguai).
+          Todas as 45 cidades agora incluem a escala global comparável <code>GDL-23</code> (Global Data Lab SHDI v10.2, dados de 2023, incluindo Paraná 0,795 e RS/SC 0,801). Não compare <code>GDL-23</code> diretamente com escalas domésticas (<code>IDHM-10</code> Brasil, <code>IDH-CL24</code> Chile, <code>IDHP-24</code> e <code>IDHDep-22</code> Argentina, <code>IDERE-22</code> Uruguai).
         </li>
         <li>
-          <strong>Homicídios intencionais / 100 mil hab.:</strong>
-          Taxa anual de homicídios consumados por 100 mil habitantes (2025): <code>SNIC</code> na Argentina (homicídios dolosos; Departamento Rosario em Rosário), <code>FBSP MVI</code> no Brasil (Mortes Violentas Intencionais — inclui latrocínio, lesão seguida de morte e letalidade policial, elevando o Paraná em 50%–83% acima do homicídio doloso puro da SESP-PR anotado nos cartões), <code>SPD</code> no Chile (taxa regional; faixa das promotorias da RM entre 2,5 e 8,7 anotada nos cartões) e <code>AECA</code> no Uruguai (departamental; 211 vítimas em Montevidéu). Metadado informativo (sem filtro).
+          <strong>Homicídios intencionais / 100 mil hab. (2025):</strong>
+          <code>SNIC</code> na Argentina (homicídios dolosos; Departamento Rosario em Rosário), <code>FBSP MVI</code> no Brasil (Mortes Violentas Intencionais — inclui latrocínio, lesão seguida de morte e letalidade policial, elevando o Brasil em +51,7% em média sobre o homicídio doloso puro estadual exibido inline nos cartões), <code>SPD</code> no Chile (taxa regional; faixa das promotorias da RM entre 2,5 e 8,7 anotada nos cartões) e <code>AECA</code> no Uruguai (departamental; 211 vítimas em Montevidéu). Metadado informativo (sem filtro).
         </li>
         <li>
           <strong>Expectativa de vida ao nascer:</strong>
-          Anos de vida esperados ao nascer (ambos os sexos) segundo tabelas oficiais subnacionais: <code>INDEC</code> 2022 provincial na Argentina, <code>IBGE</code> Revisão 2024 por UF no Brasil, <code>INE</code> Censo 2024 regional no Chile e <code>INE</code> Revisão 2025 (média 2021–2023) em Montevidéu. Nota metodológica: as janelas de 2022 (Argentina) e 2021–2023 (Uruguai) ainda incorporam mortalidade residual da pandemia. Exibe <code>ND</code> sempre que não há estimativa subnacional combinada verificável.
+          Tabelas subnacionais oficiais (ambos os sexos): <code>INDEC</code> 2022 provincial na Argentina, <code>IBGE</code> Revisão 2024 por UF no Brasil, <code>INE</code> Censo 2024 regional no Chile e <code>INE</code> Revisão 2025 (média 2021–2023) em Montevidéu. Aviso temporal: as janelas de 2022 (Argentina) e 2021–2023 (Uruguai) ainda refletem excesso de mortalidade da pandemia (sinalizadas inline nos cartões).
         </li>
         <li id="fx-note">
-          <strong>Câmbio (PIB / Capita):</strong>
-          Valores em moeda local (<code>BRL</code>, <code>ARS</code>) convertidos para dólar americano na interface com taxas oficiais vigentes em 31/12/2026 (1 US$ = R$ 5,6768 BCB PTAX · 1 US$ = ARS 1.628,80 BCRA Com. A 3500). Apenas jurisdições com PIB per capita &ge; US$ 10.000 são mantidas.
+          <strong>Câmbio e PPC (PIB / Capita):</strong>
+          Valores em moeda local (<code>BRL</code>, <code>ARS</code>) convertidos para dólar americano na interface com taxas oficiais vigentes em 31/12/2026 (1 US$ = R$ 5,6768 BCB PTAX · 1 US$ = ARS 1.628,80 BCRA Com. A 3500). A estimativa <code>~PPC</code> aplica os multiplicadores nacionais do Banco Mundial 2025 (UY 1,52&times; · CL 2,10&times; · AR/BR 2,19&times;) para neutralizar distorções cambiais. Apenas jurisdições com PIB per capita nominal &ge; US$ 10.000 são mantidas.
         </li>
         <li>
           <strong>Granularidade:</strong>
-          <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial · <code>[N]</code> Nacional · <code>*</code> viés por mineração, porto ou polo industrial.
+          <code>[M]</code> Municipal · <code>[R]</code> Regional · <code>[P]</code> Provincial / Estadual / Departamental · <code>[N]</code> Nacional · <code>*</code> viés por mineração, porto ou polo industrial.
         </li>
       </ul>
     </details>
@@ -249,9 +342,17 @@
             <h3 class="m-0 fs-md fw-600 lh-tight wrap-any" data-field="city"></h3>
             <p class="m-0 fs-sm c-muted wrap-any" data-field="location"></p>
           </div>
-          <div class="d-flex fg-wrap gap-1 shrink-0" data-field="badges">
-            <span class="chip fw-600" data-field="tier-chip"></span>
+          <div class="d-flex ai-center fg-wrap gap-1 shrink-0">
+            <span class="chip" data-field="tier-chip"></span>
             <span class="chip" data-field="desert-chip"></span>
+            <button
+              class="outline secondary w-auto m-0 fs-xs btn-sm no-print"
+              type="button"
+              data-action="compare"
+              aria-pressed="false"
+            >
+              Comparar
+            </button>
           </div>
         </header>
 

@@ -1,2408 +1,2606 @@
-[
-  {
-    "country": "Argentina",
-    "province": "Ciudad Autónoma",
-    "city": "Buenos Aires (CABA)",
-    "census_pop": 3121707,
-    "census_year": 2022,
-    "alt_m": 25,
-    "lat": -34.6037,
-    "lon": -58.3816,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 30906459,
-        "yr": 2024,
-        "src": "AGCBA"
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.877
+{
+  "meta": {
+    "version": "21",
+    "generated": "2026-12-31",
+    "license": "CC0-1.0",
+    "audited_universe": 227,
+    "distinct_metros": 15,
+    "fx_as_of": "2026-12-31",
+    "fx_per_usd": {
+      "USD": 1,
+      "BRL": 5.6768,
+      "ARS": 1628.8
+    },
+    "fx_notes": {
+      "BRL": "BCB PTAX closing sell (2026-12-30, effective 2026-12-31)",
+      "ARS": "BCRA Com. A 3500 reference (1,628.8050 exact on 2026-12-30, effective 2026-12-31)"
+    },
+    "ppp_factor": {
+      "Argentina": 2.19,
+      "Brazil": 2.19,
+      "Chile": 2.1,
+      "Uruguay": 1.52
+    },
+    "ppp_source": "World Bank WDI 2025 national PPP/nominal ratios (UY 1.52x, CL 2.10x, AR 2.19x, BR 2.19x)",
+    "gates": {
+      "census_pop_gt": 250000,
+      "gdp_pc_usd_gte": 10000,
+      "t_ann_gt": 13.5,
+      "t_ann_lte": 19.5,
+      "t_cold_lt": 18.0,
+      "lat_lt": -23.4358,
+      "tier1": {
+        "t_warm_lte": 22.0,
+        "delta_t_lte": 14.0,
+        "dtr_lte": 14.0,
+        "ev_neq": "C"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
+      "tier2": {
+        "t_warm_lt": 25.0,
+        "delta_t_lte": 15.0,
+        "dtr_lte": 18.0
       }
-    ],
-    "hom_rate": {
-      "g": "P",
-      "val": 2.5,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 79.4,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "SMN 87585 OCBA; RH 64.6-78.7%; 2025 PBG share (~20% nat.) ~US$ 33,443"
+    }
   },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "La Matanza",
-    "census_pop": 1841247,
-    "census_year": 2022,
-    "alt_m": 28,
-    "lat": -34.6825,
-    "lon": -58.5632,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+  "cities": [
+    {
+      "country": "Argentina",
+      "province": "Ciudad Autónoma",
+      "city": "Buenos Aires (CABA)",
+      "census_pop": 3121707,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 25,
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 30906459,
+          "yr": 2024,
+          "src": "AGCBA"
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.877
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
         "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.1,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Paraná",
-    "city": "Curitiba",
-    "census_pop": 1773718,
-    "census_year": 2022,
-    "alt_m": 931,
-    "lat": -25.4284,
-    "lon": -49.2733,
-    "koppen": "Cfb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 13.8,
-    "t_ann": 17.8,
-    "t_sum_max": 26.3,
-    "t_win_min": 9.9,
-    "delta_t": 7.6,
-    "dtr": 9.6,
-    "rh_pct": 80.5,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "M",
-        "cur": "BRL",
-        "val": 67691,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.823
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 16.5,
-      "yr": 2025,
-      "src": "FBSP MVI"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.8,
-      "yr": 2024,
-      "src": "IBGE"
-    },
-    "notes": "INMET 83842; RH 77.1-83.2%; SESP-PR hom. doloso 9.0"
-  },
-  {
-    "country": "Argentina",
-    "province": "Córdoba",
-    "city": "Córdoba",
-    "census_pop": 1505250,
-    "census_year": 2022,
-    "alt_m": 440,
-    "lat": -31.4167,
-    "lon": -64.1833,
-    "koppen": "Cwa",
-    "desert_tag": null,
-    "t_warm": 24.7,
-    "t_cold": 10.8,
-    "t_ann": 18.4,
-    "t_sum_max": 29.6,
-    "t_win_min": 6.4,
-    "delta_t": 13.9,
-    "dtr": 12.3,
-    "rh_pct": 65.1,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 18730985,
+        "val": 2.5,
         "yr": 2025,
-        "approx": true,
-        "src": "CEPAL/INDEC"
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.764
+        "src": "SNIC"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.865
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 2.9,
-      "yr": 2025,
-      "src": "COPEC/SNIC"
+      "life_exp": {
+        "g": "P",
+        "val": 79.4,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "SMN 87585 OCBA; RH 64.6-78.7%; 2025 PBG share (~20% nat.) ~US$ 33,443"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 76.6,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "SMN 87345 Obs.; RH 55.7-73.6%; mun.-adj. PBG ~US$ 10,004 (0.87x prov.)"
-  },
-  {
-    "country": "Uruguay",
-    "province": "Montevideo",
-    "city": "Montevideo",
-    "census_pop": 1287452,
-    "census_year": 2023,
-    "alt_m": 43,
-    "lat": -34.9011,
-    "lon": -56.1645,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 23.3,
-    "t_cold": 11.0,
-    "t_ann": 17.3,
-    "t_sum_max": 26.7,
-    "t_win_min": 8.0,
-    "delta_t": 12.3,
-    "dtr": 9.0,
-    "rh_pct": 76.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "N",
-        "cur": "USD",
-        "val": 25216,
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "La Matanza",
+      "census_pop": 1841247,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 28,
+      "lat": -34.6825,
+      "lon": -58.5632,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 8.1,
         "yr": 2025,
-        "src": "World Bank"
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.878
+        "src": "SNIC"
       },
-      {
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Brazil",
+      "province": "Paraná",
+      "city": "Curitiba",
+      "census_pop": 1773718,
+      "census_year": 2022,
+      "metro_name": "Região Metropolitana de Curitiba",
+      "metro_pop": 3559366,
+      "alt_m": 931,
+      "lat": -25.4284,
+      "lon": -49.2733,
+      "koppen": "Cfb",
+      "desert_tag": null,
+      "t_warm": 21.4,
+      "t_cold": 13.8,
+      "t_ann": 17.8,
+      "t_sum_max": 26.3,
+      "t_win_min": 9.9,
+      "delta_t": 7.6,
+      "dtr": 9.6,
+      "rh_pct": 80.5,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "M",
+          "cur": "BRL",
+          "val": 67691,
+          "yr": 2023
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHM-10",
+          "val": 0.823
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.795
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDERE-22",
-        "val": 0.74
-      }
-    ],
-    "hom_rate": {
-      "g": "P",
-      "val": 16.0,
-      "yr": 2025,
-      "src": "AECA"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.2,
-      "yr": "2021-23",
-      "src": "INE"
-    },
-    "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%; AECA 211 hom.; e0 2021-23 avg"
-  },
-  {
-    "country": "Argentina",
-    "province": "Santa Fe",
-    "city": "Rosario",
-    "census_pop": 1030069,
-    "census_year": 2022,
-    "alt_m": 31,
-    "lat": -32.9442,
-    "lon": -60.6505,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.8,
-    "t_cold": 10.1,
-    "t_ann": 17.8,
-    "t_sum_max": 29.3,
-    "t_win_min": 5.8,
-    "delta_t": 14.7,
-    "dtr": 12.2,
-    "rh_pct": 73.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 19870000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.751
+        "val": 16.5,
+        "yr": 2025,
+        "src": "FBSP MVI",
+        "pure_val": 9.0,
+        "pure_src": "SESP-PR"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.865
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.1,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,725; hom. Depto)"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "La Plata",
-    "census_pop": 768470,
-    "census_year": 2022,
-    "alt_m": 26,
-    "lat": -34.9205,
-    "lon": -57.9536,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 23.1,
-    "t_cold": 9.2,
-    "t_ann": 16.2,
-    "t_sum_max": 27.5,
-    "t_win_min": 5.8,
-    "delta_t": 13.9,
-    "dtr": 11.5,
-    "rh_pct": 78.9,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+      "life_exp": {
         "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.865
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 2.0,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "SMN 87593 Aero; RH 70.8-85.1%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Lomas de Zamora",
-    "census_pop": 690323,
-    "census_year": 2022,
-    "alt_m": 20,
-    "lat": -34.7609,
-    "lon": -58.4063,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 7.4,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Mar del Plata",
-    "census_pop": 667082,
-    "census_year": 2022,
-    "alt_m": 15,
-    "lat": -38.0055,
-    "lon": -57.5426,
-    "koppen": "Cfb",
-    "desert_tag": null,
-    "t_warm": 20.3,
-    "t_cold": 7.5,
-    "t_ann": 14.0,
-    "t_sum_max": 25.2,
-    "t_win_min": 3.8,
-    "delta_t": 12.8,
-    "dtr": 11.9,
-    "rh_pct": 78.3,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.865
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 5.6,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "SMN 87692 Aero; RH 72.7-82.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Quilmes",
-    "census_pop": 633391,
-    "census_year": 2022,
-    "alt_m": 17,
-    "lat": -34.7206,
-    "lon": -58.2546,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 5.7,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Almirante Brown",
-    "census_pop": 584827,
-    "census_year": 2022,
-    "alt_m": 25,
-    "lat": -34.7986,
-    "lon": -58.3886,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Merlo",
-    "census_pop": 582486,
-    "census_year": 2022,
-    "alt_m": 16,
-    "lat": -34.6653,
-    "lon": -58.7276,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 5.7,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Moreno",
-    "census_pop": 576632,
-    "census_year": 2022,
-    "alt_m": 14,
-    "lat": -34.6486,
-    "lon": -58.7914,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.4,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Puente Alto",
-    "census_pop": 568086,
-    "census_year": 2024,
-    "alt_m": 698,
-    "lat": -33.6117,
-    "lon": -70.5758,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 22.0,
-    "t_cold": 9.8,
-    "t_ann": 16.0,
-    "t_sum_max": 29.3,
-    "t_win_min": 4.5,
-    "delta_t": 12.2,
-    "dtr": 16.8,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Maipú",
-    "census_pop": 503635,
-    "census_year": 2024,
-    "alt_m": 488,
-    "lat": -33.5106,
-    "lon": -70.7573,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 8.2,
-    "t_ann": 14.9,
-    "t_sum_max": 29.3,
-    "t_win_min": 3.2,
-    "delta_t": 13.2,
-    "dtr": 17.3,
-    "rh_pct": 64.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330021 proxy; RH 50.0-79.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Florencio Varela",
-    "census_pop": 496433,
-    "census_year": 2022,
-    "alt_m": 25,
-    "lat": -34.8074,
-    "lon": -58.2762,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 5.3,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Rio Grande do Sul",
-    "city": "Caxias do Sul",
-    "census_pop": 463501,
-    "census_year": 2022,
-    "alt_m": 817,
-    "lat": -29.1678,
-    "lon": -51.1794,
-    "koppen": "Cfb",
-    "desert_tag": null,
-    "t_warm": 21.5,
-    "t_cold": 12.3,
-    "t_ann": 16.8,
-    "t_sum_max": 26.1,
-    "t_win_min": 9.5,
-    "delta_t": 9.2,
-    "dtr": 9.3,
-    "rh_pct": 78.1,
-    "ev": "A*",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "M",
-        "cur": "BRL",
-        "val": 81684,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
-        "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.782
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.8,
-      "yr": 2025,
-      "src": "FBSP MVI"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 77.2,
-      "yr": 2024,
-      "src": "IBGE"
-    },
-    "notes": "INMET 83942 (11-mo 91-20 ~17.1 °C vs 16.8 °C 81-10 fill); RH 74.4-81.6%; SSP-RS hom. doloso 6.3"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Lanús",
-    "census_pop": 461267,
-    "census_year": 2022,
-    "alt_m": 9,
-    "lat": -34.707,
-    "lon": -58.3905,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 3.3,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "General San Martín",
-    "census_pop": 450575,
-    "census_year": 2022,
-    "alt_m": 24,
-    "lat": -34.5754,
-    "lon": -58.5372,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.8,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Tigre",
-    "census_pop": 446949,
-    "census_year": 2022,
-    "alt_m": 2,
-    "lat": -34.426,
-    "lon": -58.5796,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 2.2,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Santiago",
-    "census_pop": 438856,
-    "census_year": 2024,
-    "alt_m": 543,
-    "lat": -33.4489,
-    "lon": -70.6693,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 22.0,
-    "t_cold": 9.8,
-    "t_ann": 16.0,
-    "t_sum_max": 29.3,
-    "t_win_min": 4.5,
-    "delta_t": 12.2,
-    "dtr": 16.8,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Chile",
-    "province": "Antofagasta",
-    "city": "Antofagasta",
-    "census_pop": 401096,
-    "census_year": 2024,
-    "alt_m": 40,
-    "lat": -23.6509,
-    "lon": -70.3975,
-    "koppen": "BWk/BWn",
-    "desert_tag": "arid_fog",
-    "t_warm": 20.2,
-    "t_cold": 13.8,
-    "t_ann": 16.7,
-    "t_sum_max": 23.3,
-    "t_win_min": 12.1,
-    "delta_t": 6.4,
-    "dtr": 6.2,
-    "rh_pct": 75.0,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 49062,
+        "val": 76.8,
         "yr": 2024,
-        "skew": true
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.898
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 5.4,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 79.2,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 230001 (112 m); RH 73.0-77.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Pilar",
-    "census_pop": 394754,
-    "census_year": 2022,
-    "alt_m": 24,
-    "lat": -34.4587,
-    "lon": -58.9142,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "src": "IBGE"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 3.0,
-      "yr": 2025,
-      "src": "SNIC"
+      "notes": "INMET 83842; RH 77.1-83.2%; SESP-PR hom. doloso 9.0"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "La Florida",
-    "census_pop": 374836,
-    "census_year": 2024,
-    "alt_m": 600,
-    "lat": -33.5227,
-    "lon": -70.5982,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 22.0,
-    "t_cold": 9.8,
-    "t_ann": 16.0,
-    "t_sum_max": 29.3,
-    "t_win_min": 4.5,
-    "delta_t": 12.2,
-    "dtr": 16.8,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Avellaneda",
-    "census_pop": 367554,
-    "census_year": 2022,
-    "alt_m": 2,
-    "lat": -34.6627,
-    "lon": -58.3647,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 4.7,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Tres de Febrero",
-    "census_pop": 364176,
-    "census_year": 2022,
-    "alt_m": 25,
-    "lat": -34.6061,
-    "lon": -58.5634,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 4.7,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Berazategui",
-    "census_pop": 358712,
-    "census_year": 2022,
-    "alt_m": 22,
-    "lat": -34.7634,
-    "lon": -58.2089,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 2.0,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Paraná",
-    "city": "Ponta Grossa",
-    "census_pop": 358371,
-    "census_year": 2022,
-    "alt_m": 975,
-    "lat": -25.0916,
-    "lon": -50.1668,
-    "koppen": "Cfb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 13.8,
-    "t_ann": 17.8,
-    "t_sum_max": 27.1,
-    "t_win_min": 9.5,
-    "delta_t": 7.6,
-    "dtr": 10.4,
-    "rh_pct": 77.2,
-    "ev": "B",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
+    {
+      "country": "Argentina",
+      "province": "Córdoba",
+      "city": "Córdoba",
+      "census_pop": 1505250,
+      "census_year": 2022,
+      "metro_name": "Gran Córdoba",
+      "metro_pop": null,
+      "alt_m": 440,
+      "lat": -31.4167,
+      "lon": -64.1833,
+      "koppen": "Cwa",
+      "desert_tag": null,
+      "t_warm": 24.7,
+      "t_cold": 10.8,
+      "t_ann": 18.4,
+      "t_sum_max": 29.6,
+      "t_win_min": 6.4,
+      "delta_t": 13.9,
+      "dtr": 12.3,
+      "rh_pct": 65.1,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 18730985,
+          "yr": 2025,
+          "approx": true,
+          "src": "CEPAL/INDEC"
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.764
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.865
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "cur": "BRL",
-        "val": 71388,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
+        "val": 2.9,
+        "yr": 2025,
+        "src": "COPEC/SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.6,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "SMN 87345 Obs.; RH 55.7-73.6%; mun.-adj. PBG ~US$ 10,004 (0.87x prov.)"
+    },
+    {
+      "country": "Uruguay",
+      "province": "Montevideo",
+      "city": "Montevideo",
+      "census_pop": 1287452,
+      "census_year": 2023,
+      "metro_name": "Montevideo",
+      "metro_pop": 1950000,
+      "alt_m": 43,
+      "lat": -34.9011,
+      "lon": -56.1645,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 23.3,
+      "t_cold": 11.0,
+      "t_ann": 17.3,
+      "t_sum_max": 26.7,
+      "t_win_min": 8.0,
+      "delta_t": 12.3,
+      "dtr": 9.0,
+      "rh_pct": 76.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "N",
+          "cur": "USD",
+          "val": 25216,
+          "yr": 2025,
+          "src": "World Bank"
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.878
+        },
+        {
+          "g": "M",
+          "scale": "IDERE-22",
+          "val": 0.74
+        }
+      ],
+      "hom_rate": {
+        "g": "P",
+        "val": 16.0,
+        "yr": 2025,
+        "src": "AECA"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.2,
+        "yr": "2021-23",
+        "src": "INE",
+        "window_covid": true
+      },
+      "notes": "INUMET Prado urban (Carrasco 22.6 °C Jan); RH 70.0-81.0%; AECA 211 hom.; e0 2021-23 avg"
+    },
+    {
+      "country": "Argentina",
+      "province": "Santa Fe",
+      "city": "Rosario",
+      "census_pop": 1030069,
+      "census_year": 2022,
+      "metro_name": "Gran Rosario",
+      "metro_pop": 1429292,
+      "alt_m": 31,
+      "lat": -32.9442,
+      "lon": -60.6505,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.8,
+      "t_cold": 10.1,
+      "t_ann": 17.8,
+      "t_sum_max": 29.3,
+      "t_win_min": 5.8,
+      "delta_t": 14.7,
+      "dtr": 12.2,
+      "rh_pct": 73.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 19870000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.751
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.865
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.763
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 13.8,
-      "yr": 2025,
-      "src": "FBSP MVI"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.8,
-      "yr": 2024,
-      "src": "IBGE"
-    },
-    "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%; SESP-PR hom. doloso 9.2"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Malvinas Argentinas",
-    "census_pop": 350674,
-    "census_year": 2022,
-    "alt_m": 28,
-    "lat": -34.5046,
-    "lon": -58.6989,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "val": 8.1,
+        "yr": 2025,
+        "src": "SNIC"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 3.2,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Esteban Echeverría",
-    "census_pop": 338480,
-    "census_year": 2022,
-    "alt_m": 18,
-    "lat": -34.815,
-    "lon": -58.4667,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+      "life_exp": {
         "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 4.5,
-      "yr": 2025,
-      "src": "SNIC"
+      "notes": "SMN 87480 Aero; RH 65.5-81.0%; pop. priv. dw. (Depto Rosario 1,348,725; hom. Depto)"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Valparaíso",
-    "city": "Viña del Mar",
-    "census_pop": 334871,
-    "census_year": 2024,
-    "alt_m": 15,
-    "lat": -33.0245,
-    "lon": -71.5518,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 17.9,
-    "t_cold": 12.1,
-    "t_ann": 14.9,
-    "t_sum_max": 22.0,
-    "t_win_min": 8.4,
-    "delta_t": 5.8,
-    "dtr": 8.3,
-    "rh_pct": 76.0,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 11792,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.894
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 5.4,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 81.8,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330002 Punta Ángeles proxy; RH 70.0-80.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Morón",
-    "census_pop": 331183,
-    "census_year": 2022,
-    "alt_m": 26,
-    "lat": -34.6534,
-    "lon": -58.6198,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 4.9,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Paraná",
-    "city": "São José dos Pinhais",
-    "census_pop": 329628,
-    "census_year": 2022,
-    "alt_m": 908,
-    "lat": -25.5313,
-    "lon": -49.2031,
-    "koppen": "Cfb",
-    "desert_tag": null,
-    "t_warm": 21.4,
-    "t_cold": 13.8,
-    "t_ann": 17.8,
-    "t_sum_max": 26.3,
-    "t_win_min": 9.9,
-    "delta_t": 7.6,
-    "dtr": 9.6,
-    "rh_pct": 80.5,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "La Plata",
+      "census_pop": 768470,
+      "census_year": 2022,
+      "metro_name": "Gran La Plata",
+      "metro_pop": null,
+      "alt_m": 26,
+      "lat": -34.9205,
+      "lon": -57.9536,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 23.1,
+      "t_cold": 9.2,
+      "t_ann": 16.2,
+      "t_sum_max": 27.5,
+      "t_win_min": 5.8,
+      "delta_t": 13.9,
+      "dtr": 11.5,
+      "rh_pct": 78.9,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.865
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "cur": "BRL",
-        "val": 103019,
-        "yr": 2023,
-        "skew": true
-      }
-    ],
-    "hdi": [
-      {
+        "val": 2.0,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "SMN 87593 Aero; RH 70.8-85.1%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Lomas de Zamora",
+      "census_pop": 690323,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 20,
+      "lat": -34.7609,
+      "lon": -58.4063,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.758
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 19.1,
-      "yr": 2025,
-      "src": "FBSP MVI"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.8,
-      "yr": 2024,
-      "src": "IBGE"
-    },
-    "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%; SESP-PR hom. doloso 11.5"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "San Miguel",
-    "census_pop": 328835,
-    "census_year": 2022,
-    "alt_m": 28,
-    "lat": -34.5424,
-    "lon": -58.7119,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "val": 7.4,
+        "yr": 2025,
+        "src": "SNIC"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 1.2,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "José C. Paz",
-    "census_pop": 326992,
-    "census_year": 2022,
-    "alt_m": 28,
-    "lat": -34.5154,
-    "lon": -58.7681,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+      "life_exp": {
         "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Mar del Plata",
+      "census_pop": 667082,
+      "census_year": 2022,
+      "metro_name": "Mar del Plata",
+      "metro_pop": null,
+      "alt_m": 15,
+      "lat": -38.0055,
+      "lon": -57.5426,
+      "koppen": "Cfb",
+      "desert_tag": null,
+      "t_warm": 20.3,
+      "t_cold": 7.5,
+      "t_ann": 14.0,
+      "t_sum_max": 25.2,
+      "t_win_min": 3.8,
+      "delta_t": 12.8,
+      "dtr": 11.9,
+      "rh_pct": 78.3,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.865
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDHDep-22",
-        "val": 0.707
+        "val": 5.6,
+        "yr": 2025,
+        "src": "SNIC"
       },
-      {
+      "life_exp": {
         "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 8.3,
-      "yr": 2025,
-      "src": "SNIC"
+      "notes": "SMN 87692 Aero; RH 72.7-82.0%"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "San Bernardo",
-    "census_pop": 306371,
-    "census_year": 2024,
-    "alt_m": 570,
-    "lat": -33.5922,
-    "lon": -70.6996,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 22.0,
-    "t_cold": 9.8,
-    "t_ann": 16.0,
-    "t_sum_max": 29.3,
-    "t_win_min": 4.5,
-    "delta_t": 12.2,
-    "dtr": 16.8,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Quilmes",
+      "census_pop": 633391,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 17,
+      "lat": -34.7206,
+      "lon": -58.2546,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDH-CL24",
-        "val": 0.616
+        "val": 5.7,
+        "yr": 2025,
+        "src": "SNIC"
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "San Isidro",
-    "census_pop": 297282,
-    "census_year": 2022,
-    "alt_m": 15,
-    "lat": -34.4708,
-    "lon": -58.5286,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+      "life_exp": {
         "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
       },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 2.7,
-      "yr": 2025,
-      "src": "SNIC"
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Región Metropolitana",
-    "city": "Las Condes",
-    "census_pop": 296134,
-    "census_year": 2024,
-    "alt_m": 709,
-    "lat": -33.4117,
-    "lon": -70.5673,
-    "koppen": "BSk",
-    "desert_tag": null,
-    "t_warm": 22.0,
-    "t_cold": 9.8,
-    "t_ann": 16.0,
-    "t_sum_max": 29.3,
-    "t_win_min": 4.5,
-    "delta_t": 12.2,
-    "dtr": 16.8,
-    "rh_pct": 71.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14931,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.908
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 6.2,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.0,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
-  },
-  {
-    "country": "Chile",
-    "province": "Valparaíso",
-    "city": "Valparaíso",
-    "census_pop": 284938,
-    "census_year": 2024,
-    "alt_m": 21,
-    "lat": -33.0472,
-    "lon": -71.6127,
-    "koppen": "Csb",
-    "desert_tag": null,
-    "t_warm": 17.9,
-    "t_cold": 12.1,
-    "t_ann": 14.9,
-    "t_sum_max": 22.0,
-    "t_win_min": 8.4,
-    "delta_t": 5.8,
-    "dtr": 8.3,
-    "rh_pct": 76.0,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 11792,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.894
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 5.4,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 81.8,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 330002 Faro Punta Ángeles; RH 70.0-80.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Vicente López",
-    "census_pop": 282281,
-    "census_year": 2022,
-    "alt_m": 10,
-    "lat": -34.525,
-    "lon": -58.4775,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.9,
-    "t_cold": 11.0,
-    "t_ann": 18.1,
-    "t_sum_max": 28.7,
-    "t_win_min": 8.3,
-    "delta_t": 13.9,
-    "dtr": 9.9,
-    "rh_pct": 72.0,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 1.1,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
-  },
-  {
-    "country": "Chile",
-    "province": "Coquimbo",
-    "city": "Coquimbo",
-    "census_pop": 263719,
-    "census_year": 2024,
-    "alt_m": 15,
-    "lat": -29.9533,
-    "lon": -71.3395,
-    "koppen": "BWk/BWn",
-    "desert_tag": "arid_fog",
-    "t_warm": 17.9,
-    "t_cold": 11.4,
-    "t_ann": 14.5,
-    "t_sum_max": 21.1,
-    "t_win_min": 7.9,
-    "delta_t": 6.5,
-    "dtr": 7.2,
-    "rh_pct": 81.0,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 12468,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.857
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 3.8,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 82.1,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "DMC 290004 La Serena proxy; RH 79.0-83.0%"
-  },
-  {
-    "country": "Chile",
-    "province": "O'Higgins",
-    "city": "Rancagua",
-    "census_pop": 257744,
-    "census_year": 2024,
-    "alt_m": 572,
-    "lat": -34.1708,
-    "lon": -70.7444,
-    "koppen": "Csb/Csa",
-    "desert_tag": null,
-    "t_warm": 22.1,
-    "t_cold": 7.2,
-    "t_ann": 14.7,
-    "t_sum_max": 26.8,
-    "t_win_min": 2.2,
-    "delta_t": 14.9,
-    "dtr": 11.1,
-    "rh_pct": 60.8,
-    "ev": "C",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "R",
-        "cur": "USD",
-        "val": 14678,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.847
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 4.1,
-      "yr": 2025,
-      "src": "SPD"
-    },
-    "life_exp": {
-      "g": "R",
-      "val": 81.1,
-      "yr": 2024,
-      "src": "INE"
-    },
-    "notes": "Climate-Data.org modeled (un-spliced; DMC 340045 since 2016); RH 53.0-67.0%"
-  },
-  {
-    "country": "Argentina",
-    "province": "Buenos Aires",
-    "city": "Escobar",
-    "census_pop": 256268,
-    "census_year": 2022,
-    "alt_m": 12,
-    "lat": -34.3483,
-    "lon": -58.7926,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 24.1,
-    "t_cold": 9.8,
-    "t_ann": 17.0,
-    "t_sum_max": 28.6,
-    "t_win_min": 6.0,
-    "delta_t": 14.3,
-    "dtr": 12.4,
-    "rh_pct": 72.7,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
-        "g": "P",
-        "cur": "ARS",
-        "val": 16480000,
-        "yr": 2025
-      }
-    ],
-    "hdi": [
-      {
-        "g": "P",
-        "scale": "IDHP-24",
-        "val": 0.741
-      },
-      {
-        "g": "R",
-        "scale": "GDL-23",
-        "val": 0.866
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 3.5,
-      "yr": 2025,
-      "src": "SNIC"
-    },
-    "life_exp": {
-      "g": "P",
-      "val": 76.0,
-      "yr": 2022,
-      "src": "INDEC"
-    },
-    "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
-  },
-  {
-    "country": "Brazil",
-    "province": "Santa Catarina",
-    "city": "Chapecó",
-    "census_pop": 254785,
-    "census_year": 2022,
-    "alt_m": 674,
-    "lat": -27.1004,
-    "lon": -52.6152,
-    "koppen": "Cfa",
-    "desert_tag": null,
-    "t_warm": 23.6,
-    "t_cold": 14.4,
-    "t_ann": 19.3,
-    "t_sum_max": 28.7,
-    "t_win_min": 11.3,
-    "delta_t": 9.2,
-    "dtr": 10.3,
-    "rh_pct": 73.4,
-    "ev": "A",
-    "tier": "Tier 2",
-    "gdp_pc": [
-      {
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Almirante Brown",
+      "census_pop": 584827,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 25,
+      "lat": -34.7986,
+      "lon": -58.3886,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "cur": "BRL",
-        "val": 69154,
-        "yr": 2023
-      }
-    ],
-    "hdi": [
-      {
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Merlo",
+      "census_pop": 582486,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 16,
+      "lat": -34.6653,
+      "lon": -58.7276,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
         "g": "M",
-        "scale": "IDHM-10",
-        "val": 0.79
-      }
-    ],
-    "hom_rate": {
-      "g": "M",
-      "val": 7.8,
-      "yr": 2025,
-      "src": "FBSP MVI"
+        "val": 5.7,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
     },
-    "life_exp": {
-      "g": "P",
-      "val": 78.3,
-      "yr": 2024,
-      "src": "IBGE"
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Moreno",
+      "census_pop": 576632,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 14,
+      "lat": -34.6486,
+      "lon": -58.7914,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 8.4,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
     },
-    "notes": "INMET 83883; RH 68.2-78.8%; PCSC hom. doloso 7.5"
-  },
-  {
-    "country": "Chile",
-    "province": "Coquimbo",
-    "city": "La Serena",
-    "census_pop": 250141,
-    "census_year": 2024,
-    "alt_m": 28,
-    "lat": -29.9027,
-    "lon": -71.2519,
-    "koppen": "BWk/BWn",
-    "desert_tag": "arid_fog",
-    "t_warm": 17.9,
-    "t_cold": 11.4,
-    "t_ann": 14.5,
-    "t_sum_max": 21.1,
-    "t_win_min": 7.9,
-    "delta_t": 6.5,
-    "dtr": 7.2,
-    "rh_pct": 81.0,
-    "ev": "A",
-    "tier": "Tier 1",
-    "gdp_pc": [
-      {
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "Puente Alto",
+      "census_pop": 568086,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 698,
+      "lat": -33.6117,
+      "lon": -70.5758,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 22.0,
+      "t_cold": 9.8,
+      "t_ann": 16.0,
+      "t_sum_max": 29.3,
+      "t_win_min": 4.5,
+      "delta_t": 12.2,
+      "dtr": 16.8,
+      "rh_pct": 71.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
         "g": "R",
-        "cur": "USD",
-        "val": 12468,
-        "yr": 2024
-      }
-    ],
-    "hdi": [
-      {
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
         "g": "R",
-        "scale": "GDL-23",
-        "val": 0.857
-      }
-    ],
-    "hom_rate": {
-      "g": "R",
-      "val": 3.8,
-      "yr": 2025,
-      "src": "SPD"
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
     },
-    "life_exp": {
-      "g": "R",
-      "val": 82.1,
-      "yr": 2024,
-      "src": "INE"
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "Maipú",
+      "census_pop": 503635,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 488,
+      "lat": -33.5106,
+      "lon": -70.7573,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 21.4,
+      "t_cold": 8.2,
+      "t_ann": 14.9,
+      "t_sum_max": 29.3,
+      "t_win_min": 3.2,
+      "delta_t": 13.2,
+      "dtr": 17.3,
+      "rh_pct": 64.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330021 proxy; RH 50.0-79.0%; RM hom. 2.5-8.7"
     },
-    "notes": "DMC 290004 (142 m); RH 79.0-83.0%"
-  }
-]
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Florencio Varela",
+      "census_pop": 496433,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 25,
+      "lat": -34.8074,
+      "lon": -58.2762,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 5.3,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Brazil",
+      "province": "Rio Grande do Sul",
+      "city": "Caxias do Sul",
+      "census_pop": 463501,
+      "census_year": 2022,
+      "metro_name": "Caxias do Sul",
+      "metro_pop": null,
+      "alt_m": 817,
+      "lat": -29.1678,
+      "lon": -51.1794,
+      "koppen": "Cfb",
+      "desert_tag": null,
+      "t_warm": 21.5,
+      "t_cold": 12.3,
+      "t_ann": 16.8,
+      "t_sum_max": 26.1,
+      "t_win_min": 9.5,
+      "delta_t": 9.2,
+      "dtr": 9.3,
+      "rh_pct": 78.1,
+      "ev": "A*",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "M",
+          "cur": "BRL",
+          "val": 81684,
+          "yr": 2023
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHM-10",
+          "val": 0.782
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.801
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 8.8,
+        "yr": 2025,
+        "src": "FBSP MVI",
+        "pure_val": 6.3,
+        "pure_src": "SSP-RS"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 77.2,
+        "yr": 2024,
+        "src": "IBGE"
+      },
+      "notes": "INMET 83942 (11-mo 91-20 ~17.1 °C vs 16.8 °C 81-10 fill); RH 74.4-81.6%; SSP-RS hom. doloso 6.3"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Lanús",
+      "census_pop": 461267,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 9,
+      "lat": -34.707,
+      "lon": -58.3905,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 3.3,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "General San Martín",
+      "census_pop": 450575,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 24,
+      "lat": -34.5754,
+      "lon": -58.5372,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 8.8,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Tigre",
+      "census_pop": 446949,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 2,
+      "lat": -34.426,
+      "lon": -58.5796,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 2.2,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "Santiago",
+      "census_pop": 438856,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 543,
+      "lat": -33.4489,
+      "lon": -70.6693,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 22.0,
+      "t_cold": 9.8,
+      "t_ann": 16.0,
+      "t_sum_max": 29.3,
+      "t_win_min": 4.5,
+      "delta_t": 12.2,
+      "dtr": 16.8,
+      "rh_pct": 71.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330020 Quinta Normal; RH 57.0-84.0%; RM hom. 2.5-8.7"
+    },
+    {
+      "country": "Chile",
+      "province": "Antofagasta",
+      "city": "Antofagasta",
+      "census_pop": 401096,
+      "census_year": 2024,
+      "metro_name": "Antofagasta",
+      "metro_pop": null,
+      "alt_m": 40,
+      "lat": -23.6509,
+      "lon": -70.3975,
+      "koppen": "BWk/BWn",
+      "desert_tag": "arid_fog",
+      "t_warm": 20.2,
+      "t_cold": 13.8,
+      "t_ann": 16.7,
+      "t_sum_max": 23.3,
+      "t_win_min": 12.1,
+      "delta_t": 6.4,
+      "dtr": 6.2,
+      "rh_pct": 75.0,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 49062,
+          "yr": 2024,
+          "skew": true
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.898
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 5.4,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 79.2,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 230001 (112 m); RH 73.0-77.0%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Pilar",
+      "census_pop": 394754,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 24,
+      "lat": -34.4587,
+      "lon": -58.9142,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 3.0,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "La Florida",
+      "census_pop": 374836,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 600,
+      "lat": -33.5227,
+      "lon": -70.5982,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 22.0,
+      "t_cold": 9.8,
+      "t_ann": 16.0,
+      "t_sum_max": 29.3,
+      "t_win_min": 4.5,
+      "delta_t": 12.2,
+      "dtr": 16.8,
+      "rh_pct": 71.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Avellaneda",
+      "census_pop": 367554,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 2,
+      "lat": -34.6627,
+      "lon": -58.3647,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 4.7,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Tres de Febrero",
+      "census_pop": 364176,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 25,
+      "lat": -34.6061,
+      "lon": -58.5634,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 4.7,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Berazategui",
+      "census_pop": 358712,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 22,
+      "lat": -34.7634,
+      "lon": -58.2089,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 2.0,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Brazil",
+      "province": "Paraná",
+      "city": "Ponta Grossa",
+      "census_pop": 358371,
+      "census_year": 2022,
+      "metro_name": "Ponta Grossa",
+      "metro_pop": null,
+      "alt_m": 975,
+      "lat": -25.0916,
+      "lon": -50.1668,
+      "koppen": "Cfb",
+      "desert_tag": null,
+      "t_warm": 21.4,
+      "t_cold": 13.8,
+      "t_ann": 17.8,
+      "t_sum_max": 27.1,
+      "t_win_min": 9.5,
+      "delta_t": 7.6,
+      "dtr": 10.4,
+      "rh_pct": 77.2,
+      "ev": "B",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "M",
+          "cur": "BRL",
+          "val": 71388,
+          "yr": 2023
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHM-10",
+          "val": 0.763
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.795
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 13.8,
+        "yr": 2025,
+        "src": "FBSP MVI",
+        "pure_val": 9.2,
+        "pure_src": "SESP-PR"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.8,
+        "yr": 2024,
+        "src": "IBGE"
+      },
+      "notes": "IAPAR 1954-2001 (880 m); RH 73.0-80.0%; SESP-PR hom. doloso 9.2"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Malvinas Argentinas",
+      "census_pop": 350674,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 28,
+      "lat": -34.5046,
+      "lon": -58.6989,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 3.2,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Esteban Echeverría",
+      "census_pop": 338480,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 18,
+      "lat": -34.815,
+      "lon": -58.4667,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 4.5,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Valparaíso",
+      "city": "Viña del Mar",
+      "census_pop": 334871,
+      "census_year": 2024,
+      "metro_name": "Gran Valparaíso",
+      "metro_pop": 944498,
+      "alt_m": 15,
+      "lat": -33.0245,
+      "lon": -71.5518,
+      "koppen": "Csb",
+      "desert_tag": null,
+      "t_warm": 17.9,
+      "t_cold": 12.1,
+      "t_ann": 14.9,
+      "t_sum_max": 22.0,
+      "t_win_min": 8.4,
+      "delta_t": 5.8,
+      "dtr": 8.3,
+      "rh_pct": 76.0,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 11792,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.894
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 5.4,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 81.8,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330002 Punta Ángeles proxy; RH 70.0-80.0%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Morón",
+      "census_pop": 331183,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 26,
+      "lat": -34.6534,
+      "lon": -58.6198,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 4.9,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Brazil",
+      "province": "Paraná",
+      "city": "São José dos Pinhais",
+      "census_pop": 329628,
+      "census_year": 2022,
+      "metro_name": "Região Metropolitana de Curitiba",
+      "metro_pop": 3559366,
+      "alt_m": 908,
+      "lat": -25.5313,
+      "lon": -49.2031,
+      "koppen": "Cfb",
+      "desert_tag": null,
+      "t_warm": 21.4,
+      "t_cold": 13.8,
+      "t_ann": 17.8,
+      "t_sum_max": 26.3,
+      "t_win_min": 9.9,
+      "delta_t": 7.6,
+      "dtr": 9.6,
+      "rh_pct": 80.5,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "M",
+          "cur": "BRL",
+          "val": 103019,
+          "yr": 2023,
+          "skew": true
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHM-10",
+          "val": 0.758
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.795
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 19.1,
+        "yr": 2025,
+        "src": "FBSP MVI",
+        "pure_val": 11.5,
+        "pure_src": "SESP-PR"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.8,
+        "yr": 2024,
+        "src": "IBGE"
+      },
+      "notes": "Curitiba INMET 83842 proxy; RH 77.1-83.2%; SESP-PR hom. doloso 11.5"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "San Miguel",
+      "census_pop": 328835,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 28,
+      "lat": -34.5424,
+      "lon": -58.7119,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 1.2,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "José C. Paz",
+      "census_pop": 326992,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 28,
+      "lat": -34.5154,
+      "lon": -58.7681,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHDep-22",
+          "val": 0.707
+        },
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 8.3,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "San Bernardo",
+      "census_pop": 306371,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 570,
+      "lat": -33.5922,
+      "lon": -70.6996,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 22.0,
+      "t_cold": 9.8,
+      "t_ann": 16.0,
+      "t_sum_max": 29.3,
+      "t_win_min": 4.5,
+      "delta_t": 12.2,
+      "dtr": 16.8,
+      "rh_pct": 71.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDH-CL24",
+          "val": 0.616
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "San Isidro",
+      "census_pop": 297282,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 15,
+      "lat": -34.4708,
+      "lon": -58.5286,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 2.7,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Región Metropolitana",
+      "city": "Las Condes",
+      "census_pop": 296134,
+      "census_year": 2024,
+      "metro_name": "Gran Santiago",
+      "metro_pop": 7120000,
+      "alt_m": 709,
+      "lat": -33.4117,
+      "lon": -70.5673,
+      "koppen": "BSk",
+      "desert_tag": null,
+      "t_warm": 22.0,
+      "t_cold": 9.8,
+      "t_ann": 16.0,
+      "t_sum_max": 29.3,
+      "t_win_min": 4.5,
+      "delta_t": 12.2,
+      "dtr": 16.8,
+      "rh_pct": 71.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14931,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.908
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 6.2,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.0,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330020 proxy; RH 57.0-84.0%; RM hom. 2.5-8.7"
+    },
+    {
+      "country": "Chile",
+      "province": "Valparaíso",
+      "city": "Valparaíso",
+      "census_pop": 284938,
+      "census_year": 2024,
+      "metro_name": "Gran Valparaíso",
+      "metro_pop": 944498,
+      "alt_m": 21,
+      "lat": -33.0472,
+      "lon": -71.6127,
+      "koppen": "Csb",
+      "desert_tag": null,
+      "t_warm": 17.9,
+      "t_cold": 12.1,
+      "t_ann": 14.9,
+      "t_sum_max": 22.0,
+      "t_win_min": 8.4,
+      "delta_t": 5.8,
+      "dtr": 8.3,
+      "rh_pct": 76.0,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 11792,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.894
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 5.4,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 81.8,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 330002 Faro Punta Ángeles; RH 70.0-80.0%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Vicente López",
+      "census_pop": 282281,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 10,
+      "lat": -34.525,
+      "lon": -58.4775,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.9,
+      "t_cold": 11.0,
+      "t_ann": 18.1,
+      "t_sum_max": 28.7,
+      "t_win_min": 8.3,
+      "delta_t": 13.9,
+      "dtr": 9.9,
+      "rh_pct": 72.0,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 1.1,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "GBA OCBA SMN 87585 proxy; RH 64.6-78.7%"
+    },
+    {
+      "country": "Chile",
+      "province": "Coquimbo",
+      "city": "Coquimbo",
+      "census_pop": 263719,
+      "census_year": 2024,
+      "metro_name": "La Serena–Coquimbo",
+      "metro_pop": null,
+      "alt_m": 15,
+      "lat": -29.9533,
+      "lon": -71.3395,
+      "koppen": "BWk/BWn",
+      "desert_tag": "arid_fog",
+      "t_warm": 17.9,
+      "t_cold": 11.4,
+      "t_ann": 14.5,
+      "t_sum_max": 21.1,
+      "t_win_min": 7.9,
+      "delta_t": 6.5,
+      "dtr": 7.2,
+      "rh_pct": 81.0,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 12468,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.857
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 3.8,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.1,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 290004 La Serena proxy; RH 79.0-83.0%"
+    },
+    {
+      "country": "Chile",
+      "province": "O'Higgins",
+      "city": "Rancagua",
+      "census_pop": 257744,
+      "census_year": 2024,
+      "metro_name": "Rancagua",
+      "metro_pop": null,
+      "alt_m": 572,
+      "lat": -34.1708,
+      "lon": -70.7444,
+      "koppen": "Csa",
+      "desert_tag": null,
+      "t_warm": 22.1,
+      "t_cold": 7.2,
+      "t_ann": 14.7,
+      "t_sum_max": 26.8,
+      "t_win_min": 2.2,
+      "delta_t": 14.9,
+      "dtr": 11.1,
+      "rh_pct": 60.8,
+      "ev": "C",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 14678,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.847
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 4.1,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 81.1,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "Climate-Data.org modeled (un-spliced; DMC 340045 since 2016); RH 53.0-67.0%"
+    },
+    {
+      "country": "Argentina",
+      "province": "Buenos Aires",
+      "city": "Escobar",
+      "census_pop": 256268,
+      "census_year": 2022,
+      "metro_name": "Gran Buenos Aires",
+      "metro_pop": 15290000,
+      "alt_m": 12,
+      "lat": -34.3483,
+      "lon": -58.7926,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 24.1,
+      "t_cold": 9.8,
+      "t_ann": 17.0,
+      "t_sum_max": 28.6,
+      "t_win_min": 6.0,
+      "delta_t": 14.3,
+      "dtr": 12.4,
+      "rh_pct": 72.7,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "P",
+          "cur": "ARS",
+          "val": 16480000,
+          "yr": 2025
+        }
+      ],
+      "hdi": [
+        {
+          "g": "P",
+          "scale": "IDHP-24",
+          "val": 0.741
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.866
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 3.5,
+        "yr": 2025,
+        "src": "SNIC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 76.0,
+        "yr": 2022,
+        "src": "INDEC",
+        "window_covid": true
+      },
+      "notes": "AMBA Ezeiza SMN 87576 proxy; RH 64.1-79.7%"
+    },
+    {
+      "country": "Brazil",
+      "province": "Santa Catarina",
+      "city": "Chapecó",
+      "census_pop": 254785,
+      "census_year": 2022,
+      "metro_name": "Chapecó",
+      "metro_pop": null,
+      "alt_m": 674,
+      "lat": -27.1004,
+      "lon": -52.6152,
+      "koppen": "Cfa",
+      "desert_tag": null,
+      "t_warm": 23.6,
+      "t_cold": 14.4,
+      "t_ann": 19.3,
+      "t_sum_max": 28.7,
+      "t_win_min": 11.3,
+      "delta_t": 9.2,
+      "dtr": 10.3,
+      "rh_pct": 73.4,
+      "ev": "A",
+      "tier": "Tier 2",
+      "gdp_pc": [
+        {
+          "g": "M",
+          "cur": "BRL",
+          "val": 69154,
+          "yr": 2023
+        }
+      ],
+      "hdi": [
+        {
+          "g": "M",
+          "scale": "IDHM-10",
+          "val": 0.79
+        },
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.801
+        }
+      ],
+      "hom_rate": {
+        "g": "M",
+        "val": 7.8,
+        "yr": 2025,
+        "src": "FBSP MVI",
+        "pure_val": 7.5,
+        "pure_src": "PCSC"
+      },
+      "life_exp": {
+        "g": "P",
+        "val": 78.3,
+        "yr": 2024,
+        "src": "IBGE"
+      },
+      "notes": "INMET 83883; RH 68.2-78.8%; PCSC hom. doloso 7.5"
+    },
+    {
+      "country": "Chile",
+      "province": "Coquimbo",
+      "city": "La Serena",
+      "census_pop": 250141,
+      "census_year": 2024,
+      "metro_name": "La Serena–Coquimbo",
+      "metro_pop": null,
+      "alt_m": 28,
+      "lat": -29.9027,
+      "lon": -71.2519,
+      "koppen": "BWk/BWn",
+      "desert_tag": "arid_fog",
+      "t_warm": 17.9,
+      "t_cold": 11.4,
+      "t_ann": 14.5,
+      "t_sum_max": 21.1,
+      "t_win_min": 7.9,
+      "delta_t": 6.5,
+      "dtr": 7.2,
+      "rh_pct": 81.0,
+      "ev": "A",
+      "tier": "Tier 1",
+      "gdp_pc": [
+        {
+          "g": "R",
+          "cur": "USD",
+          "val": 12468,
+          "yr": 2024
+        }
+      ],
+      "hdi": [
+        {
+          "g": "R",
+          "scale": "GDL-23",
+          "val": 0.857
+        }
+      ],
+      "hom_rate": {
+        "g": "R",
+        "val": 3.8,
+        "yr": 2025,
+        "src": "SPD"
+      },
+      "life_exp": {
+        "g": "R",
+        "val": 82.1,
+        "yr": 2024,
+        "src": "INE"
+      },
+      "notes": "DMC 290004 (142 m); RH 79.0-83.0%"
+    }
+  ]
+}

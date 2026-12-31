@@ -1,19 +1,41 @@
 (() => {
   "use strict";
 
-  // Official closing FX rates in effect on 2026-12-31 (single periodic update point)
-  const FX_AS_OF_LABEL = "31/12/2026";
-  const FX_PER_USD = Object.freeze({
-    USD: 1,
-    BRL: 5.6768,   // BCB PTAX closing sell (2026-12-30, in effect 2026-12-31)
-    ARS: 1628.80   // BCRA Com. "A" 3500 reference (2026-12-30, in effect 2026-12-31)
-  });
+  // Default fallback metadata (overridden dynamically by cities.json.meta when present)
+  let fxAsOfIso = "2026-12-31";
+  let fxPerUsd = { USD: 1, BRL: 5.6768, ARS: 1628.80 };
+  let pppFactor = { Argentina: 2.19, Brazil: 2.19, Chile: 2.10, Uruguay: 1.52 };
 
   const FETCH_TIMEOUT_MS = 10000;
   const SEARCH_DEBOUNCE_MS = 120;
+  const MAX_COMPARE = 4;
 
-  const VALID_TIERS = new Set(["Tier 1", "Tier 2", "ALL"]);
+  const VALID_TIERS = new Set(["ALL", "Tier 1", "Tier 2"]);
   const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Uruguay"]);
+  const VALID_SORTS = new Set([
+    "pop_desc",
+    "t_ann_asc",
+    "t_ann_desc",
+    "t_sum_asc",
+    "t_win_desc",
+    "delta_t_asc",
+    "gdp_desc",
+    "gdp_ppp_desc",
+    "hom_asc",
+    "life_desc",
+    "gdl_desc"
+  ]);
+
+  const SORT_NOTICES = Object.freeze({
+    hom_asc:
+      "Aviso metodológico: no Brasil, a taxa principal (FBSP MVI) inclui letalidade policial e latrocínio (+51,7% em média acima do homicídio doloso puro estadual exibido em cada cartão). No Chile, os valores refletem médias regionais (SPD).",
+    life_desc:
+      "Aviso temporal: Argentina (INDEC 2022) e Uruguai (INE 2021–2023) ainda incorporam mortalidade residual da pandemia, enquanto Brasil (IBGE 2024) e Chile (INE 2024) usam projeções pós-pandemia.",
+    gdp_ppp_desc:
+      "Aviso metodológico: o valor ~PPC aplica multiplicadores nacionais do Banco Mundial 2025 (UY 1,52× · CL 2,10× · AR/BR 2,19×) sobre o PIB per capita nominal de cada jurisdição.",
+    gdl_desc:
+      "Ordenação neutra baseada exclusivamente na escala global comparável GDL-23 (Global Data Lab SHDI v10.2, presente em 45/45 cidades)."
+  });
 
   const COUNTRY_PT = Object.freeze({
     Argentina: "Argentina",
@@ -48,8 +70,10 @@
 
   const dom = {};
   let records = [];
+  let recordById = new Map();
+  let lastFiltered = [];
+  let compareIds = [];
   let isLoaded = false;
-  let allMounted = false;
   let emptyLi = null;
   let searchTimer = null;
   let activeController = null;
@@ -62,7 +86,7 @@
 
   const cmpAscii = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-  // Persistent sort: ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC
+  // Canonical persistent sort: ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC
   const compareCanonical = (a, b) =>
     (b.census_pop - a.census_pop) ||
     cmpAscii(a._cityFold, b._cityFold) ||
@@ -70,6 +94,11 @@
 
   const fmtTemp = (v) => (typeof v === "number" && Number.isFinite(v) ? `${FMT_DEC1.format(v)}\u00a0°C` : "ND");
   const fmtRh = (v) => (typeof v === "number" && Number.isFinite(v) ? `${FMT_DEC1.format(v)}%` : "ND");
+
+  function fmtDatePt(iso) {
+    const parts = String(iso || "").split("-");
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : String(iso || "");
+  }
 
   function el(tag, className, ...children) {
     const node = document.createElement(tag);
@@ -98,14 +127,33 @@
 
   function normalizeTierParam(raw) {
     if (raw === "Tier 2A" || raw === "Tier 2B") return "Tier 2";
-    return VALID_TIERS.has(raw) ? raw : "Tier 1";
+    return VALID_TIERS.has(raw) ? raw : "ALL";
+  }
+
+  function computeGdpUsd(r) {
+    const item = r.gdp_pc[0];
+    if (!item || typeof item.val !== "number" || !Number.isFinite(item.val)) return null;
+    const rate = fxPerUsd[item.cur];
+    if (typeof rate !== "number" || rate <= 0) return null;
+    return Math.round(item.val / rate);
+  }
+
+  function computeGdpPpp(r, usd) {
+    if (usd == null) return null;
+    const mult = pppFactor[r.country];
+    return typeof mult === "number" && mult > 0 ? Math.round(usd * mult) : null;
+  }
+
+  function extractGdl23(r) {
+    const hit = r.hdi.find((h) => h && h.scale === "GDL-23" && typeof h.val === "number");
+    return hit ? hit.val : null;
   }
 
   function buildSearchHaystack(r) {
     const desertLabel = r.desert_tag ? DESERT_PT[r.desert_tag] || "" : "";
     const gdpSrc = r.gdp_pc.map((g) => g.src || "").join(" ");
     const hdiScales = r.hdi.map((h) => h.scale || "").join(" ");
-    const homSrc = r.hom_rate && r.hom_rate.src ? r.hom_rate.src : "";
+    const homSrc = [r.hom_rate && r.hom_rate.src, r.hom_rate && r.hom_rate.pure_src].filter(Boolean).join(" ");
     const lifeSrc = r.life_exp && r.life_exp.src ? r.life_exp.src : "";
     return asciiFold(
       [
@@ -113,6 +161,7 @@
         CITY_PT[r.city] || "",
         r.province,
         PROVINCE_PT[r.province] || "",
+        r.metro_name || "",
         r.country,
         COUNTRY_PT[r.country] || "",
         r.koppen || "",
@@ -129,19 +178,70 @@
   }
 
   function prepareRecords(raw) {
-    return raw
+    const prepared = raw
       .filter(isValidRecord)
-      .map((r) => ({
-        ...r,
-        _cityFold: asciiFold(r.city),
-        _countryFold: asciiFold(r.country),
-        _hay: buildSearchHaystack(r),
-        _hasDesert: Boolean(r.desert_tag && DESERT_PT[r.desert_tag]),
-        _li: null,
-        _badges: null,
-        _tierChip: null
-      }))
+      .map((r) => {
+        const gdpUsd = computeGdpUsd(r);
+        const gdpPpp = computeGdpPpp(r, gdpUsd);
+        const id = `${r.country}|${r.city}`;
+        return {
+          ...r,
+          _id: id,
+          _cityFold: asciiFold(r.city),
+          _countryFold: asciiFold(r.country),
+          _metroKey: r.metro_name || `${r.country}|${r.city}`,
+          _hay: buildSearchHaystack(r),
+          _gdpUsd: gdpUsd,
+          _gdpPpp: gdpPpp,
+          _gdl23: extractGdl23(r),
+          _homVal: r.hom_rate && typeof r.hom_rate.val === "number" ? r.hom_rate.val : null,
+          _lifeVal: r.life_exp && typeof r.life_exp.val === "number" ? r.life_exp.val : null,
+          _li: null,
+          _tierChip: null,
+          _compareBtn: null
+        };
+      })
       .sort(compareCanonical);
+
+    recordById = new Map(prepared.map((r) => [r._id, r]));
+    return prepared;
+  }
+
+  function cmpNullable(aVal, bVal, desc) {
+    const aOk = typeof aVal === "number" && Number.isFinite(aVal);
+    const bOk = typeof bVal === "number" && Number.isFinite(bVal);
+    if (!aOk && !bOk) return 0;
+    if (!aOk) return 1;
+    if (!bOk) return -1;
+    return desc ? bVal - aVal : aVal - bVal;
+  }
+
+  function getComparator(sortKey) {
+    switch (sortKey) {
+      case "t_ann_asc":
+        return (a, b) => cmpNullable(a.t_ann, b.t_ann, false) || compareCanonical(a, b);
+      case "t_ann_desc":
+        return (a, b) => cmpNullable(a.t_ann, b.t_ann, true) || compareCanonical(a, b);
+      case "t_sum_asc":
+        return (a, b) => cmpNullable(a.t_sum_max, b.t_sum_max, false) || compareCanonical(a, b);
+      case "t_win_desc":
+        return (a, b) => cmpNullable(a.t_win_min, b.t_win_min, true) || compareCanonical(a, b);
+      case "delta_t_asc":
+        return (a, b) => cmpNullable(a.delta_t, b.delta_t, false) || compareCanonical(a, b);
+      case "gdp_desc":
+        return (a, b) => cmpNullable(a._gdpUsd, b._gdpUsd, true) || compareCanonical(a, b);
+      case "gdp_ppp_desc":
+        return (a, b) => cmpNullable(a._gdpPpp, b._gdpPpp, true) || compareCanonical(a, b);
+      case "hom_asc":
+        return (a, b) => cmpNullable(a._homVal, b._homVal, false) || compareCanonical(a, b);
+      case "life_desc":
+        return (a, b) => cmpNullable(a._lifeVal, b._lifeVal, true) || compareCanonical(a, b);
+      case "gdl_desc":
+        return (a, b) => cmpNullable(a._gdl23, b._gdl23, true) || compareCanonical(a, b);
+      case "pop_desc":
+      default:
+        return compareCanonical;
+    }
   }
 
   function formatNativeCurrency(cur, val) {
@@ -152,21 +252,23 @@
     return `${cur}\u00a0${FMT_INT.format(Math.round(val))}`;
   }
 
-  function populateGdp(dd, items) {
+  function populateGdp(dd, r) {
+    const items = r.gdp_pc;
     if (!items.length) {
       dd.textContent = "ND";
       return;
     }
     const frag = document.createDocumentFragment();
     items.forEach((item, idx) => {
-      const rate = FX_PER_USD[item.cur];
-      const hasVal = typeof item.val === "number" && Number.isFinite(item.val) && typeof rate === "number";
+      const rate = fxPerUsd[item.cur];
+      const hasVal = typeof item.val === "number" && Number.isFinite(item.val) && typeof rate === "number" && rate > 0;
       const line = el("span", idx < items.length - 1 ? "d-block mb-1" : "d-block");
 
       if (!hasVal) {
         line.textContent = "ND";
       } else {
         const usd = Math.round(item.val / rate);
+        const ppp = computeGdpPpp(r, usd);
         const prefix = item.approx ? "~" : "";
         const skew = item.skew ? "*" : "";
         const yrText = item.yr ? ` (${item.yr})` : "";
@@ -174,10 +276,11 @@
         line.append(
           document.createTextNode(`[${item.g}] ${prefix}${FMT_USD.format(usd)}${yrText}${skew}${srcText}`)
         );
-        if (item.cur !== "USD") {
-          line.append(
-            el("small", "fs-xs c-muted", ` · orig. ${formatNativeCurrency(item.cur, item.val)}`)
-          );
+        const metaParts = [];
+        if (item.cur !== "USD") metaParts.push(`orig. ${formatNativeCurrency(item.cur, item.val)}`);
+        if (ppp != null) metaParts.push(`~PPC ${FMT_USD.format(ppp)}`);
+        if (metaParts.length) {
+          line.append(el("small", "d-block fs-xs c-muted", metaParts.join(" · ")));
         }
       }
       frag.append(line);
@@ -213,8 +316,13 @@
     const nodes = [
       el("span", "d-block fw-600", `[${item.g}] ${FMT_DEC1.format(item.val)}${yrText}`)
     ];
-    if (item.src) {
-      nodes.push(el("small", "d-block fs-xs c-muted", item.src));
+    const detailParts = [];
+    if (item.src) detailParts.push(item.src);
+    if (typeof item.pure_val === "number" && Number.isFinite(item.pure_val)) {
+      detailParts.push(`doloso ${FMT_DEC1.format(item.pure_val)}${item.pure_src ? ` ${item.pure_src}` : ""}`);
+    }
+    if (detailParts.length) {
+      nodes.push(el("small", "d-block fs-xs c-muted", detailParts.join(" · ")));
     }
     dd.replaceChildren(...nodes);
   }
@@ -228,50 +336,57 @@
     const nodes = [
       el("span", "d-block fw-600", `[${item.g}] ${FMT_DEC1.format(item.val)}\u00a0anos${yrText}`)
     ];
-    if (item.src) {
-      nodes.push(el("small", "d-block fs-xs c-muted", item.src));
+    const detailParts = [];
+    if (item.src) detailParts.push(item.src);
+    if (item.window_covid) detailParts.push("janela pandêmica");
+    if (detailParts.length) {
+      nodes.push(el("small", "d-block fs-xs c-muted", detailParts.join(" · ")));
     }
     dd.replaceChildren(...nodes);
   }
 
-  function syncCardBadges(r, showTierChip) {
-    r._tierChip.hidden = !showTierChip;
-    r._tierChip.setAttribute("aria-hidden", String(!showTierChip));
-    const hasAnyBadge = showTierChip || r._hasDesert;
-    r._badges.hidden = !hasAnyBadge;
-    r._badges.setAttribute("aria-hidden", String(!hasAnyBadge));
+  function syncCompareButton(r) {
+    if (!r._compareBtn) return;
+    const pinned = compareIds.includes(r._id);
+    r._compareBtn.setAttribute("aria-pressed", String(pinned));
+    r._compareBtn.textContent = pinned ? "Comparando" : "Comparar";
+    r._compareBtn.classList.toggle("btn-active", pinned);
+    r._compareBtn.classList.toggle("outline", !pinned);
+    r._compareBtn.classList.toggle("secondary", !pinned);
   }
 
   function buildCityCard(r) {
     const frag = document.importNode(dom.cardTpl.content, true);
     const li = frag.firstElementChild;
-    const article = li.firstElementChild;
     const q = (field) => li.querySelector(`[data-field="${field}"]`);
-
-    if (r.tier === "Tier 1") {
-      article.classList.add("b-accent-t1");
-    }
 
     const cityLabel = CITY_PT[r.city] || r.city;
     const provLabel = PROVINCE_PT[r.province] || r.province;
     const countryLabel = COUNTRY_PT[r.country] || r.country;
+    const showMetro = r.metro_name && asciiFold(r.metro_name) !== asciiFold(r.city);
+    const metroSuffix = showMetro
+      ? ` · ${r.metro_name}${r.metro_pop ? ` (${FMT_DEC2.format(r.metro_pop / 1e6)} mi)` : ""}`
+      : "";
 
     q("city").textContent = cityLabel;
-    q("location").textContent = `${provLabel} · ${countryLabel}`;
+    q("location").textContent = `${provLabel} · ${countryLabel}${metroSuffix}`;
 
-    r._badges = q("badges");
     const tierChip = q("tier-chip");
     tierChip.textContent = r.tier;
-    if (r.tier === "Tier 1") tierChip.classList.add("chip-t1");
     r._tierChip = tierChip;
 
     const desertChip = q("desert-chip");
-    if (r._hasDesert) {
+    if (r.desert_tag && DESERT_PT[r.desert_tag]) {
       desertChip.textContent = DESERT_PT[r.desert_tag];
     } else {
-      // Remove unused node completely so content-visibility: auto never exposes hidden children to AT
       desertChip.remove();
     }
+
+    const cmpBtn = li.querySelector('button[data-action="compare"]');
+    cmpBtn.dataset.cityId = r._id;
+    cmpBtn.setAttribute("aria-label", `Comparar ${cityLabel}`);
+    r._compareBtn = cmpBtn;
+    syncCompareButton(r);
 
     q("pop").textContent = `${FMT_INT.format(r.census_pop)} (${r.census_year})`;
     q("alt").textContent = typeof r.alt_m === "number" ? `${FMT_INT.format(r.alt_m)}\u00a0m` : "ND";
@@ -286,7 +401,7 @@
     q("spread").textContent = `${dtStr} / ${dtrStr}\u00a0°C`;
     q("rh").textContent = fmtRh(r.rh_pct);
 
-    populateGdp(q("gdp"), r.gdp_pc);
+    populateGdp(q("gdp"), r);
     populateHdi(q("hdi"), r.hdi);
     populateHomRate(q("hom"), r.hom_rate);
     populateLifeExp(q("life"), r.life_exp);
@@ -301,6 +416,91 @@
 
     r._li = li;
     return li;
+  }
+
+  function renderCompareTray() {
+    const validPinned = compareIds.map((id) => recordById.get(id)).filter(Boolean);
+    compareIds = validPinned.map((r) => r._id);
+
+    if (!validPinned.length) {
+      dom.compareSection.hidden = true;
+      dom.compareGrid.replaceChildren();
+      return;
+    }
+
+    dom.compareSection.hidden = false;
+    const frag = document.createDocumentFragment();
+
+    for (const r of validPinned) {
+      const cityLabel = CITY_PT[r.city] || r.city;
+      const countryLabel = COUNTRY_PT[r.country] || r.country;
+      const removeBtn = el("button", "outline secondary w-auto m-0 fs-xs btn-sm no-print", "Remover");
+      removeBtn.type = "button";
+      removeBtn.dataset.action = "uncompare";
+      removeBtn.dataset.cityId = r._id;
+
+      const row = (label, val) =>
+        el(
+          "div",
+          "d-flex jc-between gap-2 pt-2 bt-divider fs-xs",
+          el("dt", "m-0 c-muted", label),
+          el("dd", "m-0 fw-600 tabular", val)
+        );
+
+      const gdpText = r._gdpUsd != null
+        ? `${FMT_USD.format(r._gdpUsd)}${r._gdpPpp != null ? ` (~PPC ${FMT_USD.format(r._gdpPpp)})` : ""}`
+        : "ND";
+      const homText = r._homVal != null
+        ? `${FMT_DEC1.format(r._homVal)}${r.hom_rate && r.hom_rate.pure_val != null ? ` (dol. ${FMT_DEC1.format(r.hom_rate.pure_val)})` : ""}`
+        : "ND";
+      const lifeText = r._lifeVal != null
+        ? `${FMT_DEC1.format(r._lifeVal)} anos (${r.life_exp.yr})`
+        : "ND";
+      const gdlText = r._gdl23 != null ? FMT_DEC3.format(r._gdl23) : "ND";
+
+      const card = el(
+        "div",
+        "p-2 bg-subtle b-subtle br-sm d-flex flex-col gap-1 min-w-0",
+        el(
+          "div",
+          "d-flex jc-between ai-start gap-1",
+          el(
+            "div",
+            "min-w-0",
+            el("strong", "d-block fs-sm lh-tight wrap-any", cityLabel),
+            el("small", "fs-xs c-muted", `${countryLabel} · ${r.tier}`)
+          ),
+          removeBtn
+        ),
+        el(
+          "dl",
+          "m-0",
+          row("População", `${FMT_INT.format(r.census_pop)}`),
+          row("Média anual", fmtTemp(r.t_ann)),
+          row("Verão / Inverno", `${fmtTemp(r.t_sum_max)} / ${fmtTemp(r.t_win_min)}`),
+          row("Ampl. / DTR", `${FMT_DEC1.format(r.delta_t)} / ${FMT_DEC1.format(r.dtr)} °C`),
+          row("PIB / cap", gdpText),
+          row("IDH GDL-23", gdlText),
+          row("Homicídios", homText),
+          row("Expec. vida", lifeText)
+        )
+      );
+      frag.append(card);
+    }
+    dom.compareGrid.replaceChildren(frag);
+  }
+
+  function toggleCompare(cityId) {
+    const idx = compareIds.indexOf(cityId);
+    if (idx >= 0) {
+      compareIds.splice(idx, 1);
+    } else {
+      if (compareIds.length >= MAX_COMPARE) compareIds.shift();
+      compareIds.push(cityId);
+    }
+    for (const r of records) syncCompareButton(r);
+    renderCompareTray();
+    syncUrlOnly();
   }
 
   function ensureEmptyCard() {
@@ -346,29 +546,52 @@
       const c = p.get("country");
       dom.country.value = VALID_COUNTRIES.has(c) ? c : "ALL";
     }
+    if (p.has("sort")) {
+      const s = p.get("sort");
+      dom.sort.value = VALID_SORTS.has(s) ? s : "pop_desc";
+    }
     if (p.has("q")) dom.q.value = p.get("q") || "";
+    if (p.get("metro") === "1") dom.metroDedup.checked = true;
+    if (p.has("compare")) {
+      compareIds = (p.get("compare") || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, MAX_COMPARE);
+    }
   }
 
-  function writeUrlState(tier, country, rawQ) {
+  function syncUrlOnly() {
+    const tier = dom.tier.value;
+    const country = dom.country.value;
+    const sort = dom.sort.value;
+    const rawQ = dom.q.value.trim();
+    const metro = dom.metroDedup.checked;
+
     const p = new URLSearchParams();
-    if (tier !== "Tier 1") p.set("tier", tier);
+    if (tier !== "ALL") p.set("tier", tier);
     if (country !== "ALL") p.set("country", country);
+    if (sort !== "pop_desc") p.set("sort", sort);
+    if (metro) p.set("metro", "1");
     if (rawQ) p.set("q", rawQ);
+    if (compareIds.length) p.set("compare", compareIds.join(","));
     const qs = p.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
     try {
       window.history.replaceState(null, "", nextUrl);
     } catch (_) {
-      // Ignored in restricted origins (e.g., sandboxed previews)
+      // Ignored in restricted origins
     }
   }
 
   function updateKPIs() {
     let t1 = 0;
     let t2 = 0;
+    const metros = new Set();
     for (const r of records) {
       if (r.tier === "Tier 1") t1++;
       else if (r.tier === "Tier 2") t2++;
+      metros.add(r._metroKey);
     }
     dom.kpiTier1.textContent = FMT_INT.format(t1);
     dom.kpiTier2.textContent = FMT_INT.format(t2);
@@ -378,15 +601,17 @@
   function syncFxNote() {
     if (!dom.fxNote) return;
     dom.fxNote.replaceChildren(
-      el("strong", "", "Câmbio (PIB / Capita): "),
+      el("strong", "", "Câmbio e PPC (PIB / Capita): "),
       document.createTextNode("Valores em moeda local ("),
       el("code", "", "BRL"),
       document.createTextNode(", "),
       el("code", "", "ARS"),
       document.createTextNode(
-        `) convertidos para dólar americano na interface com taxas oficiais vigentes em ${FX_AS_OF_LABEL} ` +
-        `(1 US$ = R$ ${FMT_DEC4.format(FX_PER_USD.BRL)} BCB PTAX · 1 US$ = ARS ${FMT_DEC2.format(FX_PER_USD.ARS)} BCRA Com. A 3500). ` +
-        `Apenas jurisdições com PIB per capita \u2265 US$ 10.000 são mantidas.`
+        `) convertidos para dólar americano na interface com taxas oficiais vigentes em ${fmtDatePt(fxAsOfIso)} ` +
+        `(1 US$ = R$ ${FMT_DEC4.format(fxPerUsd.BRL)} BCB PTAX · 1 US$ = ARS ${FMT_DEC2.format(fxPerUsd.ARS)} BCRA Com. A 3500). ` +
+        `A estimativa ~PPC aplica multiplicadores nacionais do Banco Mundial 2025 ` +
+        `(UY ${FMT_DEC2.format(pppFactor.Uruguay)}× · CL ${FMT_DEC2.format(pppFactor.Chile)}× · AR/BR ${FMT_DEC2.format(pppFactor.Brazil)}×). ` +
+        `Apenas jurisdições com PIB per capita nominal \u2265 US$ 10.000 são mantidas.`
       )
     );
   }
@@ -403,75 +628,56 @@
 
     const tier = dom.tier.value;
     const country = dom.country.value;
+    const sortKey = dom.sort.value;
+    const metroOnly = dom.metroDedup.checked;
     const rawQ = dom.q.value.trim();
     const terms = rawQ ? asciiFold(rawQ).split(/\s+/).filter(Boolean) : [];
     const showTierChip = tier === "ALL";
-    const isDefault = tier === "Tier 1" && country === "ALL" && !rawQ;
+    const isDefault = tier === "ALL" && country === "ALL" && sortKey === "pop_desc" && !metroOnly && !rawQ;
 
-    writeUrlState(tier, country, rawQ);
+    syncUrlOnly();
     dom.resetBtn.hidden = isDefault;
 
-    const matchFlags = new Array(records.length);
-    let matchCount = 0;
-    let needsFullMount = false;
+    const noticeText = SORT_NOTICES[sortKey] || "";
+    dom.sortNotice.hidden = !noticeText;
+    dom.sortNotice.textContent = noticeText;
 
-    for (let i = 0; i < records.length; i++) {
-      const r = records[i];
-      const ok = matchesFilters(r, tier, country, terms);
-      matchFlags[i] = ok;
-      if (ok) {
-        matchCount++;
-        if (!r._li) needsFullMount = true;
-      }
+    let filtered = records.filter((r) => matchesFilters(r, tier, country, terms));
+    filtered.sort(getComparator(sortKey));
+
+    if (metroOnly) {
+      const seenMetros = new Set();
+      filtered = filtered.filter((r) => {
+        if (seenMetros.has(r._metroKey)) return false;
+        seenMetros.add(r._metroKey);
+        return true;
+      });
     }
 
+    lastFiltered = filtered;
+
+    const frag = document.createDocumentFragment();
     const emptyNode = ensureEmptyCard();
 
-    if (!allMounted && dom.cards.childElementCount === 0 && !needsFullMount) {
+    if (!filtered.length) {
       emptyNode.hidden = false;
-      dom.cards.replaceChildren(emptyNode);
-    } else if (!allMounted && dom.cards.childElementCount === 0 && tier === "Tier 1") {
-      // Initial LCP optimization: mount only default Tier 1 cards (~500 DOM nodes total)
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < records.length; i++) {
-        const r = records[i];
-        if (r.tier === "Tier 1") {
-          const li = buildCityCard(r);
-          li.hidden = !matchFlags[i];
-          syncCardBadges(r, false);
-          frag.append(li);
-        }
-      }
-      emptyNode.hidden = matchCount > 0;
       frag.append(emptyNode);
       dom.cards.replaceChildren(frag);
-    } else if (!allMounted && needsFullMount) {
-      // First expansion to Tier 2 / Todas: lazy-build remaining cards once in canonical ORDER BY
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < records.length; i++) {
-        const r = records[i];
+    } else {
+      emptyNode.hidden = true;
+      for (const r of filtered) {
         const li = r._li || buildCityCard(r);
-        li.hidden = !matchFlags[i];
-        syncCardBadges(r, showTierChip);
+        li.hidden = false;
+        r._tierChip.hidden = !showTierChip;
+        r._tierChip.setAttribute("aria-hidden", String(!showTierChip));
         frag.append(li);
       }
-      emptyNode.hidden = matchCount > 0;
-      frag.append(emptyNode);
       dom.cards.replaceChildren(frag);
-      allMounted = true;
-    } else {
-      // Fast O(45) path: zero DOM allocations, zero Intl calls, zero GC pressure
-      for (let i = 0; i < records.length; i++) {
-        const r = records[i];
-        if (!r._li) continue;
-        r._li.hidden = !matchFlags[i];
-        syncCardBadges(r, showTierChip);
-      }
-      emptyNode.hidden = matchCount > 0;
     }
 
-    const noun = matchCount === 1 ? "jurisdição" : "jurisdições";
-    dom.count.textContent = `Exibindo ${FMT_INT.format(matchCount)} de ${FMT_INT.format(records.length)} ${noun}`;
+    const noun = filtered.length === 1 ? "jurisdição" : "jurisdições";
+    const metroNote = metroOnly ? " (1 por área metropolitana)" : "";
+    dom.count.textContent = `Exibindo ${FMT_INT.format(filtered.length)} de ${FMT_INT.format(records.length)} ${noun}${metroNote}`;
   }
 
   function resetFilters(restoreFocus) {
@@ -479,11 +685,77 @@
       window.clearTimeout(searchTimer);
       searchTimer = null;
     }
-    dom.tier.value = "Tier 1";
+    dom.tier.value = "ALL";
     dom.country.value = "ALL";
+    dom.sort.value = "pop_desc";
+    dom.metroDedup.checked = false;
     dom.q.value = "";
     render();
     if (restoreFocus) dom.q.focus();
+  }
+
+  function csvCell(v) {
+    const s = v == null ? "" : String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  function triggerDownload(filename, mimeType, content) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportCsv() {
+    if (!lastFiltered.length) return;
+    const cols = [
+      "country", "province", "city", "metro_name", "metro_pop", "census_pop", "census_year",
+      "tier", "koppen", "t_ann", "t_sum_max", "t_win_min", "delta_t", "dtr", "rh_pct", "alt_m",
+      "lat", "lon", "ev", "gdp_usd", "gdp_ppp_est", "gdl23", "hom_rate_2025", "hom_src",
+      "hom_pure_val", "life_exp", "life_exp_yr", "life_exp_src"
+    ];
+    const lines = [cols.join(",")];
+    for (const r of lastFiltered) {
+      lines.push(
+        [
+          r.country, r.province, r.city, r.metro_name, r.metro_pop, r.census_pop, r.census_year,
+          r.tier, r.koppen, r.t_ann, r.t_sum_max, r.t_win_min, r.delta_t, r.dtr, r.rh_pct, r.alt_m,
+          r.lat, r.lon, r.ev, r._gdpUsd, r._gdpPpp, r._gdl23,
+          r._homVal, r.hom_rate && r.hom_rate.src, r.hom_rate && r.hom_rate.pure_val,
+          r._lifeVal, r.life_exp && r.life_exp.yr, r.life_exp && r.life_exp.src
+        ]
+          .map(csvCell)
+          .join(",")
+      );
+    }
+    triggerDownload("cities-filtered.csv", "text/csv;charset=utf-8", `\uFEFF${lines.join("\r\n")}\r\n`);
+  }
+
+  function exportJson() {
+    if (!lastFiltered.length) return;
+    const clean = lastFiltered.map((r) => {
+      const copy = {};
+      for (const k of Object.keys(r)) {
+        if (!k.startsWith("_")) copy[k] = r[k];
+      }
+      return copy;
+    });
+    const out = {
+      meta: {
+        exported_count: clean.length,
+        fx_as_of: fxAsOfIso,
+        fx_per_usd: fxPerUsd,
+        ppp_factor: pppFactor,
+        license: "CC0-1.0"
+      },
+      cities: clean
+    };
+    triggerDownload("cities-filtered.json", "application/json;charset=utf-8", `${JSON.stringify(out, null, 2)}\n`);
   }
 
   async function loadCities() {
@@ -510,18 +782,29 @@
     dom.count.textContent = "Carregando…";
 
     try {
-      // No custom headers: avoids Firefox Accept-header preload mismatch
       const res = await fetch("./cities.json", { signal: controller.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const raw = await res.json();
-      if (!Array.isArray(raw)) throw new Error("Formato JSON inválido (esperado array).");
+      let list = raw;
+      if (!Array.isArray(raw)) {
+        if (!raw || typeof raw !== "object" || !Array.isArray(raw.cities)) {
+          throw new Error("Formato JSON inválido (esperado { meta, cities } ou array).");
+        }
+        if (raw.meta && typeof raw.meta === "object") {
+          if (typeof raw.meta.fx_as_of === "string") fxAsOfIso = raw.meta.fx_as_of;
+          if (raw.meta.fx_per_usd && typeof raw.meta.fx_per_usd === "object") fxPerUsd = raw.meta.fx_per_usd;
+          if (raw.meta.ppp_factor && typeof raw.meta.ppp_factor === "object") pppFactor = raw.meta.ppp_factor;
+        }
+        list = raw.cities;
+      }
 
-      records = prepareRecords(raw);
-      allMounted = false;
+      records = prepareRecords(list);
       isLoaded = true;
       dom.cards.replaceChildren();
+      syncFxNote();
       updateKPIs();
+      renderCompareTray();
       render();
     } catch (err) {
       if (err && err.name === "AbortError" && activeController !== controller) return;
@@ -542,8 +825,6 @@
   }
 
   function initTheme() {
-    // Follows OS prefers-color-scheme on initial paint (zero inline JS, zero FOUC);
-    // button toggles theme cleanly within the session.
     const root = document.documentElement;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -579,8 +860,16 @@
     dom.form = document.getElementById("filter-form");
     dom.tier = document.getElementById("tier");
     dom.country = document.getElementById("country");
+    dom.sort = document.getElementById("sort");
+    dom.metroDedup = document.getElementById("metro-dedup");
     dom.q = document.getElementById("q");
+    dom.exportCsv = document.getElementById("export-csv");
+    dom.exportJson = document.getElementById("export-json");
+    dom.compareSection = document.getElementById("compare-section");
+    dom.compareGrid = document.getElementById("compare-grid");
+    dom.clearCompare = document.getElementById("clear-compare");
     dom.count = document.getElementById("count");
+    dom.sortNotice = document.getElementById("sort-notice");
     dom.resetBtn = document.getElementById("reset-filters");
     dom.cards = document.getElementById("cards");
     dom.cardTpl = document.getElementById("card-tpl");
@@ -595,6 +884,22 @@
 
     dom.tier.addEventListener("change", render);
     dom.country.addEventListener("change", render);
+    dom.sort.addEventListener("change", render);
+    dom.metroDedup.addEventListener("change", render);
+    dom.exportCsv.addEventListener("click", exportCsv);
+    dom.exportJson.addEventListener("click", exportJson);
+
+    dom.clearCompare.addEventListener("click", () => {
+      compareIds = [];
+      for (const r of records) syncCompareButton(r);
+      renderCompareTray();
+      syncUrlOnly();
+    });
+
+    dom.compareGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest('button[data-action="uncompare"]');
+      if (btn && btn.dataset.cityId) toggleCompare(btn.dataset.cityId);
+    });
 
     dom.q.addEventListener("input", () => {
       if (searchTimer) {
@@ -623,12 +928,12 @@
 
     dom.resetBtn.addEventListener("click", () => resetFilters(false));
 
-    // Delegated handler for dynamically rendered empty-state and error-card actions
     dom.cards.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
       if (btn.dataset.action === "reset") resetFilters(true);
       else if (btn.dataset.action === "retry") loadCities();
+      else if (btn.dataset.action === "compare" && btn.dataset.cityId) toggleCompare(btn.dataset.cityId);
     });
 
     if (dom.glossaryLink) {
