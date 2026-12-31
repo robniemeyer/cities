@@ -1,6 +1,6 @@
 # Cities
 
-Minimal 5-country audited reference of mild, low-variation South American cities south of the Tropic of Capricorn (`>250k` pop. [OECD cutoff], `GDP/cap >= US$ 10,000`, `13.5 < t_ann <= 19.5 °C`), stored in a self-describing flat `cities.json` (`{ meta, cities }`: **45 qualifying jurisdictions** across **15 metropolitan areas**) and browsable in a mobile-first, table-free card UI (`index.html` + `style.css` [Atomic CSS] + `app.js` on top of Blades CSS v3.1.6, zero build step).
+Minimal 5-country audited reference of mild, low-variation South American cities on or south of the Tropic of Capricorn (`>250k` pop. [OECD cutoff], `GDP/cap >= US$ 10,000`, `13.5 < t_ann <= 19.5 °C`), stored in a self-describing flat `cities.json` (`{ meta, cities }`: **45 qualifying jurisdictions** across **15 metropolitan areas**) and browsable in a mobile-first, table-free card UI (`index.html` + `style.css` [Atomic CSS] + `app.js` on top of Blades CSS v3.1.6, zero build step).
 
 - **Live Web App:** <https://robniemeyer.github.io/cities/>
 
@@ -22,7 +22,7 @@ curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.l
 
 ```text
 cities/
-├── AGENTS.md      # Normative contract, hard gates, 27-key schema, bias-rejection rules, verification commands
+├── AGENTS.md      # Normative contract, hard gates, 28-key schema, bias-rejection rules, verification commands
 ├── README.md      # Audited universe, Tier 1 overview, Data Dictionary, license
 ├── SOURCES.md     # Primary agencies, authority grades, verification dates, and URLs
 ├── app.js         # Self-describing JSON loader, multi-metric sort, metro dedup, comparison tray, CSV/JSON export
@@ -35,10 +35,10 @@ cities/
 
 Every entry stored in `cities.json` satisfies all five hard criteria simultaneously (no watchlist or excluded-city list is maintained):
 
-- **Population:** `> 250,000` following the OECD `>250k` metropolitan population cutoff, applied strictly to local administrative units in the latest official national census (`Argentina`, `Brazil`, `Paraguay` 2022; `Uruguay` 2023; `Chile` 2024).
+- **Population:** `> 250,000` following the OECD *Regions and Cities at a Glance 2026* Midsize FUA / metropolitan cutoff (`>= 250,000`), adapted strictly to local administrative units in the latest official national census (`Argentina`, `Brazil`, `Paraguay` 2022; `Uruguay` 2023; `Chile` 2024), with a UI metro-deduplication toggle countering MAUP.
 - **Economic Floor:** `GDP per capita >= US$ 10,000` using official central-bank closing rates in effect on `2026-12-31` (`1 USD = BRL 5.6768` BCB PTAX; `1 USD = ARS 1,628.80` BCRA Com. `"A"` 3500).
 - **Annual Mean Temperature Band:** `13.5 < t_ann <= 19.5 °C` (and coldest month `< 18.0 °C`).
-- **Geographic Latitude:** Strictly south of the Tropic of Capricorn (`lat < -23.4358°`, 2026 mean obliquity `23°26′08.8″ S`).
+- **Geographic Latitude:** On or south of the Tropic of Capricorn (`lat <= -23.4358°` or municipal territory intersecting `-23.4358°`, 2026 mean obliquity `23°26′08.8″ S`; excluding only jurisdictions located exclusively north of the parallel).
 - **Thermal Tiers (2-Tier Hole-Free Model):**
   - **Tier 1 (Strict):** Warmest month `<= 22.0 °C`, seasonal range `<= 14.0 °C`, summer `DTR <= 14.0 °C`, evidence grade `!= C`.
   - **Tier 2 (Extended):** Every other qualifying city within the outer thermal envelope (`t_warm < 25.0 °C`, seasonal range `<= 15.0 °C`, `DTR <= 18.0 °C`)—unifying warmer-summer subtropical cities, high-DTR inland valleys (Greater Santiago), and grade-`C` modeled records without an artificial `2A > 2B` ranking or unclassified gaps.
@@ -73,7 +73,7 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 | **Coquimbo** | Coquimbo | Chile | 263,719 (2024) | `-29.9533, -71.3395` | 15 | `BWk/BWn` | Arid / Fog | 21.1 / 14.5 / 7.9 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 12,468 (2024) | [R] GDL-23 0.857 | [R] 3.8 (SPD 2025) | [R] 82.1 (INE 2024) |
 | **La Serena** | Coquimbo | Chile | 250,141 (2024) | `-29.9027, -71.2519` | 28 | `BWk/BWn` | Arid / Fog | 21.1 / 14.5 / 7.9 | 6.5 / 7.2 | 81.0 | `A` | [R] USD 12,468 (2024) | [R] GDL-23 0.857 | [R] 3.8 (SPD 2025) | [R] 82.1 (INE 2024) |
 
-## Data Dictionary (`cities.json` — `meta` + 27 Keys per City)
+## Data Dictionary (`cities.json` — `meta` + 28 Keys per City)
 
 | Key | Type | Meaning & Units |
 | :--- | :--- | :--- |
@@ -83,9 +83,9 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 | `census_pop` | `integer` | Official national census population (`> 250,000`; OECD cutoff) |
 | `census_year` | `integer` | National census year (`2022`, `2023`, or `2024`) |
 | `metro_name` | `string` | Metropolitan / urban agglomeration label (`15` distinct urban regions; informational) |
-| `metro_pop` | `integer \| null` | Verified metropolitan / FUA population where directly sourced (`null` = `ND`; informational) |
+| `metro_pop` | `integer` | Verified census-era metropolitan / FUA population (`15/15` urban regions verified, `0` `ND`; informational) |
 | `alt_m` | `integer` | Official seat elevation in meters above sea level (informational) |
-| `lat` | `number` | Municipal seat / city center latitude in WGS 84 decimal degrees (`< -23.4358`) |
+| `lat` | `number` | Municipal seat / city center latitude in WGS 84 decimal degrees (`<= -23.4358` or `tropic_intersects: true`) |
 | `lon` | `number` | Municipal seat / city center longitude in WGS 84 decimal degrees |
 | `koppen` | `string` | Köppen-Geiger climate code on latest primary normals |
 | `desert_tag` | `string \| null` | Neutral desert metadata (`"arid_fog"`, `"arid"`, or `null`) |
@@ -97,9 +97,10 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 | `delta_t` | `number` | Seasonal temperature range `t_warm - t_cold` (°C) |
 | `dtr` | `number` | Warmest-month mean diurnal temperature range `Tmax - Tmin` (°C; `<= 18.0`) |
 | `rh_pct` | `number \| null` | Annual mean ambient relative humidity in `%` (informational) |
+| `p_ann_mm` | `number` | Annual precipitation total in `mm` across all 17 primary/modeled stations (`4.4–2,163.0 mm`; informational) |
 | `ev` | `string` | Climate evidence grade (`A`, `A*`, `B`, `C`) |
 | `tier` | `string` | Final classification (`Tier 1`, `Tier 2`) |
-| `gdp_pc` | `array<object>` | Canonical native-currency GDP/cap record (`g`, `cur`, `val` in exact local units, `yr`, optional `approx`, `skew`, `src`); converted to USD in `app.js` via `FX_PER_USD` |
+| `gdp_pc` | `array<object>` | Canonical native-currency GDP/cap record (`g`, `cur`, `val` in exact local units, `yr`, optional `approx`, `skew`, `src`); converted to USD in `app.js` via `meta.fx_per_usd` in `cities.json` (with fallback constants in `app.js`) |
 | `hdi` | `array<object>` | Typed scale-tagged HDI records (`g`, `scale`, `val`) |
 | `hom_rate` | `object \| null` | Informational homicides per 100k (`g`, `val`, `yr`, `src`, optional `pure_val`/`pure_src` for Brazil; `null` = `ND`) |
 | `life_exp` | `object \| null` | Informational life expectancy at birth in years, both sexes (`g`, `val`, `yr`, `src`, optional `window_covid`; `null` = `ND`) |
@@ -108,7 +109,7 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 ## Key Notes & Methodological Guardrails
 
 - **Why `Tier 2A` and `Tier 2B` were consolidated into `Tier 2`:** After enforcing `> 250,000` pop. and `13.5 < t_ann <= 19.5 °C`, `Tier 2A` collapsed to 6 *comunas* of Greater Santiago alone while inverting lived thermal stability (`29.3 °C` summer highs and `24.8–26.1 °C` JFM–JJA span ranked "2A" ahead of oceanic Montevideo's `26.7 °C` highs and `18.7 °C` span in "2B") and leaving an unclassified dead zone (`22.1 < t_warm < 25.0` with `DTR > 14.0 °C`). A unified, bounded `Tier 2` (`t_warm < 25.0 °C`, `ΔT <= 15.0 °C`, `DTR <= 18.0 °C`) eliminates both defects while preserving all 45 qualifying cities.
-- **Tropic of Capricorn boundary (`-23.4358°`):** `Antofagasta` (`-23.6509°`, ~24 km south of the line) qualifies, whereas `Jundiaí` (`-23.1864°`, ~28 km north) and `Arica` (`-18.4783°`) are excluded on latitude.
+- **Tropic of Capricorn boundary (`-23.4358°`, inclusive on-or-south rule):** Jurisdictions located on or south of the parallel (`lat <= -23.4358°` or municipal territory intersecting `-23.4358°`) pass latitude; only jurisdictions wholly north fail. Relaxing the gate unblocks `Maringá, PR` (`-23.4205°` seat, straddles Tropic → excluded on thermal `22.5 °C`) and `Londrina, PR` (`-23.3100°` seat, straddles Tropic to `-23.93°` → excluded on GDP `US$ 8,872` and thermal `21.8 °C`), while `Jundiaí, SP` (`-23.1864°`, wholly north by `>11 km`) and `São José dos Campos, SP` (`-23.1791°`, wholly north by `>15 km`) remain excluded on latitude.
 - **Annual mean temperature band (`13.5 < t_ann <= 19.5 °C`):** Excludes cooler southern cities (`Puerto Montt 10.3 °C`, `Temuco 12.3 °C`, `Concepción 13.1 °C`, `Comodoro Rivadavia 13.2 °C`) as well as warmer subtropical metros (`São Paulo 20.4 °C`, `Petrópolis 19.7 °C`, `Criciúma 19.7 °C`, `Blumenau 20.1 °C`, `Itajaí 20.2 °C`, etc.).
 - **GDP per capita floor (`>= US$ 10,000` at `2026-12-31` FX) & Argentina Market-Price Policy:** Excludes cities below the USD threshold (`Colombo US$ 5,787`, `Pelotas US$ 6,751`, `Juiz de Fora US$ 7,581`, `Salta` / `San Salvador de Jujuy`). Argentine jurisdictions are standardized to market-price provincial accounts: **Córdoba** qualifies in Tier 2 (`~US$ 11,500` on INDEC 2025 `ARS 850.24T` × CEPAL 2025 index `102`; `~US$ 10,004` municipal-adjusted at `0.87x`), `Buenos Aires (CABA)` uses official 2024 AGCBA audited PBG (`ARS 30.91M/cap` → `US$ 18,975`; GCABA's `~20%` 2025 national GDP share implies `~US$ 33,443`), `Rosario` uses IPEC Santa Fe 2025 (`US$ 12,199`), and the 24 included **Provincia de Buenos Aires** *partidos* (`Mar del Plata` + 23 GBA/La Plata) use DPE-PBA 2025 market-price PBG (`US$ 10,118–10,120`, a thin `+1.2%` margin—breached if BCRA Com. `"A"` 3500 (`1,628.8050` exact on `2026-12-30`) crosses `ARS 1,648.33/USD`—narrower than BCRA's scheduled `1.5%` January 2027 band crawl—before 2026 nominal PBG updates—that falls to `~US$ 9,358` under CEPAL's harmonized index `83` and masks intra-provincial municipal dispersion).
 - **Single-Source Climate Un-Splicing (Rancagua):** `Rancagua` uses un-spliced `Climate-Data.org` modeled normals (`22.1 / 7.2 / 14.7 °C`, `JFM 26.8 °C`, `JJA 2.2 °C`, `DTR 11.1 °C`, `ev = C` → **Tier 2**), eliminating all `ND` cells across the 45 cities.

@@ -12,6 +12,8 @@
   --app-chip-border: light-dark(#647084, #7c8aa1);
   --app-surface-subtle: light-dark(#f8fafc, #161b24);
   --app-divider: light-dark(#d8dee9, #2a3140);
+  --app-btn-active-bg: light-dark(#0172ad, #01aaff);
+  --app-btn-active-fg: light-dark(#ffffff, #0f172a);
   scroll-padding-block: 1rem;
 }
 
@@ -141,9 +143,9 @@
 }
 
 .btn-active {
-  background: var(--pico-primary-background);
-  border-color: var(--pico-primary-background);
-  color: var(--pico-primary-inverse);
+  background-color: var(--app-btn-active-bg);
+  border-color: var(--app-btn-active-bg);
+  color: var(--app-btn-active-fg);
 }
 
 /* Responsive breakpoints & 320px reflow protection (WCAG 1.4.10) */
@@ -200,9 +202,12 @@
     border: 1px solid CanvasText;
   }
   .btn-active {
-    background: Highlight;
-    border-color: Highlight;
+    background-color: Highlight;
+    border: 2px solid Highlight;
     color: HighlightText;
+  }
+  #sort-notice {
+    border: 1px solid CanvasText;
   }
   :focus-visible {
     outline: 2px solid Highlight;

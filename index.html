@@ -12,14 +12,14 @@
   <title>Cities · América do Sul (&gt;250 mil)</title>
   <meta
     name="description"
-    content="Referência auditada e neutra de 45 jurisdições sul-americanas (15 áreas metropolitanas) acima de 250 mil habitantes, PIB/capita a partir de US$ 10 mil, média anual entre 13,5 °C e 19,5 °C e localização ao sul do Trópico de Capricórnio."
+    content="Referência auditada e neutra de 45 jurisdições sul-americanas (15 áreas metropolitanas) acima de 250 mil habitantes, PIB/capita a partir de US$ 10 mil, média anual entre 13,5 °C e 19,5 °C e localização sobre ou ao sul do Trópico de Capricórnio."
   />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Cities · América do Sul (&gt;250 mil)" />
   <meta
     property="og:description"
-    content="Base auditada de 45 jurisdições (15 áreas metropolitanas) ao sul do Trópico de Capricórnio com clima ameno, PIB/capita, IDH global GDL-23, homicídios e expectativa de vida — sem pontuações subjetivas."
+    content="Base auditada de 45 jurisdições (15 áreas metropolitanas) sobre ou ao sul do Trópico de Capricórnio com clima ameno, PIB/capita, IDH global GDL-23, homicídios e expectativa de vida — sem pontuações subjetivas."
   />
   <meta property="og:url" content="https://robniemeyer.github.io/cities/" />
   <link rel="canonical" href="https://robniemeyer.github.io/cities/" />
@@ -37,7 +37,7 @@
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "Cities — Audited Sub-Capricorn South American Jurisdictions (>250k)",
-    "description": "Audited, bias-neutral dataset of 45 South American urban jurisdictions (>250,000 census inhabitants, GDP per capita >= US$ 10,000 at 2026-12-31 FX, annual mean temperature 13.5–19.5 °C, south of the Tropic of Capricorn) across 15 metropolitan areas.",
+    "description": "Audited, bias-neutral dataset of 45 South American urban jurisdictions (>250,000 census inhabitants, GDP per capita >= US$ 10,000 at 2026-12-31 FX, annual mean temperature 13.5–19.5 °C, on or south of the Tropic of Capricorn (not exclusively north)) across 15 metropolitan areas.",
     "url": "https://robniemeyer.github.io/cities/",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "isAccessibleForFree": true,
@@ -46,12 +46,13 @@
       "name": "Rob Niemeyer",
       "url": "https://github.com/robniemeyer"
     },
-    "spatialCoverage": "South America (south of the Tropic of Capricorn: Argentina, Brazil, Chile, Uruguay)",
+    "spatialCoverage": "South America (on or south of the Tropic of Capricorn (not exclusively north): Argentina, Brazil, Chile, Uruguay)",
     "temporalCoverage": "1991/2026",
     "variableMeasured": [
       "Census Population",
       "Metropolitan Area Context",
       "Annual Mean Temperature (degC)",
+      "Annual Precipitation (mm)",
       "Summer Max JFM / Winter Min JJA (degC)",
       "Seasonal Range & Diurnal Temperature Range (degC)",
       "GDP per Capita (USD & PPP estimate)",
@@ -90,7 +91,7 @@
       <hgroup class="min-w-0">
         <h1 class="m-0 lh-tight">Cities</h1>
         <p class="m-0 fs-sm c-muted">
-          Cone Sul sub-Capricórnio · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C
+          Sobre ou ao sul de Capricórnio · &gt;250 mil hab. · PIB/cap &ge; US$ 10 mil · 13,5–19,5 °C
         </p>
       </hgroup>
       <button
@@ -120,7 +121,7 @@
           <strong>população &gt; 250 mil</strong> nos censos oficiais (corte da OCDE aplicado a unidades administrativas locais; AR/BR/PY 2022, UY 2023, CL 2024),
           <strong>PIB/capita &ge; US$ 10.000</strong> (câmbio oficial de 31/12/2026),
           <strong>média anual entre 13,5 °C e 19,5 °C</strong> (<code>13,5 &lt; média &le; 19,5 °C</code> e mês mais frio <code>&lt; 18,0 °C</code>),
-          <strong>localização ao sul do Trópico de Capricórnio</strong> (<code>lat &lt; -23,4358°</code>) e enquadramento climático em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
+          <strong>localização sobre ou ao sul do Trópico de Capricórnio</strong> (<code>lat &le; -23,4358°</code> ou território cortado pelo paralelo; não exclusivamente ao norte) e enquadramento climático em <strong>Tier 1</strong> ou <strong>Tier 2</strong>.
           Não aplicamos pontuações compostas nem pesos subjetivos — ordene, agrupe por metrópole ou compare até quatro cidades pelos critérios de sua escolha.
         </p>
         <div class="d-grid cols-tiers gap-2 mt-2">
@@ -275,6 +276,12 @@
         role="list"
         aria-busy="true"
       ></ul>
+
+      <div id="load-more-wrap" class="ta-center mt-3 no-print" hidden>
+        <button id="load-more" class="outline secondary w-auto m-0" type="button">
+          Mostrar mais
+        </button>
+      </div>
     </section>
 
     <details id="metodologia" class="mt-3">
@@ -300,7 +307,7 @@
           <code>A</code> normal primária 1991–2020; <code>A*</code> 1991–2020 com preenchimento parcial documentado; <code>B</code> série primária anterior (1954–2010); <code>C</code> dados modelados/secundários (não podem receber Tier 1).
         </li>
         <li>
-          <strong>Altitude, umidade e Árido / Neblina:</strong>
+          <strong>Altitude, umidade, chuva anual e Árido / Neblina:</strong>
           Metadados estritamente informativos (sem filtro, bônus ou penalidade). <code>Árido / Neblina</code> sinaliza desertos costeiros de neblina sob a corrente de Humboldt.
         </li>
         <li>
@@ -386,7 +393,7 @@
             <dd class="m-0 fs-sm tabular" data-field="spread"></dd>
           </div>
           <div class="p-2 bg-subtle b-subtle br-sm min-w-0">
-            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Umidade</dt>
+            <dt class="m-0 mb-1 fs-xs c-muted lh-tight tt-upper ls-wide">Umidade · Chuva</dt>
             <dd class="m-0 fs-sm tabular" data-field="rh"></dd>
           </div>
           <div class="p-2 bg-subtle b-subtle br-sm min-w-0 span-full">

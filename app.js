@@ -9,6 +9,8 @@
   const FETCH_TIMEOUT_MS = 10000;
   const SEARCH_DEBOUNCE_MS = 120;
   const MAX_COMPARE = 4;
+  const INITIAL_BATCH = 12;
+  const FORMULA_PREFIX = /^[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/;
 
   const VALID_TIERS = new Set(["ALL", "Tier 1", "Tier 2"]);
   const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Uruguay"]);
@@ -77,6 +79,8 @@
   let emptyLi = null;
   let searchTimer = null;
   let activeController = null;
+  let renderedLimit = INITIAL_BATCH;
+  let loadMoreObserver = null;
 
   const asciiFold = (s) =>
     String(s ?? "")
@@ -399,7 +403,8 @@
     const dtStr = typeof r.delta_t === "number" ? FMT_DEC1.format(r.delta_t) : "ND";
     const dtrStr = typeof r.dtr === "number" ? FMT_DEC1.format(r.dtr) : "ND";
     q("spread").textContent = `${dtStr} / ${dtrStr}\u00a0°C`;
-    q("rh").textContent = fmtRh(r.rh_pct);
+    const rainStr = typeof r.p_ann_mm === "number" && Number.isFinite(r.p_ann_mm) ? ` · ${FMT_INT.format(Math.round(r.p_ann_mm))}\u00a0mm` : "";
+    q("rh").textContent = `${fmtRh(r.rh_pct)}${rainStr}`;
 
     populateGdp(q("gdp"), r);
     populateHdi(q("hdi"), r.hdi);
@@ -623,8 +628,39 @@
     return true;
   }
 
-  function render() {
+  function renderVisibleWindow(filtered, showTierChip) {
+    const frag = document.createDocumentFragment();
+    const emptyNode = ensureEmptyCard();
+
+    if (!filtered.length) {
+      emptyNode.hidden = false;
+      frag.append(emptyNode);
+      dom.cards.replaceChildren(frag);
+      dom.loadMoreWrap.hidden = true;
+      return;
+    }
+
+    emptyNode.hidden = true;
+    const slice = filtered.slice(0, renderedLimit);
+    for (const r of slice) {
+      const li = r._li || buildCityCard(r);
+      li.hidden = false;
+      r._tierChip.hidden = !showTierChip;
+      r._tierChip.setAttribute("aria-hidden", String(!showTierChip));
+      frag.append(li);
+    }
+    dom.cards.replaceChildren(frag);
+
+    const remaining = filtered.length - slice.length;
+    dom.loadMoreWrap.hidden = remaining <= 0;
+    if (remaining > 0) {
+      dom.loadMoreBtn.textContent = `Mostrar mais (${FMT_INT.format(remaining)} restantes)`;
+    }
+  }
+
+  function render(resetBatch = true) {
     if (!isLoaded) return;
+    if (resetBatch) renderedLimit = INITIAL_BATCH;
 
     const tier = dom.tier.value;
     const country = dom.country.value;
@@ -656,24 +692,7 @@
 
     lastFiltered = filtered;
 
-    const frag = document.createDocumentFragment();
-    const emptyNode = ensureEmptyCard();
-
-    if (!filtered.length) {
-      emptyNode.hidden = false;
-      frag.append(emptyNode);
-      dom.cards.replaceChildren(frag);
-    } else {
-      emptyNode.hidden = true;
-      for (const r of filtered) {
-        const li = r._li || buildCityCard(r);
-        li.hidden = false;
-        r._tierChip.hidden = !showTierChip;
-        r._tierChip.setAttribute("aria-hidden", String(!showTierChip));
-        frag.append(li);
-      }
-      dom.cards.replaceChildren(frag);
-    }
+    renderVisibleWindow(filtered, showTierChip);
 
     const noun = filtered.length === 1 ? "jurisdição" : "jurisdições";
     const metroNote = metroOnly ? " (1 por área metropolitana)" : "";
@@ -694,8 +713,12 @@
     if (restoreFocus) dom.q.focus();
   }
 
+  // OWASP CWE-1236 numeric-safe CSV serializer (preserves negative lat/lon numbers)
   function csvCell(v) {
-    const s = v == null ? "" : String(v);
+    if (v === null || v === undefined) return "";
+    if (typeof v === "number") return Number.isFinite(v) ? String(v) : "";
+    let s = String(v);
+    if (FORMULA_PREFIX.test(s)) s = `'${s}`;
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }
 
@@ -705,6 +728,7 @@
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
+    a.rel = "noopener";
     document.body.append(a);
     a.click();
     a.remove();
@@ -715,7 +739,7 @@
     if (!lastFiltered.length) return;
     const cols = [
       "country", "province", "city", "metro_name", "metro_pop", "census_pop", "census_year",
-      "tier", "koppen", "t_ann", "t_sum_max", "t_win_min", "delta_t", "dtr", "rh_pct", "alt_m",
+      "tier", "koppen", "t_ann", "t_sum_max", "t_win_min", "delta_t", "dtr", "rh_pct", "p_ann_mm", "alt_m",
       "lat", "lon", "ev", "gdp_usd", "gdp_ppp_est", "gdl23", "hom_rate_2025", "hom_src",
       "hom_pure_val", "life_exp", "life_exp_yr", "life_exp_src"
     ];
@@ -724,7 +748,7 @@
       lines.push(
         [
           r.country, r.province, r.city, r.metro_name, r.metro_pop, r.census_pop, r.census_year,
-          r.tier, r.koppen, r.t_ann, r.t_sum_max, r.t_win_min, r.delta_t, r.dtr, r.rh_pct, r.alt_m,
+          r.tier, r.koppen, r.t_ann, r.t_sum_max, r.t_win_min, r.delta_t, r.dtr, r.rh_pct, r.p_ann_mm, r.alt_m,
           r.lat, r.lon, r.ev, r._gdpUsd, r._gdpPpp, r._gdl23,
           r._homVal, r.hom_rate && r.hom_rate.src, r.hom_rate && r.hom_rate.pure_val,
           r._lifeVal, r.life_exp && r.life_exp.yr, r.life_exp && r.life_exp.src
@@ -872,6 +896,8 @@
     dom.sortNotice = document.getElementById("sort-notice");
     dom.resetBtn = document.getElementById("reset-filters");
     dom.cards = document.getElementById("cards");
+    dom.loadMoreWrap = document.getElementById("load-more-wrap");
+    dom.loadMoreBtn = document.getElementById("load-more");
     dom.cardTpl = document.getElementById("card-tpl");
     dom.glossary = document.getElementById("metodologia");
     dom.glossaryLink = document.getElementById("open-glossary");
@@ -941,6 +967,33 @@
         if (dom.glossary) dom.glossary.open = true;
       });
     }
+    const expandBatch = () => {
+      if (!isLoaded || renderedLimit >= lastFiltered.length) return;
+      renderedLimit += INITIAL_BATCH;
+      renderVisibleWindow(lastFiltered, dom.tier.value === "ALL");
+    };
+
+    dom.loadMoreBtn.addEventListener("click", expandBatch);
+
+    if (typeof window.IntersectionObserver === "function") {
+      loadMoreObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) expandBatch();
+        },
+        { rootMargin: "240px 0px" }
+      );
+      loadMoreObserver.observe(dom.loadMoreWrap);
+    }
+
+    window.addEventListener("popstate", () => {
+      readUrlState();
+      if (isLoaded) {
+        for (const r of records) syncCompareButton(r);
+        renderCompareTray();
+        render(true);
+      }
+    });
+
     window.addEventListener("hashchange", openGlossaryIfTargeted);
 
     loadCities();
