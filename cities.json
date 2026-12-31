@@ -19,7 +19,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -63,7 +63,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -144,7 +144,7 @@
     "dtr": 12.3,
     "rh_pct": 65.1,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -189,7 +189,7 @@
     "dtr": 9.0,
     "rh_pct": 75.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "N",
@@ -233,7 +233,7 @@
     "dtr": 12.2,
     "rh_pct": 73.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -276,7 +276,7 @@
     "dtr": 11.5,
     "rh_pct": 78.9,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -319,7 +319,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -405,7 +405,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -448,7 +448,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -491,7 +491,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -534,7 +534,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -577,7 +577,7 @@
     "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -615,7 +615,7 @@
     "dtr": 16.7,
     "rh_pct": 64.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -653,7 +653,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -734,7 +734,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -777,7 +777,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -820,7 +820,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -863,7 +863,7 @@
     "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -940,7 +940,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -983,7 +983,7 @@
     "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -1021,7 +1021,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1064,7 +1064,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1107,7 +1107,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1188,7 +1188,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1231,7 +1231,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1312,7 +1312,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1394,7 +1394,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1437,7 +1437,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1485,7 +1485,7 @@
     "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -1528,7 +1528,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1571,7 +1571,7 @@
     "dtr": 16.8,
     "rh_pct": 71.0,
     "ev": "A",
-    "tier": "Tier 2A",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -1647,7 +1647,7 @@
     "dtr": 9.9,
     "rh_pct": 72.0,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1728,7 +1728,7 @@
     "dtr": 11.1,
     "rh_pct": 60.8,
     "ev": "C",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "R",
@@ -1766,7 +1766,7 @@
     "dtr": 12.4,
     "rh_pct": 72.7,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "P",
@@ -1809,7 +1809,7 @@
     "dtr": 10.3,
     "rh_pct": 73.4,
     "ev": "A",
-    "tier": "Tier 2B",
+    "tier": "Tier 2",
     "gdp_pc": [
       {
         "g": "M",

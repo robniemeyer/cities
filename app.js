@@ -23,8 +23,7 @@
 
   const TIER_PT = {
     "Tier 1": "Tier 1",
-    "Tier 2A": "Tier 2A",
-    "Tier 2B": "Tier 2B"
+    "Tier 2": "Tier 2"
   };
 
   const DESERT_PT = {
@@ -42,7 +41,8 @@
     ARS: "ARS"
   };
 
-  const VALID_TIERS = new Set(["Tier 1", "Tier 2A", "Tier 2B", "ALL"]);
+  const VALID_TIERS = new Set(["Tier 1", "Tier 2", "ALL"]);
+  const LEGACY_TIERS = { "Tier 2A": "Tier 2", "Tier 2B": "Tier 2" };
   const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Uruguay"]);
 
   const NF_INT = new Intl.NumberFormat("pt-BR");
@@ -86,10 +86,21 @@
     return node;
   }
 
-  function coordNode(val, posDir, negDir) {
-    const node = el("strong", "fw-600", fmtCoord(val, posDir, negDir));
-    if (val != null && Number.isFinite(Number(val))) {
-      node.title = `${Number(val).toFixed(4)}° (WGS 84)`;
+  function labelTerm(text, title = "") {
+    if (!title) return text;
+    const abbr = el("abbr", "", text);
+    abbr.title = title;
+    return abbr;
+  }
+
+  function coordsNode(lat, lon) {
+    const text =
+      lat == null || lon == null
+        ? "ND"
+        : `${fmtCoord(lat, "N", "S")} · ${fmtCoord(lon, "L", "O")}`;
+    const node = el("strong", "fw-600", text);
+    if (lat != null && lon != null && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon))) {
+      node.title = `${Number(lat).toFixed(4)}, ${Number(lon).toFixed(4)} (WGS 84)`;
     }
     return node;
   }
@@ -145,11 +156,11 @@
       `1 US$ = ARS ${NF_DEC2.format(FX_PER_USD.ARS)} BCRA Com. A 3500)`;
   }
 
-  function metricBox(label, contentNodes, extraClass = "") {
+  function metricBox(labelNode, contentNodes, extraClass = "") {
     const box = el(
       "div",
       `m-0 p-2 r-1 bg-subtle min-w-0${extraClass ? ` ${extraClass}` : ""}`,
-      el("dt", "fs-xs muted tt-upper ls-wide mb-1", label)
+      el("dt", "fs-xs muted tt-upper ls-wide mb-1", labelNode)
     );
     const dd = el("dd", "m-0 fs-sm lh-snug tabular wrap-any", ...contentNodes);
     box.append(dd);
@@ -217,9 +228,11 @@
         document.createTextNode(" "),
         el("span", "fs-xs fw-500 muted", `(${r.census_year})`)
       ]),
-      metricBox("Altitude (info)", [el("strong", "fw-600", `${fmtInt(r.alt_m)} m`)]),
-      metricBox("Latitude", [coordNode(r.lat, "N", "S")]),
-      metricBox("Longitude", [coordNode(r.lon, "L", "O")]),
+      metricBox(
+        labelTerm("Altitude", "Metadado ambiental informativo (sem filtro)"),
+        [el("strong", "fw-600", `${fmtInt(r.alt_m)} m`)]
+      ),
+      metricBox("Coordenadas (WGS 84)", [coordsNode(r.lat, r.lon)], "span-full"),
       metricBox(
         "Clima · Média Anual",
         [
@@ -233,10 +246,22 @@
         ],
         "span-full"
       ),
-      metricBox("Máx. Verão (JFM)", [el("strong", "fw-600", fmtTemp(r.t_sum_max))]),
-      metricBox("Mín. Inverno (JJA)", [el("strong", "fw-600", fmtTemp(r.t_win_min))]),
-      metricBox("Ampl. / DTR", [el("strong", "fw-600", varLine)]),
-      metricBox("Umidade (info)", [el("strong", "fw-600", rhLine)]),
+      metricBox(
+        labelTerm("Máx. Verão", "Média das máximas diárias de verão (jan–mar)"),
+        [el("strong", "fw-600", fmtTemp(r.t_sum_max))]
+      ),
+      metricBox(
+        labelTerm("Mín. Inverno", "Média das mínimas diárias de inverno (jun–ago)"),
+        [el("strong", "fw-600", fmtTemp(r.t_win_min))]
+      ),
+      metricBox(
+        labelTerm("Ampl. / DTR", "Amplitude sazonal / Amplitude térmica diária no mês mais quente"),
+        [el("strong", "fw-600", varLine)]
+      ),
+      metricBox(
+        labelTerm("Umidade", "Umidade relativa média anual (metadado informativo, sem filtro)"),
+        [el("strong", "fw-600", rhLine)]
+      ),
       metricBox("PIB / Capita (US$)", gdpNodes, "span-full"),
       metricBox("IDH (Escala)", hdiNodes, "span-full")
     );
@@ -256,7 +281,7 @@
   }
 
   // Zero-FOUC theming: initial paint follows OS prefers-color-scheme via light-dark();
-  // #theme-toggle acts as an explicit in-session override without reload flash.
+  // #theme-toggle acts as a WCAG 2.5.3 compliant toggle ("Modo escuro" + aria-pressed).
   function initThemeToggle() {
     const root = document.documentElement;
     const btn = dom.themeToggle;
@@ -267,7 +292,6 @@
     const updateBtn = () => {
       const current = root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
       btn.setAttribute("aria-pressed", String(current === "dark"));
-      btn.textContent = current === "dark" ? "Tema: Escuro" : "Tema: Claro";
     };
 
     btn.addEventListener("click", () => {
@@ -287,7 +311,8 @@
 
   function readUrlState() {
     const p = new URLSearchParams(window.location.search);
-    const tier = p.get("tier");
+    const rawTier = p.get("tier");
+    const tier = rawTier && LEGACY_TIERS[rawTier] ? LEGACY_TIERS[rawTier] : rawTier;
     const country = p.get("country");
     const q = p.get("q");
     if (tier && VALID_TIERS.has(tier)) dom.tier.value = tier;
@@ -329,7 +354,7 @@
 
   function updateKPIs() {
     const tier1 = data.filter((r) => r.tier === "Tier 1").length;
-    const tier2 = data.filter((r) => r.tier === "Tier 2A" || r.tier === "Tier 2B").length;
+    const tier2 = data.filter((r) => r.tier === "Tier 2").length;
     dom.kpiTier1.textContent = fmtInt(tier1);
     dom.kpiTier2.textContent = fmtInt(tier2);
     dom.kpiLoaded.textContent = fmtInt(data.length);
@@ -367,7 +392,7 @@
     });
 
     dom.count.textContent =
-      `Exibindo ${fmtInt(list.length)} ${list.length === 1 ? "jurisdição" : "jurisdições"}`;
+      `Exibindo ${fmtInt(list.length)} de ${fmtInt(data.length)} ${list.length === 1 ? "jurisdição" : "jurisdições"}`;
 
     const frag = document.createDocumentFragment();
 
@@ -493,6 +518,10 @@
 
     dom.q.addEventListener("input", () => {
       window.clearTimeout(searchTimer);
+      if (!dom.q.value.trim()) {
+        render();
+        return;
+      }
       searchTimer = window.setTimeout(render, 120);
     });
 

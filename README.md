@@ -39,25 +39,24 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 - **Economic Floor:** `GDP per capita >= US$ 10,000` using official central-bank closing rates in effect on `2026-12-31` (`1 USD = BRL 5.6768` BCB PTAX; `1 USD = ARS 1,628.80` BCRA Com. `"A"` 3500).
 - **Annual Mean Temperature Band:** `13.5 < t_ann <= 19.5 °C` (and coldest month `< 18.0 °C`).
 - **Geographic Latitude:** Strictly south of the Tropic of Capricorn (`lat < -23.4358°`, 2026 mean obliquity `23°26′08.8″ S`).
-- **Thermal Tiers:**
+- **Thermal Tiers (2-Tier Hole-Free Model):**
   - **Tier 1 (Strict):** Warmest month `<= 22.0 °C`, seasonal range `<= 14.0 °C`, summer `DTR <= 14.0 °C`, evidence grade `!= C`.
-  - **Tier 2A (High Summer Diurnal Swing):** Warmest month `<= 22.1 °C`, seasonal range `<= 15.0 °C`, summer `DTR > 14.0 °C`.
-  - **Tier 2B (Warmer Summer or Modeled):** Warmest month `<= 24.9 °C`, seasonal range `<= 15.0 °C`, `DTR <= 14.0 °C` not qualifying for Tier 1 (warmest month `> 22.0 °C`, seasonal range `14.1–15.0 °C`, or grade-`C` fail-closed modeled records).
+  - **Tier 2 (Extended):** Every other qualifying city within the outer thermal envelope (`t_warm < 25.0 °C`, seasonal range `<= 15.0 °C`, `DTR <= 18.0 °C`)—unifying warmer-summer subtropical cities, high-DTR inland valleys (Greater Santiago), and grade-`C` modeled records without an artificial `2A > 2B` ranking or unclassified gaps.
 - **Neutral Metadata (`alt_m`, `rh_pct`, `desert_tag`):** No filter, switch, bonus, or penalty.
 - **Persistent Sort:** `ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC`.
 
 ## Audited Universe (227 Jurisdictions >200,000)
 
-| Country | Census | Audited (>200k) | Tier 1 | Tier 2A | Tier 2B | Qualifying (>250k) | Omitted |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Argentina** | 2022 | 47 | 1 | 0 | 26 | **27** | 20 |
-| **Brazil** | 2022 | 152 | 4 | 0 | 1 | **5** | 147 |
-| **Chile** | 2024 | 22 | 5 | 6 | 1 | **12** | 10 |
-| **Paraguay** | 2022 | 5 | 0 | 0 | 0 | **0** | 5 |
-| **Uruguay** | 2023 | 1 | 0 | 0 | 1 | **1** | 0 |
-| **Total** | — | **227** | **10** | **6** | **29** | **45** | **182** |
+| Country | Census | Audited (>200k) | Tier 1 | Tier 2 | Qualifying (>250k) | Omitted |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Argentina** | 2022 | 47 | 1 | 26 | **27** | 20 |
+| **Brazil** | 2022 | 152 | 4 | 1 | **5** | 147 |
+| **Chile** | 2024 | 22 | 5 | 7 | **12** | 10 |
+| **Paraguay** | 2022 | 5 | 0 | 0 | **0** | 5 |
+| **Uruguay** | 2023 | 1 | 0 | 1 | **1** | 0 |
+| **Total** | — | **227** | **10** | **35** | **45** | **182** |
 
-`cities.json` holds exclusively the **45 qualifying jurisdictions** (`10` Tier 1, `6` Tier 2A, `29` Tier 2B) across Argentina (`27`), Chile (`12`), Brazil (`5`), and Uruguay (`1`).
+`cities.json` holds exclusively the **45 qualifying jurisdictions** (`10` Tier 1, `35` Tier 2) across Argentina (`27`), Chile (`12`), Brazil (`5`), and Uruguay (`1`).
 
 ## Tier 1: All 10 Qualifying Cities (`ORDER BY census_pop DESC, city ASC`)
 
@@ -94,20 +93,21 @@ Every entry stored in `cities.json` satisfies all five hard criteria simultaneou
 | `t_sum_max` | `number \| null` | Average maximum summer temperature, Jan–Mar (°C; `null` = `ND`; `0` currently `ND`) |
 | `t_win_min` | `number \| null` | Average minimum winter temperature, Jun–Aug (°C; `null` = `ND`; `0` currently `ND`) |
 | `delta_t` | `number` | Seasonal temperature range `t_warm - t_cold` (°C) |
-| `dtr` | `number` | Warmest-month mean diurnal temperature range `Tmax - Tmin` (°C) |
+| `dtr` | `number` | Warmest-month mean diurnal temperature range `Tmax - Tmin` (°C; `<= 18.0`) |
 | `rh_pct` | `number \| null` | Annual mean ambient relative humidity in `%` (informational) |
 | `ev` | `string` | Climate evidence grade (`A`, `A*`, `B`, `C`) |
-| `tier` | `string` | Final classification (`Tier 1`, `Tier 2A`, `Tier 2B`) |
+| `tier` | `string` | Final classification (`Tier 1`, `Tier 2`) |
 | `gdp_pc` | `array<object>` | Canonical native-currency GDP/cap record (`g`, `cur`, `val` in exact local units, `yr`, optional `approx`, `skew`, `src`); converted to USD in `app.js` via `FX_PER_USD` |
 | `hdi` | `array<object>` | Typed scale-tagged HDI records (`g`, `scale`, `val`) |
 | `notes` | `string` | Station ID, monthly RH range, and methodological notes |
 
 ## Key Notes & Methodological Guardrails
 
+- **Why `Tier 2A` and `Tier 2B` were consolidated into `Tier 2`:** After enforcing `> 250,000` pop. and `13.5 < t_ann <= 19.5 °C`, `Tier 2A` collapsed to 6 *comunas* of Greater Santiago alone while inverting lived thermal stability (`29.3 °C` summer highs and `24.8–26.1 °C` JFM–JJA span ranked "2A" ahead of oceanic Montevideo's `26.7 °C` highs and `18.7 °C` span in "2B") and leaving an unclassified dead zone (`22.1 < t_warm < 25.0` with `DTR > 14.0 °C`). A unified, bounded `Tier 2` (`t_warm < 25.0 °C`, `ΔT <= 15.0 °C`, `DTR <= 18.0 °C`) eliminates both defects while preserving all 45 qualifying cities.
 - **Tropic of Capricorn boundary (`-23.4358°`):** `Antofagasta` (`-23.6509°`, ~24 km south of the line) qualifies, whereas `Jundiaí` (`-23.1864°`, ~28 km north) and `Arica` (`-18.4783°`) are excluded on latitude.
 - **Annual mean temperature band (`13.5 < t_ann <= 19.5 °C`):** Excludes cooler southern cities (`Puerto Montt 10.3 °C`, `Temuco 12.3 °C`, `Concepción 13.1 °C`, `Comodoro Rivadavia 13.2 °C`) as well as warmer subtropical metros (`São Paulo 20.4 °C`, `Petrópolis 19.7 °C`, `Criciúma 19.7 °C`, `Blumenau 20.1 °C`, `Itajaí 20.2 °C`, etc.).
-- **GDP per capita floor (`>= US$ 10,000` at `2026-12-31` FX) & Argentina Market-Price Policy:** Excludes cities below the USD threshold (`Colombo US$ 5,787`, `Pelotas US$ 6,751`, `Juiz de Fora US$ 7,581`, `Salta` / `San Salvador de Jujuy`). Argentine jurisdictions are standardized to market-price provincial accounts: **Córdoba** qualifies in Tier 2B (`~US$ 11,500` on INDEC 2025 `ARS 850.24T` × CEPAL 2025 index `102`; `~US$ 10,004` municipal-adjusted at `0.87x`), `Buenos Aires (CABA)` uses official 2024 AGCBA audited PBG (`ARS 30.91M/cap` → `US$ 18,975`; GCABA's `~20%` 2025 national GDP share implies `~US$ 33,443`), `Rosario` uses IPEC Santa Fe 2025 (`US$ 12,199`), and the 24 included **Provincia de Buenos Aires** *partidos* (`Mar del Plata` + 23 GBA/La Plata) use DPE-PBA 2025 market-price PBG (`US$ 10,118–10,120`, a thin `+1.2%` margin that falls to `~US$ 9,358` under CEPAL's harmonized index `83` and masks intra-provincial municipal dispersion).
-- **Single-Source Climate Un-Splicing (Rancagua):** `Rancagua` uses un-spliced `Climate-Data.org` modeled normals (`22.1 / 7.2 / 14.7 °C`, `JFM 26.8 °C`, `JJA 2.2 °C`, `DTR 11.1 °C`, `ev = C` → **Tier 2B**), eliminating the last remaining `ND` cells across all 45 cities. (`Los Ángeles, CL` was already omitted under the `> 250,000` census gate.)
+- **GDP per capita floor (`>= US$ 10,000` at `2026-12-31` FX) & Argentina Market-Price Policy:** Excludes cities below the USD threshold (`Colombo US$ 5,787`, `Pelotas US$ 6,751`, `Juiz de Fora US$ 7,581`, `Salta` / `San Salvador de Jujuy`). Argentine jurisdictions are standardized to market-price provincial accounts: **Córdoba** qualifies in Tier 2 (`~US$ 11,500` on INDEC 2025 `ARS 850.24T` × CEPAL 2025 index `102`; `~US$ 10,004` municipal-adjusted at `0.87x`), `Buenos Aires (CABA)` uses official 2024 AGCBA audited PBG (`ARS 30.91M/cap` → `US$ 18,975`; GCABA's `~20%` 2025 national GDP share implies `~US$ 33,443`), `Rosario` uses IPEC Santa Fe 2025 (`US$ 12,199`), and the 24 included **Provincia de Buenos Aires** *partidos* (`Mar del Plata` + 23 GBA/La Plata) use DPE-PBA 2025 market-price PBG (`US$ 10,118–10,120`, a thin `+1.2%` margin that falls to `~US$ 9,358` under CEPAL's harmonized index `83` and masks intra-provincial municipal dispersion).
+- **Single-Source Climate Un-Splicing (Rancagua):** `Rancagua` uses un-spliced `Climate-Data.org` modeled normals (`22.1 / 7.2 / 14.7 °C`, `JFM 26.8 °C`, `JJA 2.2 °C`, `DTR 11.1 °C`, `ev = C` → **Tier 2**), eliminating all `ND` cells across the 45 cities.
 - **Administrative-unit boundaries:** Argentina audits *municipios / partidos / CABA* (`Rosario 1,030,069` private-dwelling municipal total vs. `1,348,698` Departamento Rosario); Brazil audits *municípios*; Chile audits *comunas*; Paraguay audits *distritos* (0 qualifying); Uruguay audits *localidades censales* (`Montevideo 1,287,452` urban locality vs. `1,302,954` department; World Bank 2025 GDP/cap `US$ 25,216`).
 - **HDI scale isolation & GDP skew (`*`):** Global `GDL` regional scores are not directly comparable to domestic scales (`IDHM-10`, `IDH-CL24`, `IDHP-24`, `IDERE-22`). Mining (`Antofagasta`) and industrial hubs (`São José dos Pinhais`) elevate local GDP/cap above median household income (`*`).
 - **Chile regional GDP & denominator note:** All 12 surviving Chilean *comunas* use official Banco Central de Chile **2024** regional GDP per capita (`CCNN2018_PIB_REGIONAL_PERCAPITA`: `Antofagasta US$ 49,062*`, `Metropolitana US$ 14,931`, `O'Higgins US$ 14,678`, `Coquimbo US$ 12,468`, `Valparaíso US$ 11,792`). Censo 2024 raw communal counts carry an estimated ~7.2% undercount relative to INE resident projections.
