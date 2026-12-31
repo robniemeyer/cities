@@ -1,72 +1,122 @@
 # AGENTS.md
 
-Single-source, zero-build maintenance specification for **cities** (`AGENTS.md`, `README.md`, `SOURCES.md`, `app.js`, `cities.json`, `index.html`, and `style.css`).
+Authoritative, agent-agnostic engineering contract for **cities**. Every rule below is normative; treat violations as blocking defects.
 
-## 1. Flat Repository Contract
+## 1. Executable Commands
 
-Keep exactly 7 flat files at the project root (`AGENTS.md`, `README.md`, `SOURCES.md`, `app.js`, `cities.json`, `index.html`, `style.css`).
-- Zero subdirectories, zero build tools, zero test suites, and zero proprietary agent rule files.
-- `index.html` must contain zero inline CSS (`<style>` or `style=""`), zero inline JavaScript (`<script>...</script>`), and zero HTML `<table>` elements.
-- Styling loads the pinned Blades CSS v3 layered stylesheet (`https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css`, wrapped in `@layer blades`) beneath unlayered `style.css` written in the Atomic CSS architecture. Never use `!important` in `style.css` (layered `!important` beats unlayered `!important`), keep zero dead utility classes, declare explicit `color-scheme` rules on `:root[data-theme]`, and enforce `2.75rem` coarse-pointer targets across buttons, selects, and search inputs.
-- `app.js` loads with `defer`, fetches `./cities.json` with `AbortController` race protection and payload validation, builds DOM nodes exclusively via `document.createElement()` / `document.createTextNode()` / `DocumentFragment` (zero `.innerHTML`), supports multi-term AND search, and avoids `localStorage` theme restoration on load so OS `prefers-color-scheme` renders with zero FOUC.
+```bash
+# Local HTTP preview (required for Fetch API on ./cities.json)
+python3 -m http.server 8000
 
-## 2. Persistent Sort (`ORDER BY`)
+# Download pinned Blades CSS v3.1.6 layered stylesheet for offline use
+curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css -o blades.layered.min.css
 
-- `cities.json`, `README.md` city tables, and `index.html`/`app.js`:
+# Generate SHA-384 SRI digest for index.html
+printf 'sha384-%s\n' "$(curl -fsSL https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css | openssl dgst -sha384 -binary | openssl base64 -A)"
+
+# Deterministic invariant audit on cities.json (zero external dependencies)
+python3 -c 'import json,unicodedata; d=json.load(open("cities.json")); f=lambda s:"".join(c for c in unicodedata.normalize("NFKD",s) if not unicodedata.combining(c)).lower(); FX={"USD":1,"BRL":5.6768,"ARS":1628.80}; assert d==sorted(d,key=lambda r:(-r["census_pop"],f(r["city"]),f(r["country"]))); assert all(len(r)==23 and r["census_pop"]>200000 and r["lat"]<-23.4358 and 13.5<r["t_ann"]<=19.5 and r["t_cold"]<18.0 and r["t_cold"]<=r["t_ann"]<=r["t_warm"] and round(r["gdp_pc"][0]["val"]/FX[r["gdp_pc"][0]["cur"]])>=10000 and r["tier"] in ("Tier 1","Tier 2A","Tier 2B") for r in d); print("OK:",len(d),"cities")'
+```
+
+## 2. Repository Contract & Agent Permissions
+
+Maintain **exactly 7 flat files** at the repository root — zero subdirectories, zero build tools, zero test suites, and zero shadow rule files (`.cursorrules`, `.rules`, etc.):
+
+| File | Single Responsibility |
+| :--- | :--- |
+| `AGENTS.md` | Normative rules, inclusion gates, schema, UI/CSS contract, verification checklist |
+| `README.md` | Audited 227-jurisdiction universe, Tier 1 table, 23-key Data Dictionary, dual license |
+| `SOURCES.md` | Primary agency provenance table (`Authority`, `Verified`, HTTPS URLs) |
+| `cities.json` | Canonical dataset (qualifying jurisdictions only, 23 typed keys per object) |
+| `index.html` | Pure semantic `pt-BR` card UI (zero `<table>`, zero inline CSS/JS) |
+| `style.css` | Unlayered Atomic CSS utilities over `@layer blades` (WCAG 2.2 AA, zero `!important`) |
+| `app.js` | `defer` Fetch loader, DOM-safe card builder, `Intl` pt-BR & USD FX formatting, URL sync |
+
+**Permissions Boundary:**
+- **Do freely:** Refresh `FX_AS_OF` / `FX_PER_USD` in `app.js` (and re-run the `>= US$ 10,000` gate), resolve `null` (`ND`) fields from verified primary normals, fix factual errors with citations in `SOURCES.md`, and keep `README.md` / `index.html` counts synced to `cities.json`.
+- **Ask first:** Expand to new countries, alter thermal/economic/geographic cutoffs, modify the 23-key schema, or change visual design conventions.
+- **Never do:** Add extra files, folders, build steps, `<table>` elements, inline CSS/JS, `.innerHTML`, `!important`, dead CSS classes, `localStorage` FOUC, Watchlist/Excluded rows, altitude/humidity/desert filter switches, or invented climate figures (`null` → `ND`).
+
+## 3. Hard Inclusion Gates & Tier Assignment
+
+`cities.json` stores **only** jurisdictions that pass **all five hard gates** simultaneously. Do not maintain a watchlist or an excluded-cities list; omitted jurisdictions may enter in future revisions if verified data meets every gate.
+
+### Hard Gates (All Required)
+1. **Census Population:** `census_pop > 200000` strictly from the latest official national census (AR/BR/PY 2022, UY 2023, CL 2024; zero intercensal estimate toggles).
+2. **Economic Floor:** `round(gdp_pc[0].val / FX_PER_USD[gdp_pc[0].cur]) >= 10000` using the official central-bank rates in `app.js` (`FX_AS_OF = "2026-12-31"`: `1 USD = BRL 5.6768` BCB PTAX; `1 USD = ARS 1,628.80` BCRA Com. "A" 3500; `USD = 1`).
+3. **Annual Mean Temperature:** `13.5 < t_ann <= 19.5` (°C).
+4. **Latitude (South of Tropic of Capricorn):** `lat < -23.4358` (WGS 84 decimal degrees; 2026 mean obliquity `23°26′08.8″ S`).
+5. **Thermal Tier Eligibility:** Must classify as `Tier 1`, `Tier 2A`, or `Tier 2B` below (and satisfy all physics invariants).
+
+### Physics Invariants
+- `alt_m >= 0`, `-60.0 < lat < -23.4358`, `-80.0 < lon < -34.0`
+- `t_cold < 18.0`, `13.5 < t_ann <= 19.5`, `t_cold <= t_ann <= t_warm`
+- `t_win_min <= t_ann <= t_sum_max` (whenever non-`null`)
+- `abs((t_warm - t_cold) - delta_t) <= 0.15`, `0.0 < dtr <= 26.0`
+- `0.0 <= rh_pct <= 100.0` (when non-`null`)
+
+### Tier Decision Tree (Evaluated Top-to-Bottom)
+1. **Tier 1:** `t_warm <= 22.0` AND `delta_t <= 14.0` AND `dtr <= 14.0` AND `ev != "C"`. *(If `ev == "C"`, fail-closed to `Tier 2B`.)*
+2. **Tier 2A:** `t_warm <= 22.1` AND `delta_t <= 15.0` AND `dtr > 14.0`.
+3. **Tier 2B:** `t_warm <= 24.9` AND `delta_t <= 15.0` AND `dtr <= 14.0` *(plus grade-`C` fail-closed records from rule 1)*.
+4. **Otherwise:** Omit from `cities.json`.
+
+**Neutral Metadata Rule:** `alt_m`, `rh_pct`, and `desert_tag` (`"arid_fog"`, `"arid"`, or `null`) are strictly informational — never wire them to filters, switches, bonuses, or penalties.
+
+## 4. Persistent Sort (`ORDER BY`)
+
+- **`cities.json`, `README.md` city tables, and `app.js`:**
   ```sql
   ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC
   ```
-- `SOURCES.md`:
+- **`SOURCES.md`:**
   ```sql
   ORDER BY country ASC, domain ASC, ascii_fold(agency) ASC
   ```
-- Collation: `census_pop` numeric descending; ties broken by strict ASCII codepoint comparison (`<` / `>`) on NFKD accent-stripped lowercase `city` (then `country`). Never use locale-dependent `localeCompare()` or group city views by country first.
+- Collation: numeric descending on `census_pop`, then strict ASCII codepoint comparison (`<` / `>`) on NFKD accent-stripped lowercase strings. Never use `localeCompare()` or group city views by country first.
 
-## 3. Orthogonal Classification Rules
+## 5. `cities.json` Schema (23 Typed Keys per Object)
 
-Evaluate thermal eligibility (`climate_tier`) independently from population (`tier`) using **official national census counts only** (no intercensal estimate switches). **Altitude (`alt_m`), ambient relative humidity (`rh_pct`), and desert classification (`desert_tag`) are strictly informational**—never apply an altitude cutoff, humidity cutoff, desert switch, bonus, penalty, or disadvantage.
+| Key | JSON Type | Constraint / Notes |
+| :--- | :--- | :--- |
+| `country` | `string` | English country name (`Argentina`, `Brazil`, `Chile`, `Uruguay`) |
+| `province` | `string` | Official 1st-level unit (Province / State / Region / Department) |
+| `city` | `string` | Official audited jurisdiction name |
+| `census_pop` | `integer` | `> 200000` (latest national census) |
+| `census_year` | `integer` | `2022`, `2023`, or `2024` |
+| `alt_m` | `integer` | `>= 0` seat elevation in meters (informational) |
+| `lat` | `number` | WGS 84 decimal latitude, 4 decimals (`< -23.4358`) |
+| `lon` | `number` | WGS 84 decimal longitude, 4 decimals |
+| `koppen` | `string` | Köppen-Geiger code on latest primary normals |
+| `desert_tag` | `string \| null` | `"arid_fog"` (`Árido / Neblina`), `"arid"` (`Árido`), or `null` |
+| `t_warm` | `number` | Warmest-month mean temperature (°C) |
+| `t_cold` | `number` | Coldest-month mean temperature (°C; `< 18.0`) |
+| `t_ann` | `number` | Annual mean Jan–Dec (°C; `13.5 < t_ann <= 19.5`) |
+| `t_sum_max` | `number \| null` | Jan–Mar mean daily max (°C; `null` renders as `ND`) |
+| `t_win_min` | `number \| null` | Jun–Aug mean daily min (°C; `null` renders as `ND`) |
+| `delta_t` | `number` | Seasonal range `t_warm - t_cold` (°C) |
+| `dtr` | `number` | Warmest-month mean diurnal range `Tmax - Tmin` (°C) |
+| `rh_pct` | `number \| null` | Annual mean relative humidity `%` (informational) |
+| `ev` | `string` | Evidence grade: `A` (91–20 WMO), `A*` (partial fill), `B` (54–10), `C` (modeled; no Tier 1) |
+| `tier` | `string` | `"Tier 1"`, `"Tier 2A"`, or `"Tier 2B"` |
+| `gdp_pc` | `array<object>` | Canonical native-currency entry `[{ g, cur, val, yr, [ppp], [approx], [skew], [rel], [src] }]`; converted centrally to `US$` in `app.js` |
+| `hdi` | `array<object>` | Scale-tagged entries `[{ g, scale, val }]` (`g` ∈ `M/R/P/N`) |
+| `notes` | `string` | Station ID, monthly RH range, and methodological notes (`°C` notation) |
 
-### Physics Invariants (Must Hold Before Classification)
-- `alt_m >= 0` (informational; any non-negative elevation allowed)
-- `t_cold <= t_ann <= t_warm` (and `t_win_min <= t_ann <= t_sum_max` whenever present)
-- `abs((t_warm - t_cold) - delta_t) <= 0.15`
-- `0.0 < dtr <= 26.0`
-- `0.0 <= rh_pct <= 100.0` (when present; informational only)
+**Scale Isolation & Blacklist:** Never compare global HDI scales (`GDL-23`, `GDL-22`) directly against domestic scales (`IDHM-10`, `IDH-CL24`, `IDHP-24`, `IDHDep-22`, `IDERE-22`). Never ingest Spanish Wikipedia Chilean `IDH (2024)` infoboxes, `Anexo:Departamentos_del_Paraguay_por_IDH`, `es.wikipedia.org/wiki/Montevideo` GDP, or `en.wikipedia.org/wiki/Nova_Friburgo` Tmax.
 
-### Axis 1: Thermal Climate (`climate_tier`)
-- Any of `t_warm`, `t_cold`, `t_ann`, `delta_t`, `dtr` `null` -> `Unverified`
-- `t_cold >= 18.0` -> `Excluded`
-- `t_warm <= 22.0` AND `t_ann <= 19.5` AND `delta_t <= 14.0` AND `dtr <= 14.0`:
-  - `ev == "C"` -> `Tier 2B` (fail-closed)
-  - otherwise -> `Tier 1`
-- Else if `t_warm <= 22.1` AND `t_ann <= 19.5` AND `delta_t <= 15.0` AND `dtr > 14.0` -> `Tier 2A`
-- Else if `t_warm <= 24.9` AND `t_ann <= 21.0` AND `delta_t <= 15.0` AND `dtr <= 14.0` -> `Tier 2B`
-- Otherwise -> `Excluded`
+## 6. Frontend, Styling & Accessibility Contract
 
-### Axis 2: Population (`tier`, Official National Census Only)
-- `climate_tier == "Excluded"` -> `Excluded`
-- `census_pop > 200000` -> `climate_tier`
-- Selected near-threshold census candidates (`180000 <= census_pop <= 200000`, non-exhaustive) -> `Watchlist`
-- Otherwise -> `Excluded`
+- **Stylesheets:** Pin `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.6/css/layered/blades.layered.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />` (`preconnect` to `cdn.jsdelivr.net`) followed by unlayered `./style.css`. Never use `!important` in `style.css` (layered `!important` beats unlayered `!important`). Keep zero dead or undefined CSS classes.
+- **Zero-Table Card UI:** Render cards inside `<ul id="cards" role="list">`, applying `list-none m-0 p-0` directly on every generated `<li>` (overrides `@layer blades`'s `ul li { list-style: square }`). Card headers show `City`, `Province · Country`, and optional neutral badges; card body displays `População`, `Altitude (info)`, `Latitude`, `Longitude`, `Clima · Média Anual`, `Máx. Verão (JFM)`, `Mín. Inverno (JJA)`, `Ampl. / DTR`, `Umidade (info)`, `PIB / Capita (US$)`, `IDH (Escala)`, and `notes`.
+- **Filters & Introduction:** `index.html` opens with an introductory explanation of the project, hard gates, and Tier 1 / 2A / 2B definitions. `#tier` exposes strictly `Tier 1`, `Tier 2A`, `Tier 2B`, and `Todas`; `#country` exposes only countries with qualifying records (`Argentina`, `Brazil`, `Chile`, `Uruguay`). Footer contains only the repository link (`https://github.com/robniemeyer/cities/`).
+- **JavaScript Safety & Performance (`app.js`):** Zero `.innerHTML` (exclusively `document.createElement` / `document.createTextNode` / `DocumentFragment`), `AbortController` fetch guard, per-record payload validation, multi-term AND debounced search (`120ms`), `URLSearchParams` sync, `Intl.NumberFormat("pt-BR")` formatting (zero regex socioeconomic parsing), centralized `FX_AS_OF` / `FX_PER_USD` conversion with audit `title` tooltips, and OS `prefers-color-scheme` initial paint (zero `localStorage` FOUC).
+- **WCAG 2.2 AA:** `.skip-link`, `<noscript>` fallback to `./cities.json`, `<form role="search">`, `role="status" aria-live="polite" aria-atomic="true"` on `#count`, explicit `:root[data-theme]` `color-scheme`, dark `--pico-muted-color` `#8f98aa`, `--app-chip-border` `> 3:1`, `min-height: 2.75rem` on coarse-pointer `button, select, input[type="search"]`, `.cols-2` collapse below `360px`, and complete `prefers-reduced-motion: reduce`.
 
-## 4. `cities.json` Schema (JSON Array, 22 Typed Keys per Object)
+## 7. Pre-Commit Verification Gate
 
-Keys: `country`, `province`, `city`, `census_pop`, `census_year`, `alt_m`, `koppen`, `desert_tag`, `t_warm`, `t_cold`, `t_ann`, `t_sum_max`, `t_win_min`, `delta_t`, `dtr`, `rh_pct`, `ev`, `climate_tier`, `tier`, `gdp_pc`, `hdi`, `notes`.
-
-- `province`: Official first-level administrative unit (Province in AR, State in BR, Region in CL, Department in PY/UY). Displayed with `city` and `country` in every card header.
-- `desert_tag`: Neutral informational tag — `"arid_fog"` (rendered as `Árido / Neblina` for coastal fog deserts), `"arid"` (rendered as `Árido` for Patagonian arid/semi-arid steppe-desert), or `null`. Never wire to a filter switch.
-- Store numeric fields (`census_pop`, `census_year`, `alt_m`, `t_warm`, `t_cold`, `t_ann`, `t_sum_max`, `t_win_min`, `delta_t`, `dtr`, `rh_pct`) as native JSON numbers or `null` (never strings; `null` renders as `ND` in the UI). Never invent `t_sum_max` (Jan–Mar mean daily max) or `t_win_min` (Jun–Aug mean daily min) if monthly normals are unavailable.
-- `gdp_pc`: Non-empty array of typed objects `{ g, cur, val, yr, [ppp], [approx], [skew], [rel], [src] }`, where `val` stores the canonical source agency value in exact native currency units (`BRL`, `ARS`, or `USD`) and `rel` is `"above_nat"` or `"below_nat"`. Standardized USD display in the web UI is computed centrally from `FX_AS_OF` and `FX_PER_USD` at the top of `app.js` (update those constants periodically instead of duplicating converted USD inside `cities.json`).
-- `hdi`: Non-empty array of typed objects `{ g, scale, val }` (e.g., `{ "g": "M", "scale": "IDHM-10", "val": 0.823 }`). Localization to `pt-BR` runs purely via `Intl.NumberFormat("pt-BR")` in `app.js` with zero regexes.
-- **Evidence Grades (`ev`):** `A` (primary 1991–2020 WMO normal), `A*` (1991–2020 with documented partial fill), `A/B` (1991–2020 T/P + 1961–1990 RH), `B` (primary 1954–2010), `C` (modeled/secondary; cannot hold `Tier 1`).
-- **Socioeconomic Granularity & Scale Isolation:** `g` is `"M"` municipal, `"R"` regional, `"P"` provincial, or `"N"` national. Never compare global HDI scales (`HDR-25`, `GDL-23`, `GDL-22`) directly against domestic scales (`IDHM-10`, `IDH-CL24`, `IDHP-24`, `IDHDep-22`, `IDERE-22`).
-- **Blacklisted Secondary Mirrors:** Never ingest Spanish Wikipedia Chilean `IDH (2024)` infoboxes, `Anexo:Departamentos_del_Paraguay_por_IDH`, `es.wikipedia.org/wiki/Montevideo` GDP, or `en.wikipedia.org/wiki/Nova_Friburgo` Tmax.
-
-## 5. Pre-Commit Checklist
-
-- [ ] `cities.json` is valid UTF-8 JSON (100 objects × 22 typed keys, typed `gdp_pc`/`hdi` arrays), populated `province`, and strict `ORDER BY census_pop DESC, ascii_fold(city) ASC, ascii_fold(country) ASC`.
-- [ ] Universe sum reconciles (`Tier 1: 16 + Tier 2A: 14 + Tier 2B: 61 + Excluded: 136 = 227`).
-- [ ] Zero altitude, humidity, desert, or 2026-estimate controls; `alt_m`, `rh_pct`, and `desert_tag` preserved neutrally.
-- [ ] `index.html` links pinned `blades@3.1.6/css/layered/blades.layered.min.css`, contains zero `<table>` tags, zero inline CSS/JS, and passes WCAG 2.2 AA contrast and landmark checks.
-- [ ] `app.js` uses zero `.innerHTML`, zero regex formatting on socioeconomic data, zero `localStorage` FOUC, and keeps `FX_AS_OF` / `FX_PER_USD` synced with `SOURCES.md` and `README.md`.
-- [ ] Every primary URL is logged in `SOURCES.md` with `Authority` and `Verified` columns.
+- [ ] One-line Python invariant audit passes (`OK: 52 cities`: `10` Tier 1, `13` Tier 2A, `29` Tier 2B; `227` audited, `175` omitted).
+- [ ] Every record has `23` typed keys, `lat < -23.4358`, `13.5 < t_ann <= 19.5`, `gdp_pc_usd >= 10000`, and `census_pop > 200000`.
+- [ ] Zero `<table>`, zero inline CSS/JS, zero `.innerHTML`, zero `!important`, zero dead/undefined CSS classes, `list-none` on every `<li>`.
+- [ ] `FX_AS_OF` / `FX_PER_USD` in `app.js` match `index.html`, `README.md`, `SOURCES.md`, and `AGENTS.md`.
+- [ ] `SOURCES.md` contains zero `http://` links and passes strict `ORDER BY country ASC, domain ASC, ascii_fold(agency) ASC`.

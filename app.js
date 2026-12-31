@@ -13,22 +13,18 @@
     Argentina: "Argentina",
     Brazil: "Brasil",
     Chile: "Chile",
-    Paraguay: "Paraguai",
     Uruguay: "Uruguai"
   };
 
   const PROVINCE_PT = {
     "Ciudad Autónoma": "Cidade Autônoma",
-    "Distrito Capital": "Distrito Capital",
     "Región Metropolitana": "Região Metropolitana"
   };
 
   const TIER_PT = {
     "Tier 1": "Tier 1",
     "Tier 2A": "Tier 2A",
-    "Tier 2B": "Tier 2B",
-    Watchlist: "Radar",
-    Excluded: "Excluída"
+    "Tier 2B": "Tier 2B"
   };
 
   const DESERT_PT = {
@@ -37,7 +33,6 @@
   };
 
   const CITY_PT = {
-    "Asunción": "Assunção",
     "Montevideo": "Montevidéu"
   };
 
@@ -52,8 +47,8 @@
     below_nat: "abaixo da média nac."
   };
 
-  const VALID_TIERS = new Set(["Tier 1", "Tier 2A", "Tier 2B", "ALL", "Watchlist", "Excluded"]);
-  const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Paraguay", "Uruguay"]);
+  const VALID_TIERS = new Set(["Tier 1", "Tier 2A", "Tier 2B", "ALL"]);
+  const VALID_COUNTRIES = new Set(["ALL", "Argentina", "Brazil", "Chile", "Uruguay"]);
 
   const NF_INT = new Intl.NumberFormat("pt-BR");
   const NF_DEC1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -71,6 +66,8 @@
 
   const fmtInt = (n) => (n == null ? "—" : NF_INT.format(Number(n)));
   const fmtDec1 = (v) => (v == null ? "—" : NF_DEC1.format(Number(v)));
+  const fmtCoord = (v, posDir, negDir) =>
+    v == null ? "ND" : `${NF_FX4.format(Math.abs(Number(v)))}° ${Number(v) < 0 ? negDir : posDir}`;
 
   function fmtDatePt(isoDate) {
     const parts = String(isoDate).split("-");
@@ -226,6 +223,20 @@
         el("span", "fs-xs fw-500 muted", `(${r.census_year})`)
       ]),
       metricBox("Altitude (info)", [el("strong", "fw-600", `${fmtInt(r.alt_m)} m`)]),
+      metricBox("Latitude", [
+        (() => {
+          const s = el("strong", "fw-600", fmtCoord(r.lat, "N", "S"));
+          if (r.lat != null) s.title = `${r.lat.toFixed(4)}° (WGS 84)`;
+          return s;
+        })()
+      ]),
+      metricBox("Longitude", [
+        (() => {
+          const s = el("strong", "fw-600", fmtCoord(r.lon, "L", "O"));
+          if (r.lon != null) s.title = `${r.lon.toFixed(4)}° (WGS 84)`;
+          return s;
+        })()
+      ]),
       metricBox(
         "Clima · Média Anual",
         [
@@ -256,7 +267,7 @@
 
     return el(
       "li",
-      "m-0",
+      "list-none m-0 p-0",
       el("article", "d-flex flex-col m-0 h-full card-perf", header, body)
     );
   }
@@ -381,7 +392,7 @@
       frag.append(
         el(
           "li",
-          "span-full m-0",
+          "list-none span-full m-0 p-0",
           el(
             "article",
             "tc muted m-0",
@@ -443,7 +454,7 @@
 
       const alertCard = el(
         "li",
-        "span-full m-0",
+        "list-none span-full m-0 p-0",
         el(
           "article",
           "m-0",
